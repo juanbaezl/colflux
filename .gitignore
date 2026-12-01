@@ -1,0 +1,15 @@
+# Estado de la interfaz de Obsidian (cambia constantemente, genera conflictos)
+.obsidian/workspace.json
+.obsidian/workspace-mobile.json
+.obsidian/workspaces.json
+
+# Papelera de Obsidian
+.trash/
+
+# Secretos: Local REST API guarda aquí su API key y certificados
+.obsidian/plugins/obsidian-local-rest-api/data.json
+
+# Archivos del sistema operativo
+.DS_Store
+Thumbs.db
+desktop.ini
