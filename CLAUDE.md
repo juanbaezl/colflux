@@ -11,6 +11,7 @@ Vault de Obsidian sobre mi trabajo en COLFLUX. Se alimenta de forma progresiva c
 - `Personas/`: una nota por persona con frontmatter `tipo: persona`. `Directorio.md` las lista con Dataview.
 - `Reuniones/`: una nota por reunión con el nombre `AAAA-MM-DD Tema.md` y frontmatter `tipo: reunion`, `fecha` y `asistentes` (con wikilinks).
 - `Recursos/`: enlaces, carpetas y accesos.
+- `Informes/AAAA-MM Mes/`: el trabajo de cada mes. `Informe.md` es el informe de actividades, sin wikilinks en el cuerpo para que se convierta limpio a Word. `Cierre del mes.md` tiene las tareas de entrega y cobro. En `Actividades/NN Nombre/` va una ficha `.md` por actividad y sus entregables en HTML, que siguen la estructura del anexo oficial para imprimirse como anexos del informe. Ver `Informes/Informes.md`.
 - `Pendientes.md`: tareas con el formato del plugin Tasks (`- [ ] texto 📅 AAAA-MM-DD`).
 - `Preguntas abiertas.md`: dudas por resolver. Cuando una se resuelve, se pasa el dato a su nota y se marca la pregunta como respondida.
 

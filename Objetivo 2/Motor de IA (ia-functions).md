@@ -56,7 +56,7 @@ flowchart LR
   - después de un 429, deja ese proveedor en pausa el tiempo que pida (20 s por defecto, máximo 120);
   - si todos fallan, avisa que el servicio está saturado.
 - **Imágenes:** Gemini (`IMAGE_MODEL`), con la capa gratuita. "Jin" = Gemini, confirmado en el código y por Dani. **Gemini mira la foto antes de que la persona la describa**, así queda una conclusión propia con qué contrastar la descripción.
-- **Barreras de tema: no hay.** El chat responde cualquier cosa, por ejemplo historia o código en Python, y eso gasta tokens. Solo se filtran los archivos que no tienen que ver con el proyecto. Lo confirmé con Dani el 2 de diciembre de 2026 ([[2026-12-02 Revisión de la plataforma]]).
+- **Barreras de tema: solo en el prompt.** El `SYSTEM_PROMPT` le pide declinar lo que no sea de COLFLUX, pero no hay nada en el código que lo haga cumplir, y en la práctica el chat responde cualquier cosa, por ejemplo historia o código en Python, gastando tokens. Solo se filtran los archivos que no tienen que ver con el proyecto. Lo confirmé con Dani el 2 de diciembre de 2026 ([[2026-12-02 Revisión de la plataforma]]).
 - **Capacidad real con planes gratuitos:** **unas pocas preguntas por minuto.** Cerebras permite unas 5 peticiones por minuto, Groq unos 8.000 tokens por minuto, y Gemini respondía 503 "alta demanda". Para más capacidad hay que pagar. Antes de estos cambios había esperas de 55 a 120 s.
 - `temperature=0`, para que la misma pregunta dé la misma respuesta.
 
@@ -131,7 +131,8 @@ Requiere nivel reportador o superior, verificado contra `GET /api/auth/me/` del 
 
 ## Lo que falta (verificado en el código)
 
-- **Barreras de tema** (responder solo sobre COLFLUX): no existen.
+- **Barreras de tema** (responder solo sobre COLFLUX): solo una instrucción en el prompt, que el modelo no cumple.
+- **Mapeo de columnas con IA:** las herramientas están en la rama `feature/test-vivi`, sin integrar a `main` ([[Carga de datos y plantillas#Dónde entra la IA]]).
 - **Evaluación automática** de las respuestas y de Whisper: no existe.
 - **WhatsApp:** no existe.
 - **Búsqueda híbrida e índice vectorial:** no existen.
@@ -175,7 +176,7 @@ Requiere nivel reportador o superior, verificado contra `GET /api/auth/me/` del 
 Salió de la [[2026-12-02 Revisión de la plataforma]], a partir de una idea de [[William Herrera]] y de lo que yo propuse:
 
 1. **Detectar el tipo de entrada por código** (texto, imagen, audio, video, PDF, DOCX), sin gastar modelo.
-2. **Filtro de tema:** si la pregunta no es del proyecto, responder que solo se puede ayudar con COLFLUX. Conviene hacerlo con un clasificador barato, no con el LLM principal.
+2. **Filtro de tema:** si la pregunta no es del proyecto, responder que solo se puede ayudar con COLFLUX. Conviene hacerlo con un clasificador barato, no con el LLM principal; el candidato que propuse es **JEV, de Typesafe**. Hoy la regla existe **solo en el prompt del sistema** y el modelo no la cumple.
 3. **Clasificar la intención** y pasarla a un **agente especializado** por tipo de tarea. Un solo agente con muchas funciones pierde precisión.
 4. **Indexar las descripciones de las herramientas MCP**, para no mandarlas todas. El `ToolRouter` ya hace algo parecido con las 3 herramientas más parecidas.
 5. **Un agente auditor** que revise las conversaciones y reporte las fallas, como palabras locales que no entendió.

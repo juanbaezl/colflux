@@ -41,9 +41,7 @@ Las tareas usan el formato del plugin Tasks: `📅` es la fecha límite y `⏫` 
 - [ ] Hablar con [[Milena González]] sobre el choque entre el roadmap (WhatsApp en 2027) y mi contrato (hasta marzo de 2027) ([[Catálogo de funcionalidades y roadmap]])
 - [x] Descargar de la carpeta `Formatos` los modelos de plan de trabajo e informe mensual ✅ 2026-12-02 → [[Formatos e informes]]
 - [ ] Armar mi plan de trabajo con el `Modelo plan de trabajo.xlsx`, usando mis subactividades del plan del Objetivo 2 ([[Plan de trabajo OE2#Mis subactividades dentro del contrato (1 de diciembre de 2026 a 30 de marzo de 2027)]])
-- [ ] Enviar en **Word** el informe de actividades de diciembre y sus anexos a [[Marian Cabrera]] y [[Yeraldin Roa]]. El 25 es festivo, así que va el 24 ([[Proceso mensual de pago]]) 📅 2026-12-24 ⏫
-- [ ] Pagar la planilla de seguridad social de diciembre (IBC $2.003.696, ≈ $619.863) y descargarla con la marca "PAGADO" ([[Proceso mensual de pago#Seguridad social]]) 📅 2026-12-29 ⏫
-- [ ] Enviar el **paquete en PDF** a [[Liana Padilla]] con copia a [[César Melo]], antes de las 11:30 a. m.: informe firmado + anexos + planilla + DSA firmado ([[Proceso mensual de pago]]) 📅 2026-12-30 ⏫
+- Cierre y cobro de diciembre (informe el 24, planilla el 29, paquete el 30): las tareas están en [[2026-12 Diciembre/Cierre del mes|Cierre del mes]].
 - [ ] Verificar que el RUT y la certificación bancaria estén vigentes ([[Proceso mensual de pago#Reglas para no tener devoluciones]])
 - [ ] Confirmar con [[Liana Padilla]] o [[César Melo]] qué planilla va en el primer cobro (diciembre o noviembre) y si recibo DSA o debo emitir factura electrónica ([[Preguntas abiertas]])
 - [ ] Aclarar con [[Milena González]] el alcance de las subactividades 2.4.3 y 2.4.4 (LICOR 7810 y hardware) ([[Plan de trabajo OE2]])

@@ -110,7 +110,7 @@ Detalle consolidado en [[Infraestructura y proveedores de IA#Infraestructura act
 - **Dani:** ojo, que esos flujos gastan tokens.
 - **Yo:**
   - **indexar las descripciones de las herramientas MCP**, para no mandarlas todas en cada llamada;
-  - usar un **clasificador barato**, que no es un LLM sino una especie de "if inteligente", para decidir si algo es del tema o qué tipo de entrada es (el nombre de la herramienta no quedó claro en la grabación).
+  - usar un **clasificador barato**, que no es un LLM sino una especie de "if inteligente", para decidir si algo es del tema o qué tipo de entrada es: **JEV, de Typesafe** (nombre confirmado por mí después de la reunión).
 - **Dani:** documentar todo esto sirve también para justificar un gasto, por ejemplo pagar USD 20 al mes en tokens.
 
 ### Licencias y herramientas abiertas
