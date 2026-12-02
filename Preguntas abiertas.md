@@ -32,5 +32,5 @@ Son dudas detectadas al armar la base. Cuando una se resuelve, el dato pasa a su
 - ~~¿Cuáles son los apellidos de Paola y Fabio?~~ Lozano y Rodríguez, según los nombres en Teams. Faltan sus correos.
 - ~~¿Quiénes componen el frente de Datos?~~ [[Andrea Chaparro]] y [[Jenny Díaz]]. ¿Martín también? ([[2026-12-01 Reunión semanal OB2]])
 - ¿Quiénes son **Martín, Gerald, Alejo, Jonas, Edna, María y Juliana**, que se mencionaron en la reunión semanal? Ver [[Directorio#Otras personas mencionadas]].
-- En la reunión semanal, ¿quién preguntó por el certificado SSL, William o yo?
+- ~~En la reunión semanal, ¿quién preguntó por el certificado SSL?~~ Fue [[William Herrera]] (confirmado por mí).
 - ¿Cuál es el nombre exacto de "la corporación del medio ambiente"? En la reunión no se dijo "CDA"; eso venía del resumen consolidado. ¿En qué zonas trabaja cada aliado? ([[Aliados]])

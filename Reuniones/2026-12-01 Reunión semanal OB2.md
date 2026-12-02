@@ -112,7 +112,7 @@ Pantalla de gestión de datos y detalle técnico: [[Carga de datos y plantillas]
   - propuesta: dos grupos más (cuatro fotos, dos semanas) y un correo recordatorio. **William y yo también vamos a participar.**
 - **Sensor (¿de CO₂?):** Andrea y Martín ya investigaron bastante. Falta que Juan Carlos, que vuelve el 8, decida si se cotiza para construirlo o si se queda solo en un artículo.
 - **Servicios de nube:** esa tarde había una reunión con la universidad para definir qué servicios se compran, a partir de la cotización inicial. Hay que comprarlos **antes de que termine el año**, porque el trámite es lento. Pidieron invitar a Viviana y a Paola.
-- **Certificado SSL (pregunta de William o mía):** la carga se hace desde la página, que hoy funciona sin HTTPS. Activarlo después puede causar problemas de compatibilidad. [[Daniel Ubaque]] respondió que **el SSL está previsto, pero no implementado**: hasta ahora estaban montando la infraestructura de pruebas.
+- **Certificado SSL (pregunta de [[William Herrera]]):** la carga se hace desde la página, que hoy funciona sin HTTPS. Activarlo después puede causar problemas de compatibilidad. [[Daniel Ubaque]] respondió que **el SSL está previsto, pero no implementado**: hasta ahora estaban montando la infraestructura de pruebas.
 - Daniel quedó en confirmar con María si ya contactó a las personas de la dirección. Tiene que ver con los datos; la reunión con Juliana ya no se puede hacer.
 - Milena nos va a agregar a William y a mí al **grupo de WhatsApp** del equipo.
 - Algunos del equipo fueron al **workshop de LI-COR** el 30 de noviembre, que fue solo sobre torres. Milena dijo que se puede reportar en el informe del mes.
