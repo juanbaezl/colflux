@@ -10,6 +10,8 @@ tipo: tecnico
 - Las torres Eddy Covariance y los sensores de flujos también entregan CSV, cada uno con su formato.
 - La idea era construir **módulos ETL** que adapten cualquier formato al modelo y, de paso, extraigan más contexto y detalle. Pero **no saben qué herramienta usar y le pidieron ayuda al equipo de IA.**
 - Hoy subir un archivo semiestructurado con otra estructura (por ejemplo, de biomasa) **no funciona**.
+- **Lo que ya existe:** plantillas por metodología, una pantalla de mapeo manual de columnas y contadores de validación. Detalle y problemas conocidos en [[Carga de datos y plantillas]].
+- **Por dónde empezar:** el equipo de datos preparó dos conjuntos de RENARE, uno "fácil" y uno "difícil", para que el equipo de IA pruebe la adaptación automática a la plantilla. Los formatos de torres de distintos fabricantes (LI-COR, Campbell) también nos tocan a nosotros.
 - Los aliados todavía no han enviado sus datos de monitoreo, y la meta es reunir toda la información de carbono que exista en Colombia. El volumen de formatos distintos va a crecer.
 
 Origen del problema: [[Contexto científico#Objetivo 1 — Investigación y campo]].
@@ -23,7 +25,9 @@ La plataforma tiene que aceptar y validar entradas no estructuradas antes de gua
 - texto libre,
 - archivos.
 
-**Estado:** hoy solo existe la validación básica de fotos (¿es de carbono?, ¿es un paisaje?). Ver [[Asistente IA y bot#Qué hace hoy (dic. 2026)]]. El resto se recibe y se procesa a medias. Cómo validar la información no estructurada **todavía no se ha pensado**, y es necesario para no publicar información incorrecta.
+**Datos estructurados:** la validación de calidad es el siguiente paso de desarrollo ([[Viviana Bautista]]). Las reglas que salieron de las pruebas de carga (normalizar códigos EPSG, tildes y mayúsculas; permitir vacíos en campos opcionales) están en [[Carga de datos y plantillas#Problemas conocidos]].
+
+**Datos no estructurados:** hoy solo existe la validación básica de fotos (¿es de carbono?, ¿es un paisaje?). Ver [[Asistente IA y bot#Qué hace hoy (dic. 2026)]]. El resto se recibe y se procesa a medias. Cómo validar la información no estructurada **todavía no se ha pensado**, y es necesario para no publicar información incorrecta.
 
 ## 3. Geolocalización, privacidad y marco legal
 

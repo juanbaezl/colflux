@@ -25,11 +25,11 @@ fuente: Transcripción automática de la videollamada
 
 - Tiene cuatro equipos: datos, IA (nosotros), desarrollo y diseño. El organigrama está desactualizado.
 - Hasta ahora todos han trabajado en todo, porque no había profesionales para cada frente. La idea es organizarse mejor ahora que llegamos.
-- **Actividad 2.1:** ya recogieron y organizaron la información histórica del laboratorio de la PUJ (proyectos como Ecopetrol y SWAM).
+- **Actividad 2.1:** ya recogieron y organizaron la información histórica del laboratorio de la PUJ (proyectos como Ecopetrol y SWAMP).
 - **Actividades 2.2 y 2.3:** el prototipo y el despliegue. Aquí entran diseño, IA y datos.
 - **Meta ampliada:** reunir en COLFLUX toda la información de carbono que exista en Colombia, no solo la de los aliados.
 - La plataforma necesita **ingesta multiformato** (audios, archivos, imágenes) porque está pensada para uso territorial.
-- Diseño ([[Paola (Diseño)]] y [[Fabio (Diseño)]]) está rediseñando [[Geoportal]], [[Dashboard]] y [[Wiki COLFLUX]]. Los requisitos son que sean intuitivos y que la información sea accesible.
+- Diseño ([[Paola Lozano]] y [[Fabio Rodríguez]]) está rediseñando [[Geoportal]], [[Dashboard]] y [[Wiki COLFLUX]]. Los requisitos son que sean intuitivos y que la información sea accesible.
 
 ## Bot y monitoreo participativo (Dani)
 

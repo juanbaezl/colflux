@@ -20,7 +20,7 @@ Se llama *Proyecto Colflux*.
 | --- | --- |
 | `Documento técnico y presupuesto` | **Anexo 2** (documento técnico general) y **Anexo 5** (especificaciones del bot y la IA) |
 | `Formatos` | Modelos de plan de trabajo e informe mensual |
-| `Objetivo 2` | Datos, planeación, listas de asistencia y plataforma. Dentro de plataforma está la carpeta de **inteligencia artificial**, que crearon para nuestros documentos y trabajo |
+| `Objetivo 2` | Datos, planeación, listas de asistencia y plataforma. Dentro de `Plataforma` están las carpetas **Inteligencia Artificial** (para nuestro trabajo) y **Diseño** (entregables de Fabio y Paola) |
 
 El resto de la carpeta del proyecto no la toca el Objetivo 2, pero la compartieron completa para que tengamos acceso a los Anexos y a los Formatos.
 

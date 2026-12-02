@@ -12,10 +12,10 @@ Centraliza, estandariza y pone a disposición toda la información científica e
 
 | Frente | Personas conocidas |
 | --- | --- |
-| **Datos** | — |
+| **Datos** | [[Andrea Chaparro]], [[Jenny Díaz]]. Martín apoya (por confirmar) |
 | **Inteligencia Artificial** | [[William Herrera]], yo |
-| **Desarrollo** | [[Daniel Ubaque]], que también lleva todo lo de nube |
-| **Diseño** | [[Paola (Diseño)]], [[Fabio (Diseño)]] |
+| **Desarrollo** | [[Daniel Ubaque]] (nube, GitHub e infraestructura), [[Viviana Bautista]] (carga y validación de datos) |
+| **Diseño** | [[Fabio Rodríguez]] (accesibilidad y sistema de diseño), [[Paola Lozano]] (arquitectura de información) |
 
 > [!note] Cómo se ha trabajado hasta ahora
 > El organigrama está desactualizado. Hasta diciembre de 2026 todos trabajaban en todo, porque no había profesionales para cada frente. Con la llegada del equipo de IA y de diseño, la idea es repartir mejor el trabajo. (Fuente: [[2026-12-01 Reunión de inicio]].)
@@ -23,10 +23,11 @@ Centraliza, estandariza y pone a disposición toda la información científica e
 ## Actividades
 
 1. **Actividad 2.1 — Base de datos.** Recopilar y estructurar:
-   - los datos históricos de carbono del laboratorio de la PUJ, de proyectos anteriores como Ecopetrol y SWAM;
-   - los nuevos monitoreos de los [[Aliados]].
+   - los datos históricos de carbono del laboratorio de la PUJ, de proyectos anteriores como Ecopetrol y SWAMP;
+   - los nuevos monitoreos de los [[Aliados]];
+   - fuentes externas como IDEAM y RENARE.
 
-   **Estado:** la información histórica de la PUJ ya está recogida y organizada; falta subirla a la plataforma. Los aliados todavía no han enviado datos.
+   **Estado:** la carga por plantillas ya funciona, pero la mayoría de las fuentes siguen pendientes (3 de 29 completas) y falta la validación de calidad. Ver [[Carga de datos y plantillas]]. Los aliados todavía no han enviado datos.
 2. **Actividades 2.2 y 2.3 — Prototipo y despliegue.** Construir la plataforma `colflux.com` y ponerla en producción. Aquí trabajan juntos diseño, IA y datos.
 
 **Requisitos generales:**
@@ -35,7 +36,7 @@ Centraliza, estandariza y pone a disposición toda la información científica e
 
 ## Productos
 
-Están en rediseño con [[Paola (Diseño)]] y [[Fabio (Diseño)]].
+Están en rediseño con [[Paola Lozano]] y [[Fabio Rodríguez]].
 
 - [[Geoportal]]: el producto principal.
 - [[Dashboard]]
@@ -45,8 +46,11 @@ Están en rediseño con [[Paola (Diseño)]] y [[Fabio (Diseño)]].
 ## Técnico
 
 - [[Stack técnico]]
+- [[Carga de datos y plantillas]]
+- [[Diseño y accesibilidad]]
 - [[Retos técnicos]]
 
 ## Ritmo de trabajo
 
-- Reunión semanal del Objetivo 2. Toca firmar la lista de asistencia (ver [[Contrato PUJ-08677-26#Cláusulas críticas]]).
+- **Reunión semanal del Objetivo 2:** martes de 11:30 a. m. a 1:00 p. m., en Teams, hasta el 31 de diciembre de 2026. Cada persona cuenta sus avances de la semana. Hay que firmar la lista de asistencia (ver [[Contrato PUJ-08677-26#Cláusulas críticas]]).
+- Hay un grupo de WhatsApp del equipo para dudas rápidas.

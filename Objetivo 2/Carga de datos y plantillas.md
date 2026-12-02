@@ -1,0 +1,96 @@
+---
+tipo: tecnico
+---
+# Carga de datos y plantillas
+
+Así entran hoy los datos estructurados a [colflux.com](https://colflux.com). Es la base del reto [[Retos técnicos#1. Estandarización y ETL de datos semiestructurados]] y el punto donde entra el equipo de IA.
+
+## Cómo funciona (dic. 2026)
+
+1. Cada metodología tiene una **plantilla**. Hoy existen para **flujos, biomasa, COS y MOM**, y las torres tienen su propio formato de subida.
+2. La plantilla define **atributos obligatorios**, que en pantalla aparecen en amarillo.
+3. Si el archivo viene en la plantilla, "pasa derecho" a la plataforma.
+4. Si no, hay una **pantalla de mapeo** donde cada columna del archivo se asigna a una entidad y un campo del modelo (*modelo → campo → Mapear*). Las columnas sin asignar quedan como "sin mapear".
+5. Cada columna muestra un contador de **Validación** con los registros que tienen problemas. El botón está pensado para corregir los datos dentro de la plataforma, pero **todavía no hace nada**.
+
+### Estados de una fuente
+
+- Las fuentes pasan por *pendiente → procesada*, y luego quedan como **"promovidas"**.
+- Hay un proyecto de prueba llamado `TEST-bronce-temporal-borrar`, y en la reunión se habló de "copa bronce".
+- Todo indica una **arquitectura por capas de calidad (tipo medallion: bronce → plata → oro)**, pero falta confirmarlo con [[Viviana Bautista]]. Ver [[Preguntas abiertas]].
+
+## Entidades del modelo de datos
+
+Se ven en la lista desplegable de mapeo:
+
+| Grupo | Entidades |
+| --- | --- |
+| Unidad experimental | UnidadExperimental |
+| Unidad de muestreo | UnidadMuestreo |
+| Detalles de muestreo | Parcela, Transecto |
+| Sitio | Sitio |
+| Muestra ambiental | MuestraAmbiental |
+| Cobertura y vegetación | CoberturaManual, Vegetacion |
+| Carbono orgánico del suelo (COS) | SubmuestraSuelo |
+| Biomasa y otras | La lista sigue (no se alcanzó a ver completa) |
+
+Campos que se mencionaron o se vieron:
+
+- **Ubicación y muestreo:** `sitio`, `tipo_localizacion`, `latitud`, `longitud`, `sistema_referencia`, `tipo_unidad_muestreo`, `nombre_unidad_experimental`, `estado_actual` (estado de conservación).
+- **Cobertura y uso:** `cobertura_IPCC`, `cobertura_CLC`, `cobertura_IGBP`, `cobertura_Nombre_Local`, `uso_suelo_IPCC`, `tipo_disturbio`.
+- **Muestra ambiental (flujos):** `valor_flujo`, `unidad_flujo`, `soil_temp`, `air_temp`, `atm_press`, `relat_humid`, `dew_point`, `water_level_cm`, `pH`.
+
+### Listas de valores
+
+- **`sistema_referencia`:**
+  - `EPSG:4326` (WGS84);
+  - `EPSG:4686` (MAGNA-SIRGAS, el oficial de Colombia);
+  - `EPSG:4674` (SIRGAS2000);
+  - OTRO, indicando el código EPSG.
+- **`tipo_localizacion`:**
+  - exacta;
+  - aproximada a nivel de vereda (centroide de la vereda según el DANE);
+  - aproximada a nivel de municipio (centroide según el IGAC);
+  - inferida (coordenada aproximada según el ecosistema y el sitio).
+- **Tipo de muestreo:** probabilístico o no probabilístico.
+- **`estado_actual`:** intacto, ligeramente degradado, moderadamente degradado, severamente degradado, en recuperación natural, etc.
+
+## Proyectos y fuentes cargadas
+
+En la pantalla de gestión de datos, el 1 de diciembre de 2026:
+
+| Proyecto | Fuentes | Estado |
+| --- | --- | --- |
+| Ecopetrol (PUJ) | 2 | 2 pendientes |
+| IDEAM — Flujos GEI humedales altoandinos | 14 | 1 completa, 13 pendientes |
+| SWAMP | 3 | 2 completas, 1 pendiente (falta agregar metadatos) |
+| TEST-bronce-temporal-borrar | 5 | 5 pendientes |
+| **Total** | **29** | 3 completas, 26 pendientes, 0 con errores |
+
+Además están los datos de **RENARE**, ya separados en un conjunto "fácil" y uno "difícil" (de biomasa), para probar la **adaptación automática a la plantilla** que haría el equipo de IA.
+
+## Problemas conocidos
+
+Detectados en las pruebas de carga de [[Andrea Chaparro]] y [[Jenny Díaz]]. Detalle en [[2026-12-01 Reunión semanal OB2]].
+
+| Problema | Qué hay que hacer |
+| --- | --- |
+| La validación rechaza `EPSG:4326` (parece esperar `_`) | Aceptar los dos formatos y normalizarlos |
+| Variantes de escritura ("probabilístico" / "probabilistico", mayúsculas) | Normalizar tildes y mayúsculas antes de validar |
+| "Localización exacta" supera el límite de 12 caracteres | Revisar la longitud del campo o usar códigos |
+| Campos opcionales vacíos marcados como error (por ejemplo, 124 vacíos de `atm_press`) | Permitir vacíos en los campos no obligatorios |
+| Campos que deberían ser opcionales salen como obligatorios (unidad experimental, unidad de muestreo) | Ajustar la definición de la plantilla |
+| Falta la fecha del experimento | Agregarla, porque sirve para filtrar por año |
+| La plantilla de COS no tiene materia orgánica | Agregar el campo o la conversión (COS ≈ mitad de la materia orgánica) |
+| Falta `sitio` en la plantilla de flujos | Agregarlo |
+| La variable `momento` (inicial o final) sobra | Eliminarla |
+| Quien sube los datos queda como responsable | Separar quién carga y quién es responsable. No hay sistema de usuarios ni de roles |
+| Una fuente aparece como "promovida" aunque se quitaron filas sin carbono | Revisar la lógica de promoción |
+| Los usuarios no saben qué campo corresponde a cada columna "sin mapear" | Mejorar la ayuda del mapeo. **Aquí la IA podría sugerir el campo** |
+
+## Dónde entra la IA
+
+- **Adaptación automática a la plantilla:** sugerir o hacer el mapeo de columnas, empezando por los conjuntos de RENARE.
+- **Formatos que varían según el fabricante,** por ejemplo torres de LI-COR y Campbell.
+- **Normalización de valores** antes de validar: tildes, códigos EPSG, listas de valores.
+- **Ejercicio de Telegram:** comparar lo que la IA extrae de los audios con lo que la persona reporta. Ver [[Asistente IA y bot]].

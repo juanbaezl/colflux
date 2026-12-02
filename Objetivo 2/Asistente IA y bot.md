@@ -51,7 +51,13 @@ Se hizo con todo el equipo de COLFLUX (Objetivos 1, 2 y 3 y aliados) y **sigue e
 4. Las respuestas sirven para dos cosas:
    - **Vocabulario local.** El modelo debe entender palabras como "llovizna" y la forma en que cada territorio nombra sus ecosistemas, que cambia de un lugar a otro.
    - **Asociar lo cualitativo con lo cuantitativo.** Por ejemplo, relacionar "hay mucha neblina", "está inundado", "está lloviendo", "la vegetación se ve oscura" o la época del año con la medición de carbono que tomó la torre ese día.
-5. **Meta:** en Colombia hay muchos ecosistemas que no se pueden monitorear con sensores. La idea es combinar las descripciones con datos satelitales (temperatura, etc.) y con condiciones similares (altitud, temperatura, tipo de ecosistema). Así se podrían estimar emisiones en sitios sin instrumentos, en un monitoreo participativo a escala nacional.
+5. **Estado de la participación** (según la [[2026-12-01 Reunión semanal OB2]]):
+   - Responde poca gente. Casi todas las respuestas vienen del equipo de Jonas, de Edna y del equipo social. Del Objetivo 2, nadie.
+   - En **Calostros** la gente se cansaba a mitad del cuestionario de 31 preguntas y empezaba a responder "no sé" o "no aplica". Ahora se hace **una sola pregunta: "describe la foto"**.
+   - En **Monquentiva** solo respondieron 8 personas.
+   - Quedan dos grupos (cuatro fotos, dos semanas). Se enviará un correo recordatorio. **William y yo también vamos a participar.**
+   - [[Jenny Díaz]] tiene un análisis de quién respondió. Le falta muestrear los audios para comprobar si coinciden con lo que la IA extrae en la plantilla.
+6. **Meta:** en Colombia hay muchos ecosistemas que no se pueden monitorear con sensores. La idea es combinar las descripciones con datos satelitales (temperatura, etc.) y con condiciones similares (altitud, temperatura, tipo de ecosistema). Así se podrían estimar emisiones en sitios sin instrumentos, en un monitoreo participativo a escala nacional.
 
 Ver [[Contexto científico#Objetivo 3 — Componente social y apropiación]].
 

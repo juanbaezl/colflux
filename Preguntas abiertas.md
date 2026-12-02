@@ -9,10 +9,14 @@ Son dudas detectadas al armar la base. Cuando una se resuelve, el dato pasa a su
 
 - ¿Qué modelo se usa para analizar imágenes? El resumen consolidado decía "GenAI" y la transcripción de la reunión dice "Jin". Probablemente es **Gemini** ([[Stack técnico]]).
 - ¿Dónde y con qué motor se guarda la base de datos de información no estructurada (fotos)? ([[Stack técnico]])
-- ¿Quiénes son "los chicos" con los que se trabajó la estructura de datos la mañana del 1 de diciembre? ¿Son el frente de Datos?
-- ¿Qué stack tiene el backend? Lenguaje, framework, base de datos y proveedor de nube. ([[Stack técnico]])
+- ~~¿Quiénes son "los chicos" con los que se trabajó la estructura de datos la mañana del 1 de diciembre?~~ Probablemente el frente de datos: [[Andrea Chaparro]] y [[Jenny Díaz]] presentaron sus pruebas de carga en la [[2026-12-01 Reunión semanal OB2]].
+- ¿Qué stack tiene el backend? Lenguaje, framework, base de datos y proveedor de nube. El frontend usa React, Vite y Tailwind. ([[Stack técnico]])
 - ¿En qué repositorios están el asistente y el bot de Telegram?
-- ¿Ya existe un modelo de datos unificado, o hay que diseñarlo? ([[Retos técnicos#1. Estandarización y ETL de datos semiestructurados]])
+- ~~¿Ya existe un modelo de datos unificado?~~ Sí: hay entidades y plantillas por metodología. Ver [[Carga de datos y plantillas]] ([[2026-12-01 Reunión semanal OB2]]).
+- La carga tiene estados como "promovido" y un proyecto "TEST-bronce". ¿Es una arquitectura medallion (bronce, plata, oro)? ¿Qué condición tiene que cumplir un dato para pasar de una capa a otra? (Preguntarle a [[Viviana Bautista]].)
+- ¿Qué es la plantilla "MOM"? ¿Materia orgánica? ([[Carga de datos y plantillas]])
+- ¿Qué es RENARE exactamente, y dónde están los conjuntos "fácil" y "difícil"? ([[Carga de datos y plantillas]])
+- ¿Qué servicios de nube se decidió comprar en la reunión con la universidad del 1 de diciembre por la tarde? ([[Stack técnico]])
 - El Anexo 5 exige WhatsApp, y su API se paga. ¿Qué proveedor se usaría (API oficial de Meta, Twilio, etc.) y de qué rubro sale el costo? ([[Asistente IA y bot]])
 - ¿Hay presupuesto para pasar de las capas gratuitas a APIs de pago?
 
@@ -25,6 +29,8 @@ Son dudas detectadas al armar la base. Cuando una se resuelve, el dato pasa a su
 ## Personas y aliados
 
 - ¿Cuál es el correo de [[Juan Carlos Benavides]]?
-- ¿Cuáles son los apellidos y correos de [[Paola (Diseño)]] y [[Fabio (Diseño)]]?
-- ¿Quiénes componen el frente de Datos? ([[Objetivo 2]])
+- ~~¿Cuáles son los apellidos de Paola y Fabio?~~ Lozano y Rodríguez, según los nombres en Teams. Faltan sus correos.
+- ~~¿Quiénes componen el frente de Datos?~~ [[Andrea Chaparro]] y [[Jenny Díaz]]. ¿Martín también? ([[2026-12-01 Reunión semanal OB2]])
+- ¿Quiénes son **Martín, Gerald, Alejo, Jonas, Edna, María y Juliana**, que se mencionaron en la reunión semanal? Ver [[Directorio#Otras personas mencionadas]].
+- En la reunión semanal, ¿quién preguntó por el certificado SSL, William o yo?
 - ¿Cuál es el nombre exacto de "la corporación del medio ambiente"? En la reunión no se dijo "CDA"; eso venía del resumen consolidado. ¿En qué zonas trabaja cada aliado? ([[Aliados]])

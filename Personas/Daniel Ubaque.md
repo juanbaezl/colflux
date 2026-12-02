@@ -14,3 +14,4 @@ github: DanielUbaque
 - Contacto para despliegues y GitHub Actions (ver [[Stack técnico]]).
 - El equipo le dice "Dani".
 - Construyó el prototipo del bot de Telegram y el ejercicio de monitoreo participativo. Los explicó en la [[2026-12-01 Reunión de inicio]] (ver [[Asistente IA y bot]]).
+- Confirmó que el certificado SSL de colflux.com está previsto, pero no implementado ([[2026-12-01 Reunión semanal OB2]]).

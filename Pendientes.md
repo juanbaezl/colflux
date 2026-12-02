@@ -17,9 +17,14 @@ Las tareas usan el formato del plugin Tasks: `📅` es la fecha límite y `⏫` 
 - [ ] Investigar qué tan legal es que el bot tome la última ubicación registrada del dispositivo. Es una idea de [[William Herrera]], que me preguntó si yo sabía algo del tema ([[Retos técnicos#3. Geolocalización, privacidad y marco legal]])
 - [ ] Evaluar opciones técnicas y legales para capturar la ubicación y los metadatos (EXIF, marca de tiempo) en cada tipo de entrada: fotos, audios, archivos y texto ([[Retos técnicos#3. Geolocalización, privacidad y marco legal]])
 - [ ] Pedir la diapositiva con los sitios de trabajo de cada aliado ([[Aliados]])
+- [ ] Pedir acceso a los conjuntos de RENARE ("fácil" y "difícil") y revisar el mapeo manual en "Gestión de datos" antes de proponer el ETL ([[Carga de datos y plantillas]])
+- [ ] Preguntarle a [[Viviana Bautista]] cómo funcionan las capas de la carga (pendiente → promovido, "bronce") y el modelo de datos ([[Carga de datos y plantillas]])
+- [ ] Responder el ejercicio de fotos de Telegram (dos grupos más, cuatro fotos) ([[Asistente IA y bot#Monitoreo participativo (con el Objetivo 3)]])
+- [ ] Confirmar que Milena me agregó al grupo de WhatsApp del Objetivo 2
 - [ ] Descargar de la carpeta `Formatos` los modelos de plan de trabajo e informe mensual, para ir registrando avances desde la semana 1 ([[Recursos y accesos#Carpeta compartida (SharePoint PUJ)]])
 
 ## Recurrentes
 
+- Reunión semanal del Objetivo 2, los martes de 11:30 a. m. a 1:00 p. m., con los avances de la semana ([[Objetivo 2#Ritmo de trabajo]]).
 - Firmar la lista de asistencia en cada reunión ([[Contrato PUJ-08677-26#Cláusulas críticas]]).
 - Enviar el informe mensual con la planilla de seguridad social ([[Contrato PUJ-08677-26#Requisitos para cada pago]]).
