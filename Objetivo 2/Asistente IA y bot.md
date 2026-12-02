@@ -6,31 +6,52 @@ estado: prototipo
 
 Es el centro de mi rol. Ver [[Actividades y entregables]].
 
-## Qué hace hoy
+## Qué hace hoy (dic. 2026)
 
-- Consulta datos de la plataforma ([[Geoportal]]).
-- Descarga información.
-- Recibe fotos de ecosistemas. Tiene un filtro básico de relevancia: por ejemplo, rechaza fotos que no son de paisaje o de carbono.
-- Registra reportes manuales de temperatura o carbono, con ubicación.
+El asistente está en [colflux.com](https://colflux.com). Hay que estar **registrado** para reportar y descargar, para saber quién sube y quién consume la información.
+
+- **Consultar** los datos que ya están cargados en la plataforma ([[Geoportal]]).
+- **Descargar** la información disponible.
+- **Subir fotos.** La validación funciona en dos pasos:
+  1. ¿La foto tiene que ver con carbono? Si no (por ejemplo, la foto de un zapato), la rechaza.
+  2. ¿Es un paisaje? Si lo es, la interpreta (por ejemplo, "está soleado") y la guarda en una base de datos de información no estructurada.
+- **Reportar datos** de contenido de carbono o de temperatura. Ver el flujo abajo.
+- **ETL básico.** No logra cargar archivos semiestructurados cuya estructura no coincide con el modelo de datos, por ejemplo un archivo de biomasa con otro formato.
+
+> [!warning] Estado
+> Lo no estructurado se recibe y se procesa a medias: "funciona, pero le falta un montón de trabajo". Todavía no hay validación de calidad (ver [[Retos técnicos#2. Ingesta multiformato y validación]]).
+
+## Flujo para reportar un dato
+
+1. El usuario dice "quiero subir un dato" y el asistente le pregunta de qué tipo (contenido de carbono, temperatura, etc.).
+2. Para la ubicación hay dos opciones:
+   - **Compartir la ubicación actual** del dispositivo, en latitud y longitud.
+   - **Describirla:** ecosistema, vereda, departamento, municipio o páramo (por ejemplo, "páramo de Chingazo"). El asistente busca el punto. Esta opción es para quien tomó el dato sin señal y lo reporta después desde la casa.
+3. Los datos se muestran por **escalas** (vereda, ecosistema, municipio). Así se protege a los participantes que no quieren revelar su ubicación exacta, por ejemplo porque miden en su propia casa.
 
 ## Canales
 
-- **Actual:** prototipo en **Telegram**, porque es gratuito.
-- **Meta:** migrar a **WhatsApp**, que se usa mucho más en los territorios.
+- **Actual:** prototipo en **Telegram**, porque es gratis y fácil.
+- **Requerido:** el Anexo 5 especifica **WhatsApp**, que se usa mucho más en Colombia. Su API se paga.
 
 ## Modelos en uso (capa gratuita)
 
 - **Cerebras:** consulta de datos.
-- **GenAI:** análisis de imágenes. Falta confirmar qué proveedor es (ver [[Preguntas abiertas]]).
+- **Análisis de imágenes:** en la transcripción quedó como "Jin". Probablemente es **Gemini**, pero falta confirmarlo (ver [[Preguntas abiertas]]).
 
 Más detalle en [[Stack técnico]].
 
 ## Monitoreo participativo (con el Objetivo 3)
 
-1. Se envían fotos de sitios donde ya hay torres o sensores.
-2. Las comunidades describen el lugar con su propio vocabulario: neblina, lluvia, inundación, etc.
-3. La meta es entrenar modelos que asocien **descripción cualitativa + fotos + datos satelitales** con las **mediciones cuantitativas de carbono**.
-4. Con esos modelos se busca estimar datos en ecosistemas que no tienen sensores fijos.
+Se hizo con todo el equipo de COLFLUX (Objetivos 1, 2 y 3 y aliados) y **sigue en desarrollo**.
+
+1. El bot envía fotos de sitios donde hay una estación o un instrumento con un dato asociado. Las acompaña de instrucciones y preguntas basadas en las encuestas del Objetivo 3.
+2. Las personas describen el sitio con sus propias palabras, y el bot guarda las respuestas.
+3. **Requisito actual:** cada foto debe tener un dato medido **a la misma hora**. Por eso la PUJ les pide a quienes van a campo que tomen una foto en el momento de la medición.
+4. Las respuestas sirven para dos cosas:
+   - **Vocabulario local.** El modelo debe entender palabras como "llovizna" y la forma en que cada territorio nombra sus ecosistemas, que cambia de un lugar a otro.
+   - **Asociar lo cualitativo con lo cuantitativo.** Por ejemplo, relacionar "hay mucha neblina", "está inundado", "está lloviendo", "la vegetación se ve oscura" o la época del año con la medición de carbono que tomó la torre ese día.
+5. **Meta:** en Colombia hay muchos ecosistemas que no se pueden monitorear con sensores. La idea es combinar las descripciones con datos satelitales (temperatura, etc.) y con condiciones similares (altitud, temperatura, tipo de ecosistema). Así se podrían estimar emisiones en sitios sin instrumentos, en un monitoreo participativo a escala nacional.
 
 Ver [[Contexto científico#Objetivo 3 — Componente social y apropiación]].
 
@@ -41,4 +62,6 @@ Ver [[Contexto científico#Objetivo 3 — Componente social y apropiación]].
 
 ## Especificación
 
-Las especificaciones del bot y de la IA están en el **Anexo 5** (ver [[Recursos y accesos#Carpeta compartida (SharePoint PUJ)]]). Está pendiente revisarlo: ver [[Pendientes]].
+Las especificaciones del bot y la IA están en el **Anexo 5** (ver [[Recursos y accesos#Carpeta compartida (SharePoint PUJ)]]). Está pendiente revisarlo: ver [[Pendientes]].
+
+Fuente: [[2026-12-01 Reunión de inicio]].

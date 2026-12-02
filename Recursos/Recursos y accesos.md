@@ -5,7 +5,7 @@ tipo: recursos
 
 ## Plataforma
 
-- [colflux.com](https://colflux.com): el registro y el inicio de sesión funcionan con un código que llega al correo.
+- [colflux.com](https://colflux.com): hay que iniciar sesión con el correo que se le dio al equipo y elegir la opción de enviar un código, que llega al correo. Para reportar y descargar datos hay que estar registrado.
 
 ## GitHub
 
@@ -20,7 +20,9 @@ Se llama *Proyecto Colflux*.
 | --- | --- |
 | `Documento técnico y presupuesto` | **Anexo 2** (documento técnico general) y **Anexo 5** (especificaciones del bot y la IA) |
 | `Formatos` | Modelos de plan de trabajo e informe mensual |
-| `Objetivo 2` | Datos, planeación, listas de asistencia y la carpeta de IA |
+| `Objetivo 2` | Datos, planeación, listas de asistencia y plataforma. Dentro de plataforma está la carpeta de **inteligencia artificial**, que crearon para nuestros documentos y trabajo |
+
+El resto de la carpeta del proyecto no la toca el Objetivo 2, pero la compartieron completa para que tengamos acceso a los Anexos y a los Formatos.
 
 ## Biblioteca para contratistas
 

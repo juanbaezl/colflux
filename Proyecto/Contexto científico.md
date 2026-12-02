@@ -13,7 +13,12 @@ COLFLUX busca cuantificar y democratizar el conocimiento sobre carbono y gases d
    - mapas de carbono en páramos,
    - mapas de gestión de incertidumbre.
 
-**Estado (dic. 2026):** el primer año se dedicó al diseño experimental y a comprar insumos. Los [[Aliados]] apenas están arrancando los monitoreos.
+Además hay dos líneas de cuantificación (quién hace cada una está en [[Aliados]]):
+
+- cuantificación y transporte de carbono: flujos de GEI y contenidos de carbono;
+- cuantificación de contenidos de carbono en páramos y humedales.
+
+**Estado (dic. 2026):** el primer año se dedicó al diseño experimental y a comprar insumos. Los [[Aliados]] apenas están arrancando los monitoreos y todavía no han enviado datos.
 
 Cada grupo aliado es autónomo en su experimento y entrega **bases de datos semiestructuradas**, cada una con su propio formato. Esto genera el principal reto de datos del [[Objetivo 2]]: ver [[Retos técnicos#1. Estandarización y ETL de datos semiestructurados]].
 

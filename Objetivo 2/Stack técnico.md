@@ -15,12 +15,16 @@ tipo: tecnico
 | Uso | Proveedor |
 | --- | --- |
 | Consulta de datos | Cerebras |
-| Análisis de imágenes | GenAI (proveedor por confirmar) |
+| Análisis de imágenes | "Jin" según la transcripción. Probablemente Gemini, por confirmar |
+
+## Almacenamiento
+
+- Las fotos que llegan al asistente se guardan en una base de datos de información no estructurada. Falta saber qué motor usa.
 
 ## Ingesta de datos de sensores
 
-- No hay telemetría. Ni siquiera las torres Eddy Covariance, que son las únicas que miden 24/7, la tienen.
-- Los datos se descargan a mano en campo como **CSV**.
+- No hay telemetría. Ni siquiera las torres Eddy Covariance, que son las únicas que miden 24/7, tienen un módulo satelital.
+- Los datos se descargan a mano en campo como **CSV**. Los instrumentos de flujos también entregan CSV.
 
 ## Por documentar
 
