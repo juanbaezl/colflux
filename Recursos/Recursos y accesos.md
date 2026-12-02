@@ -7,9 +7,20 @@ tipo: recursos
 
 - [colflux.com](https://colflux.com): hay que iniciar sesión con el correo que se le dio al equipo y elegir la opción de enviar un código, que llega al correo. Para reportar y descargar datos hay que estar registrado.
 
+## Enlaces del proyecto
+
+| Recurso | Enlace |
+| --- | --- |
+| Plataforma | [colflux.com](https://colflux.com) (mismo servidor que `44.213.47.34`) |
+| Wiki del equipo | [colflux.github.io/context](https://colflux.github.io/context/) |
+| Guía de desarrollo local | [Levantar el ecosistema COLFLUX](https://colflux.github.io/context/arquitectura/guia-desarrollo-local/) |
+| Bot de Telegram | [@COLFLUXBOT](https://t.me/COLFLUXBOT) |
+| Instagram | [@col_flux](https://www.instagram.com/col_flux/) |
+| Página en la Javeriana | [Pesquisa — COLFLUX](https://www.javeriana.edu.co/pesquisa/carbono-cambio-climatico-colflux/) |
+
 ## GitHub
 
-- Organización: [github.com/colflux](https://github.com/colflux).
+- Organización: [github.com/colflux](https://github.com/colflux). Los repositorios son públicos; el inventario está en [[Arquitectura y repositorios#Repositorios]].
 - [[Daniel Ubaque]] (`DanielUbaque`) envió la invitación el 2 de diciembre de 2026. **Expira a los 7 días.** Ver [[Pendientes]].
 
 ## Carpeta compartida (SharePoint PUJ)

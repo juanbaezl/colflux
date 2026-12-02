@@ -33,13 +33,17 @@ El asistente está en [colflux.com](https://colflux.com). Hay que estar **regist
 
 - **Actual:** prototipo en **Telegram**, porque es gratis y fácil.
 - **Requerido:** el Anexo 5 especifica **WhatsApp**, que se usa mucho más en Colombia. Su API se paga.
+  - No existe ninguna integración con WhatsApp en el código (F54 y F40).
+  - En el roadmap está para abril–septiembre de 2027, después de que termine mi contrato. Ver [[Catálogo de funcionalidades y roadmap]].
+- **Formulario web "Reportar":** hoy es una demo. Confirma en pantalla, pero no guarda nada en el servidor.
 
-## Modelos en uso (capa gratuita)
+## Cómo está construido
 
-- **Cerebras:** consulta de datos.
-- **Análisis de imágenes:** en la transcripción quedó como "Jin". Probablemente es **Gemini**, pero falta confirmarlo (ver [[Preguntas abiertas]]).
+Lo construye el servicio [[Motor de IA (ia-functions)]], que incluye el bot de Telegram ([@COLFLUXBOT](https://t.me/COLFLUXBOT)). Ahí está el detalle de la arquitectura, los proveedores de LLM, las herramientas y lo que falta.
 
-Más detalle en [[Stack técnico]].
+- **Modelos:** se mencionaron Cerebras para consultar datos y "Jin" para imágenes. El repo tiene configurados Cerebras, Groq, **Gemini**, Anthropic y Ollama, así que "Jin" casi seguro es Gemini.
+- Hoy el chat está montado en toda la plataforma, pero **no sabe qué está viendo el usuario en el mapa**.
+- ⚠️ El chat probablemente falla en `https://colflux.com`. Ver [[Motor de IA (ia-functions)#Hallazgos en producción (2 de diciembre de 2026)]].
 
 ## Monitoreo participativo (con el Objetivo 3)
 

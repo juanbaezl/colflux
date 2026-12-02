@@ -46,6 +46,9 @@ Están en rediseño con [[Paola Lozano]] y [[Fabio Rodríguez]].
 ## Técnico
 
 - [[Stack técnico]]
+- [[Arquitectura y repositorios]]
+- [[Motor de IA (ia-functions)]]: mi punto de partida
+- [[Catálogo de funcionalidades y roadmap]]
 - [[Carga de datos y plantillas]]
 - [[Diseño y accesibilidad]]
 - [[Retos técnicos]]

@@ -5,9 +5,12 @@ tipo: contrato
 
 Estas son las obligaciones del [[Contrato PUJ-08677-26]]. Casi todo gira alrededor del [[Asistente IA y bot]].
 
+> [!tip] Punto de partida
+> El código que ya existe para cada actividad está en [[Motor de IA (ia-functions)#Cómo encaja con mis actividades]].
+
 ## Actividades específicas
 
-1. **Integración con APIs de IA.** Configurar y mantener la integración con servicios de IA generativa, tanto comerciales como de código abierto. Estado actual: [[Stack técnico#Modelos de IA (capa gratuita actual)]].
+1. **Integración con APIs de IA.** Configurar y mantener la integración con servicios de IA generativa, tanto comerciales como de código abierto. Estado actual: [[Motor de IA (ia-functions)#Proveedores de LLM]].
 2. **Flujo RAG.** Desarrollar la generación aumentada por recuperación que conecta el asistente con las bases de datos del proyecto. Fuentes candidatas: datos del [[Geoportal]] y [[Wiki COLFLUX]].
 3. **Embeddings y búsqueda híbrida.** Usar modelos multilingües adaptados a los términos locales de las comunidades. Se conecta con el [[Asistente IA y bot#Monitoreo participativo (con el Objetivo 3)]].
 4. **Tool calling.** Desarrollar y mantener herramientas para que el asistente consulte en tiempo real mediciones, sitios y variables ambientales a través del backend.

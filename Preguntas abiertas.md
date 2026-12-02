@@ -7,17 +7,21 @@ Son dudas detectadas al armar la base. Cuando una se resuelve, el dato pasa a su
 
 ## Técnicas
 
-- ¿Qué modelo se usa para analizar imágenes? El resumen consolidado decía "GenAI" y la transcripción de la reunión dice "Jin". Probablemente es **Gemini** ([[Stack técnico]]).
-- ¿Dónde y con qué motor se guarda la base de datos de información no estructurada (fotos)? ([[Stack técnico]])
+- ¿Qué modelo se usa para analizar imágenes? El resumen decía "GenAI" y la transcripción "Jin". `ia-functions` tiene configurado `gemini-3.5-flash-lite`, así que casi seguro es **Gemini**. Falta confirmar qué `LLM_PROVIDER` y qué respaldo están activos en producción ([[Motor de IA (ia-functions)]]).
+- ~~¿Dónde se guarda la información no estructurada (fotos)?~~ Los archivos del chat van a un bucket de Lightsail, y los documentos indexados a Postgres + pgvector ([[Motor de IA (ia-functions)]]).
+- ¿Por qué se apagó Insights IA el 20 de septiembre de 2026 (commit `7acfa13`)? ¿Fue por costo, por estabilidad o por calidad? Condiciona qué proveedor usar ([[Catálogo de funcionalidades y roadmap]]).
+- El roadmap deja WhatsApp y la IA ampliada para abril–septiembre de 2027, pero mi contrato termina el 30 de marzo de 2027. ¿Qué se adelanta? ([[Catálogo de funcionalidades y roadmap]])
+- ¿El chat falla de verdad en `https://colflux.com` por la ruta `http:/ia`? Hay que confirmarlo en el navegador ([[Motor de IA (ia-functions)#Hallazgos en producción (2 de diciembre de 2026)]]).
+- ¿Se puede cambiar el modelo de embeddings (`all-MiniLM-L6-v2`, de inglés) por uno multilingüe? Implica volver a indexar ([[Motor de IA (ia-functions)]]).
 - ~~¿Quiénes son "los chicos" con los que se trabajó la estructura de datos la mañana del 1 de diciembre?~~ Probablemente el frente de datos: [[Andrea Chaparro]] y [[Jenny Díaz]] presentaron sus pruebas de carga en la [[2026-12-01 Reunión semanal OB2]].
-- ¿Qué stack tiene el backend? Lenguaje, framework, base de datos y proveedor de nube. El frontend usa React, Vite y Tailwind. ([[Stack técnico]])
-- ¿En qué repositorios están el asistente y el bot de Telegram?
+- ~~¿Qué stack tiene el backend?~~ Django + DRF + PostGIS en AWS Lightsail ([[Stack técnico]], según la wiki).
+- ~~¿En qué repositorios están el asistente y el bot de Telegram?~~ Los dos en [`ia-functions`](https://github.com/colflux/ia-functions) ([[Motor de IA (ia-functions)]]).
 - ~~¿Ya existe un modelo de datos unificado?~~ Sí: hay entidades y plantillas por metodología. Ver [[Carga de datos y plantillas]] ([[2026-12-01 Reunión semanal OB2]]).
-- La carga tiene estados como "promovido" y un proyecto "TEST-bronce". ¿Es una arquitectura medallion (bronce, plata, oro)? ¿Qué condición tiene que cumplir un dato para pasar de una capa a otra? (Preguntarle a [[Viviana Bautista]].)
-- ¿Qué es la plantilla "MOM"? ¿Materia orgánica? ([[Carga de datos y plantillas]])
+- ~~¿La carga usa capas tipo medallion?~~ Es una propuesta escrita en la wiki (bronce, plata, oro), todavía no decidida. Sigue abierto qué se implementó de verdad en `/etl/upload-bronce` y en la "promoción" (preguntarle a [[Viviana Bautista]]) ([[Carga de datos y plantillas]]).
+- ~~¿Qué es la plantilla "MOM"?~~ Materia orgánica muerta (wiki).
 - ¿Qué es RENARE exactamente, y dónde están los conjuntos "fácil" y "difícil"? ([[Carga de datos y plantillas]])
 - ¿Qué servicios de nube se decidió comprar en la reunión con la universidad del 1 de diciembre por la tarde? ([[Stack técnico]])
-- El Anexo 5 exige WhatsApp, y su API se paga. ¿Qué proveedor se usaría (API oficial de Meta, Twilio, etc.) y de qué rubro sale el costo? ([[Asistente IA y bot]])
+- El Anexo 5 exige WhatsApp, y su API se paga. ¿Qué proveedor se usaría (API oficial de Meta, Twilio, etc.) y de qué rubro sale el costo? En el código no hay ninguna integración todavía ([[Asistente IA y bot]]).
 - ¿Hay presupuesto para pasar de las capas gratuitas a APIs de pago?
 
 ## Contrato y administración

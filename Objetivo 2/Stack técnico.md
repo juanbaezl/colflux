@@ -3,51 +3,32 @@ tipo: tecnico
 ---
 # Stack técnico
 
-## Infraestructura y despliegue
+Resumen rápido. El detalle está en [[Arquitectura y repositorios]] y en [[Motor de IA (ia-functions)]].
 
-- **Alojamiento:** en la nube, con copias de seguridad en servidores de la PUJ.
-- **Repositorios:** organización de GitHub [`colflux`](https://github.com/colflux). La administra [[Daniel Ubaque]].
-- **CI/CD:** GitHub Actions, con despliegue automático a los servidores institucionales.
-- **Dominio:** [colflux.com](https://colflux.com).
-- **HTTPS:** **todavía no hay certificado SSL**; el navegador muestra el sitio como "No seguro". [[Daniel Ubaque]] confirmó que está previsto, pero falta implementarlo. Mientras tanto, la carga de datos viaja sin cifrar.
-- **Ambientes:** se estaba montando la infraestructura de pruebas.
-- **Servicios de nube:** se estaban definiendo con la universidad, a partir de una cotización inicial. Hay que comprarlos antes de que termine 2026. Ver [[Preguntas abiertas]].
-
-## Frontend
-
-- **React + Vite + Tailwind**, con componentes propios y variables CSS (según el correo de Fabio).
-- El sistema de diseño se va a conectar a Tailwind con tokens. Ver [[Diseño y accesibilidad]].
-- Menú del sitio: Inicio, Mapas, Datos, Wiki, Reportar, Modelo de datos, Gestión de datos, Equipo.
-- La API del backend responde en la ruta `/api`.
-
-## Modelos de IA (capa gratuita actual)
-
-| Uso | Proveedor |
+| Capa | Tecnología |
 | --- | --- |
-| Consulta de datos | Cerebras |
-| Análisis de imágenes | "Jin" según la transcripción. Probablemente Gemini, por confirmar |
+| **Frontend** | React + TypeScript + Vite + Tailwind, mapas con MapLibre, Redux Toolkit. Repo [`frontend`](https://github.com/colflux/frontend) |
+| **Backend** | Django + Django REST Framework (autenticación por token) + Gunicorn, con PostgreSQL/PostGIS. Repo [`backend`](https://github.com/colflux/backend) |
+| **IA** | FastAPI con arquitectura hexagonal, RAG sobre pgvector, tool-calling con servidor MCP, embeddings `all-MiniLM-L6-v2`. Repo [`ia-functions`](https://github.com/colflux/ia-functions) |
+| **LLM** | Groq por defecto. Cerebras, Gemini, Anthropic y Ollama están como alternativas o respaldo. Groq y Cerebras usan `gpt-oss-120b`. Falta confirmar cuál está activo en producción |
+| **Bot** | Telegram ([@COLFLUXBOT](https://t.me/COLFLUXBOT)), en `ia-functions/telegram_bot`. Incluye transcripción de audio |
+| **Infraestructura** | AWS Lightsail (`44.213.47.34`), nginx, Docker Compose por repo, base de datos administrada de Lightsail y bucket de Lightsail para archivos |
+| **CI/CD** | GitHub Actions: cuando un PR se mergea a `main`, despliega por SSH |
+| **Documentación** | MkDocs Material (repo `context`), publicada en [colflux.github.io/context](https://colflux.github.io/context/) |
+| **Analítica web** | Google Tag Manager |
 
-## Datos
+## Estado de la infraestructura (2 de diciembre de 2026)
 
-- Carga de datos por plantillas, con mapeo y validación. Ver [[Carga de datos y plantillas]].
-
-## Almacenamiento
-
-- Las fotos que llegan al asistente se guardan en una base de datos de información no estructurada. Falta saber qué motor usa.
+- **HTTPS ya está activo** en colflux.com, con redirección desde HTTP. En la reunión del 1 de diciembre [[Daniel Ubaque]] había dicho que faltaba. Pero probablemente esto rompió el chat: ver [[Motor de IA (ia-functions)#Hallazgos en producción (2 de diciembre de 2026)]].
+- **Copias de seguridad:** el Anexo dice que deben guardarse en servidores de la PUJ. No he visto cómo se hacen.
+- **Servicios de nube:** se estaban definiendo con la universidad para comprarlos antes de que termine 2026. Ver [[Preguntas abiertas]].
+- El roadmap incluye apagar la infraestructura de otras nubes que ya no se usa, como Render.
 
 ## Ingesta de datos de sensores
 
 - No hay telemetría. Ni siquiera las torres Eddy Covariance, que son las únicas que miden 24/7, tienen un módulo satelital.
 - Los datos se descargan a mano en campo como **CSV**. Los instrumentos de flujos también entregan CSV.
 - La subida de torres ya funciona para el formato que se usa hoy. Otros fabricantes (LI-COR, Campbell) pueden tener formatos distintos. En el geoportal, los datos de torres se muestran promediados por día.
+- En la wiki hay una guía para pasar los datos de torres de EddyPro a ReddyProc, y una propuesta de modelo de datos para series de tiempo de torres.
 
-## Por documentar
-
-- Lenguajes y frameworks del backend y del frontend.
-- Base de datos y modelo de datos unificado.
-- Proveedor de nube.
-- Repositorios del asistente y del bot.
-
-Ver [[Preguntas abiertas]].
-
-Relacionado: [[Retos técnicos]] · [[Asistente IA y bot]]
+Relacionado: [[Carga de datos y plantillas]] · [[Diseño y accesibilidad]] · [[Retos técnicos]]

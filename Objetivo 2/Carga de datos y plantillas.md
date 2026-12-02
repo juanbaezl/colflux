@@ -13,11 +13,21 @@ Así entran hoy los datos estructurados a [colflux.com](https://colflux.com). Es
 4. Si no, hay una **pantalla de mapeo** donde cada columna del archivo se asigna a una entidad y un campo del modelo (*modelo → campo → Mapear*). Las columnas sin asignar quedan como "sin mapear".
 5. Cada columna muestra un contador de **Validación** con los registros que tienen problemas. El botón está pensado para corregir los datos dentro de la plataforma, pero **todavía no hace nada**.
 
-### Estados de una fuente
+### Estados y capas de calidad
 
-- Las fuentes pasan por *pendiente → procesada*, y luego quedan como **"promovidas"**.
-- Hay un proyecto de prueba llamado `TEST-bronce-temporal-borrar`, y en la reunión se habló de "copa bronce".
-- Todo indica una **arquitectura por capas de calidad (tipo medallion: bronce → plata → oro)**, pero falta confirmarlo con [[Viviana Bautista]]. Ver [[Preguntas abiertas]].
+- **En el backend:** el modelo `CargaArchivo` tiene los estados `subido → mapeado → validado → importado`. Funcionan **por archivo completo, no por registro**.
+  - También guarda `origen_mapeo` (`manual` o `ia_chat`), `validado_por` y `fecha_validacion`.
+  - `MapeoColumna` admite transformaciones: búsqueda en tablas, regex, escala, etc.
+- **En el frontend:** hay rutas `/etl/upload-bronce`, `/etl/upload-torre`, `/etl/mapeo`, `/etl/datos` y `/etl/reglas/{campo,detalle,validacion}`, y las fuentes aparecen como "promovidas".
+- **Capas de calidad (bronce, plata, oro):** es una **propuesta escrita en la wiki, todavía no decidida**:
+  - **Bronce:** el dato crudo tal como llegó. Se guarda siempre.
+  - **Plata:** el dato que pasó las reglas duras (tipos, rangos, obligatorios, duplicados) o que alguien con el rol adecuado corrigió.
+  - **Oro:** el dato curado, listo para publicar y para alimentar modelos.
+- **Roles que propone:** quién sube, quién valida o corrige, quién *solicita* una corrección (pensado para Martín, el ecólogo) y quién define las reglas.
+- **Primera versión propuesta:** reglas duras automáticas primero; el módulo de reglas personalizadas queda para una segunda fase.
+- **Por qué surgió:** Martín le estaba diciendo directamente al Objetivo 1 que sus datos "están mal", y eso generó roces. La revisión de calidad se hace hoy a mano en una reunión de los martes a las 2 p. m.
+
+Fuente: wiki, [Calidad de datos: zonas, roles y reglas de validación](https://colflux.github.io/context/arquitectura/calidad-datos-zonas/).
 
 ## Entidades del modelo de datos
 
@@ -88,8 +98,21 @@ Detectados en las pruebas de carga de [[Andrea Chaparro]] y [[Jenny Díaz]]. Det
 | Una fuente aparece como "promovida" aunque se quitaron filas sin carbono | Revisar la lógica de promoción |
 | Los usuarios no saben qué campo corresponde a cada columna "sin mapear" | Mejorar la ayuda del mapeo. **Aquí la IA podría sugerir el campo** |
 
+## Plantillas documentadas en la wiki
+
+Cada plantilla tiene su página en la wiki, con el metadato y el dato:
+
+- [Biomasa](https://colflux.github.io/context/arquitectura/plantilla-metadato-dato-biomasa/)
+- [COS](https://colflux.github.io/context/arquitectura/plantilla-metadato-dato-cos/)
+- [**MOM** (materia orgánica muerta)](https://colflux.github.io/context/arquitectura/plantilla-metadato-dato-mom/)
+- [CO₂/CH₄/N₂O de cámaras](https://colflux.github.io/context/arquitectura/plantilla-metadato-dato-co2-camaras/)
+- [CO₂ de torre EC](https://colflux.github.io/context/arquitectura/plantilla-metadato-dato-co2/)
+
+Los nombres de columna siguen el estándar **BADM de AmeriFlux**.
+
 ## Dónde entra la IA
 
+- **El mapeo asistido por IA ya existe:** en el chat, `proponer_mapeo_columnas` / `confirmar_mapeo_columnas` consultan el catálogo de campos del backend, y la IA propone el mapeo con confirmación humana. Ver [[Motor de IA (ia-functions)#Herramientas del agente (MCP)]]. **El punto de partida es mejorar esto, no empezar de cero.**
 - **Adaptación automática a la plantilla:** sugerir o hacer el mapeo de columnas, empezando por los conjuntos de RENARE.
 - **Formatos que varían según el fabricante,** por ejemplo torres de LI-COR y Campbell.
 - **Normalización de valores** antes de validar: tildes, códigos EPSG, listas de valores.

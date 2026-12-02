@@ -39,6 +39,12 @@ La plataforma tiene que aceptar y validar entradas no estructuradas antes de gua
 2. **Plausibilidad con la última ubicación registrada** del dispositivo: detectar reportes imposibles, por ejemplo alguien que está en Santa Marta y 3 horas después reporta desde un humedal. Lo propuso [[William Herrera]], y queda por validar si es legal.
 3. **Foto anclada al punto, como en Google Maps:** con un aviso de consentimiento explícito que explique por qué se necesita la ubicación.
 
+**Lo que dice la wiki:**
+
+- **F58 (Habeas Data, Ley 1581 de 2012):** no hay nada en el código. No existe política de privacidad, consentimiento ni anonimización. Está planeado para después del RBAC completo, en 6–12 meses.
+- **F54 y F63:** tienen abierto el pendiente de consentimiento para extraer indicadores de las conversaciones.
+- **Login o datos abiertos:** el grupo de Nariño pidió restringir todo el acceso sin login. Ver [[Catálogo de funcionalidades y roadmap#Riesgos que pueden mover el roadmap]].
+
 **Lo que falta resolver:**
 
 - Cómo aplicar esto a cada formato: fotos, descripciones, archivos y audios.
