@@ -61,3 +61,4 @@ Están en rediseño con [[Paola Lozano]] y [[Fabio Rodríguez]].
 
 - **Reunión semanal del Objetivo 2:** martes de 11:30 a. m. a 1:00 p. m., en Teams, hasta el 31 de diciembre de 2026. Cada persona cuenta sus avances de la semana. Hay que firmar la lista de asistencia (ver [[Contrato PUJ-08677-26#Cláusulas críticas]]).
 - Hay un grupo de WhatsApp del equipo para dudas rápidas.
+- **Inducción del frente de IA (diciembre de 2026):** las dos primeras semanas son para tomar contexto. Las dudas se llevan en forma de **cuestionario** y se responden punto por punto en reuniones, como hizo el equipo de diseño. La primera es el lunes 7 de diciembre ([[2026-12-02 Revisión de la plataforma]]).

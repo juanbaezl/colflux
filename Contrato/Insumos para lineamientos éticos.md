@@ -37,6 +37,6 @@ Este es el material de base para uno de mis entregables: el **"Documento de line
 
 - La política de tratamiento de datos de la PUJ.
 - El resultado de la revisión de jurídica.
-- El Anexo 5, que todavía falta.
+- El [[Anexo 2 - Documento técnico|Anexo 2]], en lo que pide sobre el bot y la IA.
 
 Relacionado: [[Contrato PUJ-08677-26]] · [[Motor de IA (ia-functions)]]

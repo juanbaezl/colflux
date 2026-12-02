@@ -5,7 +5,7 @@ revisado: 2026-12-02
 ---
 # Infraestructura y proveedores de IA
 
-Son los análisis que hizo el equipo para decidir qué nube y qué servicios de IA comprar. Probablemente fueron la base de la reunión del 1 de diciembre de 2026 con la universidad ([[2026-12-01 Reunión semanal OB2]]). La infraestructura actual está en [[Arquitectura y repositorios]].
+Son los análisis que hizo el equipo para decidir qué nube y qué servicios de IA comprar. Probablemente fueron la base de la reunión del 1 de diciembre de 2026 con la universidad ([[2026-12-01 Reunión semanal OB2]]), en la que se autorizaron recursos para el segundo prototipo (ver abajo). Las rutas y los servicios del servidor están en [[Arquitectura y repositorios]].
 
 ## Comparación de nubes (`COLFLUX proveedores cloud.docx`)
 
@@ -47,9 +47,28 @@ Es la evaluación de Bedrock como servicio de IA administrado y sin servidores e
   - Gemma 3 27B (requiere 24 GB de VRAM).
 - **Herramientas:** Ollama, LM Studio, AnythingLLM, LlamaIndex, LangChain o código propio. `ia-functions` **escogió código propio** con soporte para Ollama.
 
+## Infraestructura actual y próxima fase
+
+Fuente: lo que explicó [[Daniel Ubaque]] en la [[2026-12-02 Revisión de la plataforma]].
+
+- **Por qué Lightsail y no EC2:** tiene **costo fijo**. En la universidad es difícil justificar una factura que cambia cada mes. Además es fácil de montar y de escalar: se clona la máquina en una más grande.
+- **Hoy hay una sola máquina** (`colflux-4gb`: 4 GB de RAM, 2 vCPU, 80 GB de SSD, Ubuntu, Virginia). Ahí corren el frontend, el backend, ia-functions y los modelos (Whisper y embeddings). **La memoria está al máximo y el disco se está quedando corto.**
+- **Bases de datos administradas** (PostgreSQL, 40 GB cada una):
+  - `colflux-DB` (16.14): mediciones y datos estructurados;
+  - `COLFLUX-IA` (18.6): documentos, entrevistas e imágenes, con pgvector.
+- **Se paga con créditos gratuitos de AWS:** empezaron con USD 100 y se ganan más haciendo actividades.
+- **Próxima fase (segundo prototipo):** el **1 de diciembre de 2026 se autorizaron recursos**, en forma de créditos de AWS, para crear entre una y tres máquinas dentro de un tope de dinero.
+  - El plan inicial eran **dos máquinas**: una para el frontend y otra, más potente, para el backend y la IA.
+  - En la reunión se habló de tener **tres**: frontend, backend e IA.
+  - Yo propuse servir el frontend en un hosting gratuito (tipo Vercel) y poner la IA en una máquina aparte, porque un modelo propio o Whisper grande van a pedir GPU. [[William Herrera]] cree que la GPU no está lejos.
+  - Separar el frontend del backend está previsto para **comienzos de enero de 2027**.
+- **DTI de la Javeriana:** el 1 de diciembre envió recomendaciones de seguridad. Incluyen **monitorear los tokens** y **decidir entre APIs externas o un modelo propio**. La plataforma también debe pasar por el programa de revisión de vulnerabilidades de la DTI. nginx podría cambiarse por un WAF.
+- **Bedrock** sigue en evaluación, para enrutar entre modelos y monitorear tokens.
+
 ## Decisiones pendientes
 
-- **¿Qué se compró o se va a comprar?** ¿Qué nube, con GPU o no, y con Bedrock o no? Ver [[Preguntas abiertas]].
-- **¿Qué proveedor de LLM queda como principal** cuando se pase a un plan de pago?
+- **¿Cuánto se autorizó exactamente** y en qué máquinas se va a gastar? ¿Dos o tres? ¿Alguna con GPU? Ver [[Preguntas abiertas]].
+- **¿APIs externas o modelo propio?** La DTI pidió decidirlo.
+- **¿Qué proveedor de LLM queda como principal** cuando se pase a un plan de pago? Hoy es Cerebras, con créditos ([[Motor de IA (ia-functions)#Proveedores de LLM y capacidad]]). En la consola de Cerebras se veían estos precios por millón de tokens: `gpt-oss-120b` a USD 0,35 de entrada y 0,75 de salida; Qwen 3.8 27B a 0,99 y 1,49.
 
 Relacionado: [[Stack técnico]] · [[Anexo 2 - Documento técnico#Lo planeado frente a lo que existe]]

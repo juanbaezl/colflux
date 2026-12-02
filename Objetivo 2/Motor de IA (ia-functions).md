@@ -15,7 +15,7 @@ Es el servicio que hay detrás del [[Asistente IA y bot]] y **la pieza central d
 - **Autor principal:** [[Daniel Ubaque]], con unos 40 commits. [[Milena González]] revisa y fusiona los PR.
 - Cada funcionalidad tiene su spec en `specs/`, con contexto, cambios, plan por fases y verificación. **Ese es el estilo que hay que seguir.**
 - Los cambios se prueban en un **ambiente de laboratorio** (su propio backend, base y bucket con prefijo `lab/`) antes de ir a producción.
-- ⚠️ **No hay pruebas automáticas en el repo.** Se menciona una batería `pruebas-ia/bateria.py`, pero no está versionada.
+- ⚠️ **No hay pruebas automáticas en el repo.** Se menciona una batería `pruebas-ia/bateria.py`, pero no está versionada. Según Dani, la evaluación ha sido **manual**: se arma un banco de preguntas, se revisan las respuestas y se ajusta el contexto. **No está documentada.** Dani tiene un anexo con el flujo básico de pruebas y quedó en compartirlo ([[2026-12-02 Revisión de la plataforma]]).
 - **Despliegue:** cuando se fusiona un PR a `main`, GitHub Actions entra por SSH al servidor y ejecuta `git reset --hard` + `docker compose build` + `up -d --wait`. Ver [[Arquitectura y repositorios]].
 
 ## Arquitectura
@@ -48,13 +48,15 @@ flowchart LR
 
 ## Proveedores de LLM y capacidad
 
+- **En producción** (lo confirmó [[Daniel Ubaque]] en la [[2026-12-02 Revisión de la plataforma]]): **Cerebras es el principal**, se usa por API con créditos, y el código cambia solo a Groq si se le acaban los tokens. El consumo empezó con el ejercicio de Telegram, en noviembre de 2026.
 - Configuración recomendada en las specs: **`LLM_PROVIDER=cerebras`, `LLM_RESPALDO=groq,gemini`**. Groq y Cerebras usan `gpt-oss-120b`; Gemini, `gemini-3.5-flash-lite`. También hay adaptadores para Anthropic y Ollama.
 - **`FailoverProvider`:**
   - no reintenta, con un tiempo máximo de 45 s;
   - ante cuota agotada, error 5xx, falla de conexión o error 400, pasa al siguiente proveedor;
   - después de un 429, deja ese proveedor en pausa el tiempo que pida (20 s por defecto, máximo 120);
   - si todos fallan, avisa que el servicio está saturado.
-- **Imágenes:** Gemini (`IMAGE_MODEL`). "Jin" = Gemini, confirmado en el código.
+- **Imágenes:** Gemini (`IMAGE_MODEL`), con la capa gratuita. "Jin" = Gemini, confirmado en el código y por Dani. **Gemini mira la foto antes de que la persona la describa**, así queda una conclusión propia con qué contrastar la descripción.
+- **Barreras de tema: no hay.** El chat responde cualquier cosa, por ejemplo historia o código en Python, y eso gasta tokens. Solo se filtran los archivos que no tienen que ver con el proyecto. Lo confirmé con Dani el 2 de diciembre de 2026 ([[2026-12-02 Revisión de la plataforma]]).
 - **Capacidad real con planes gratuitos:** **unas pocas preguntas por minuto.** Cerebras permite unas 5 peticiones por minuto, Groq unos 8.000 tokens por minuto, y Gemini respondía 503 "alta demanda". Para más capacidad hay que pagar. Antes de estos cambios había esperas de 55 a 120 s.
 - `temperature=0`, para que la misma pregunta dé la misma respuesta.
 
@@ -70,7 +72,7 @@ flowchart LR
 
 - **Fragmentación** por párrafos completos. Si un párrafo es muy largo se corta por frases, y el solapamiento son las frases finales del fragmento anterior.
 - **Embeddings:** el código ya soporta **`multilingual-e5-base`** (768 dimensiones, con los prefijos `query:` y `passage:`). La spec `embeddings-espanol.md` lo midió así: con `all-MiniLM-L6-v2`, el fragmento correcto quedaba en 2.º o 3.º lugar; con e5, 5 de 6 preguntas lo ponen de primero. Al cambiar de modelo, la base se reindexa sola al arrancar.
-  - ⚠️ Pero el valor por defecto en `config.py` y en `.env.example` **sigue siendo MiniLM**. **Falta confirmar cuál corre en producción.**
+  - El valor por defecto en `config.py` y en `.env.example` sigue siendo MiniLM, pero **en producción corre `multilingual-e5`**. Lo confirmó Dani el 2 de diciembre de 2026, y dijo que los fragmentos son de unos 900 caracteres.
   - El modelo e5 pesa más de 1 GB y se descarga en cada despliegue, porque no hay volumen de caché.
 - **No hay índice vectorial:** cada búsqueda recorre la tabla completa.
 - **No hay búsqueda híbrida.** Las specs dicen que es un pendiente: los embeddings no distinguen términos exactos, como códigos de sitio o fórmulas químicas. La solución propuesta es combinarlos con la búsqueda de texto en español de PostgreSQL. 👉 **Es mi actividad 3.**
@@ -121,7 +123,7 @@ Requiere nivel reportador o superior, verificado contra `GET /api/auth/me/` del 
 - Avisa por correo si se cae; Telegram falló durante horas el 17 de noviembre de 2026.
 - **Grupos de observación** (el ejercicio de fotos que se mencionó en las reuniones):
   - el equipo envía fotos al grupo y cada persona las describe **en privado** con el bot, con las preguntas del instrumento (`app/data/preguntas_foto.csv`) o en descripción libre (PR del 2 de diciembre de 2026);
-  - **los audios se transcriben con faster-whisper** (`small`, int8, en CPU), con un glosario de unos 260 términos de campo y una segunda pasada si sale una palabra parecida a un término del glosario;
+  - **los audios se transcriben con faster-whisper** (`small`, int8, en CPU; Dani lo describió como "el modelo más básico" y quiere uno mejor para las entrevistas de campo), con un glosario de unos 260 términos de campo y una segunda pasada si sale una palabra parecida a un término del glosario;
   - el equipo revisa y corrige con `/transcripcion` y `/corregir`, y se conserva la versión de Whisper para medir su error;
   - los audios se borran a los 5 días y la transcripción se queda;
   - se exporta a Excel por sitio.
@@ -129,6 +131,8 @@ Requiere nivel reportador o superior, verificado contra `GET /api/auth/me/` del 
 
 ## Lo que falta (verificado en el código)
 
+- **Barreras de tema** (responder solo sobre COLFLUX): no existen.
+- **Evaluación automática** de las respuestas y de Whisper: no existe.
 - **WhatsApp:** no existe.
 - **Búsqueda híbrida e índice vectorial:** no existen.
 - **Pruebas automáticas:** no existen.
@@ -159,12 +163,25 @@ Requiere nivel reportador o superior, verificado contra `GET /api/auth/me/` del 
 | --- | --- | --- |
 | 1. Integración con APIs de IA | 5 proveedores con respaldo, sin reintentos y con pausas | Plan de pago o capacidad, y decidir qué proveedor queda como principal |
 | 2. Flujo RAG | Wiki + diccionario + archivos, con sincronización y depuración | Evaluación sistemática de la calidad de recuperación |
-| 3. Embeddings y búsqueda híbrida | e5 multilingüe soportado (falta confirmar en producción) | **Búsqueda híbrida (pgvector + texto en español de PostgreSQL), índice vectorial y vocabulario local** |
+| 3. Embeddings y búsqueda híbrida | e5 multilingüe, en producción | **Búsqueda híbrida (pgvector + texto en español de PostgreSQL), índice vectorial y vocabulario local** |
 | 4. Tool calling | 9 o más herramientas, MCP, patrón confirmar/ocultas | Escritura real en el backend; enrutador que tenga en cuenta el historial |
 | 5. Contexto e historial | Historial por usuario, con ventana de tiempo | **Identidad verificada en el historial (hallazgo 1)** y control del tamaño |
 | 6. Latencia y tokens | Trazas en el registro; costo medido a mano (941 tokens por llamada) | **Métricas agregadas, tablero e informes periódicos** (son un entregable del contrato) |
 | 7. Lineamientos éticos | Audios que se borran a los 5 días; descripciones en privado | **Consentimiento, Habeas Data y lineamientos escritos** |
-| Transversal | — | **Pruebas automáticas** (convertir la batería en pruebas versionadas) |
+| Transversal | — | **Pruebas automáticas** (convertir la batería en pruebas versionadas), **evaluación con un modelo como juez** y **barreras de tema con un orquestador** (ver la propuesta abajo) |
+
+## Propuesta de orquestador (2 de diciembre de 2026)
+
+Salió de la [[2026-12-02 Revisión de la plataforma]], a partir de una idea de [[William Herrera]] y de lo que yo propuse:
+
+1. **Detectar el tipo de entrada por código** (texto, imagen, audio, video, PDF, DOCX), sin gastar modelo.
+2. **Filtro de tema:** si la pregunta no es del proyecto, responder que solo se puede ayudar con COLFLUX. Conviene hacerlo con un clasificador barato, no con el LLM principal.
+3. **Clasificar la intención** y pasarla a un **agente especializado** por tipo de tarea. Un solo agente con muchas funciones pierde precisión.
+4. **Indexar las descripciones de las herramientas MCP**, para no mandarlas todas. El `ToolRouter` ya hace algo parecido con las 3 herramientas más parecidas.
+5. **Un agente auditor** que revise las conversaciones y reporte las fallas, como palabras locales que no entendió.
+6. **Métricas por tipo de entrada** (texto, audio, video), para priorizar lo que más llega.
+
+El primer entregable es un **diagrama de flujo**. Ojo con el costo: cada paso extra gasta tokens ([[Daniel Ubaque]]).
 
 ## Dónde la wiki está desactualizada
 
@@ -174,6 +191,6 @@ Requiere nivel reportador o superior, verificado contra `GET /api/auth/me/` del 
 | Las mediciones por chat responden `NO_DISPONIBLE` | Funcionan; se guardan en `mediciones_chat` |
 | No hay transcripción de audio | Whisper en el bot de Telegram |
 | Solo hay 4 proveedores de LLM | 5, con respaldo (también Cerebras) |
-| Usa MiniLM | El código soporta e5 multilingüe |
+| Usa MiniLM | En producción corre e5 multilingüe (confirmado por Dani) |
 
 Relacionado: [[Arquitectura y repositorios]] · [[Catálogo de funcionalidades y roadmap]] · [[Carga de datos y plantillas]]

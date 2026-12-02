@@ -10,7 +10,7 @@ fuente: Transcripción automática de la videollamada
 
 > [!info] Quién habla
 > La transcripción pone todas las intervenciones a nombre de Juan Baez, porque yo estaba compartiendo pantalla para grabar. Los hablantes de esta nota están **inferidos por el contexto**:
-> - **[[Milena González]]** presentó el proyecto y el Objetivo 2. Dani habla del "Anexo 5 que Mile les contó".
+> - **[[Milena González]]** presentó el proyecto y el Objetivo 2. Dani habla del "Anexo 5 que Mile les contó" (en realidad era el Anexo 2; ver abajo).
 > - **[[Daniel Ubaque]]** (Dani) explicó el bot de Telegram y el monitoreo participativo, y respondió las preguntas sobre GitHub y los modelos. Se fue hacia el minuto 24 porque tenía otra reunión.
 > - Las preguntas las hicimos [[William Herrera]] y yo. No siempre se distingue cuál de los dos habla.
 
@@ -33,7 +33,7 @@ fuente: Transcripción automática de la videollamada
 
 ## Bot y monitoreo participativo (Dani)
 
-- El Anexo 5 especifica **WhatsApp**. La prueba se hizo en Telegram porque es gratis y fácil. La API de WhatsApp se paga.
+- El "Anexo 5" especifica **WhatsApp**. *Corrección del 2 de diciembre de 2026: era el [[Anexo 2 - Documento técnico|Anexo 2]].* La prueba se hizo en Telegram porque es gratis y fácil. La API de WhatsApp se paga.
 - El ejercicio participativo se hizo con todo el equipo (Objetivos 1, 2 y 3 y aliados) y sigue en desarrollo.
 - Detalle completo en [[Asistente IA y bot#Monitoreo participativo (con el Objetivo 3)]].
 

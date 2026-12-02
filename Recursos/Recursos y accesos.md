@@ -29,7 +29,7 @@ Se llama *Proyecto Colflux*.
 
 | Carpeta | Contenido |
 | --- | --- |
-| `Documento técnico y presupuesto` | **Anexo 2** (documento técnico general) y **Anexo 5** (especificaciones del bot y la IA) |
+| `Documento técnico y presupuesto` | **Anexo 2** (documento técnico general, que incluye lo del bot y la IA) y Anexo 3 (presupuesto) |
 | `Formatos` | Modelos de plan de trabajo e informe mensual |
 | `Objetivo 2` | Datos, planeación, listas de asistencia y plataforma. Dentro de `Plataforma` están las carpetas **Inteligencia Artificial** (para nuestro trabajo) y **Diseño** (entregables de Fabio y Paola) |
 
@@ -43,7 +43,7 @@ El resto de la carpeta del proyecto no la toca el Objetivo 2, pero la compartier
 
 | Carpeta | Contenido | Nota en el vault |
 | --- | --- | --- |
-| `Documento técnico y presupuesto` | Anexo 2 (documento técnico), Anexo 3 (presupuesto), cotizaciones. **El Anexo 5 no está** | [[Anexo 2 - Documento técnico]] |
+| `Documento técnico y presupuesto` | Anexo 2 (documento técnico), Anexo 3 (presupuesto), cotizaciones | [[Anexo 2 - Documento técnico]] |
 | `FORMATOS` | Informe, anexo, plan de trabajo, acta, asistencia y consentimientos | [[Formatos e informes]], [[Insumos para lineamientos éticos]] |
 | `OBJETIVO 2/Planeación/Plan de trabajo` | Planes de trabajo y el sprint de Scrum de mayo de 2026 | [[Plan de trabajo OE2]] |
 | `OBJETIVO 2/Plataforma/Infraestructura` | Comparación de nubes, Amazon Bedrock, modelos abiertos | [[Infraestructura y proveedores de IA]] |

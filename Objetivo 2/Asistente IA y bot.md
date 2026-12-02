@@ -32,7 +32,7 @@ El asistente está en [colflux.com](https://colflux.com). Hay que estar **regist
 ## Canales
 
 - **Actual:** prototipo en **Telegram**, porque es gratis y fácil.
-- **Requerido:** el Anexo 5 especifica **WhatsApp**, que se usa mucho más en Colombia. Su API se paga.
+- **Requerido:** el [[Anexo 2 - Documento técnico|Anexo 2]] especifica **WhatsApp**, que se usa mucho más en Colombia. Su API se paga.
   - No existe ninguna integración con WhatsApp en el código (F54 y F40).
   - En el roadmap está para abril–septiembre de 2027, después de que termine mi contrato. Ver [[Catálogo de funcionalidades y roadmap]].
 - **Formulario web "Reportar":** el avistamiento es una demo: confirma en pantalla, pero no envía nada, y la "foto" es un elemento decorativo. En el backend no hay ningún modelo para estos reportes.
@@ -79,6 +79,6 @@ Ver [[Contexto científico#Objetivo 3 — Componente social y apropiación]].
 
 - **Anexo 2:** pide la API oficial de WhatsApp Business de Meta a través de un proveedor autorizado (Twilio, Vonage o 360dialog), notificaciones programadas, caché con Redis, OAuth 2.0 y control de acceso por roles. También pide una IA que se entrene de forma continua con consultas de los territorios y que esté integrada al geoportal y al dashboard. Ver [[Anexo 2 - Documento técnico#Lo que el Anexo 2 pide para la IA y el bot]].
 - **Las comunidades** pusieron el chatbot y WhatsApp entre sus prioridades más altas. También pidieron que la plataforma "narre" la información y que haya una versión sin internet ([[Cocreación con aliados]]).
-- El **Anexo 5**, que trae las especificaciones del bot y la IA, **no venía en la descarga** de la carpeta compartida. Hay que pedirlo: ver [[Pendientes]].
+- En la reunión de inicio se habló de un "Anexo 5", pero era el **Anexo 2**. No hay un documento aparte con las especificaciones del bot (aclarado el 2 de diciembre de 2026).
 
 Fuente: [[2026-12-01 Reunión de inicio]].

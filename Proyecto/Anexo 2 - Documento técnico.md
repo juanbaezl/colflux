@@ -7,8 +7,8 @@ revisado: 2026-12-02
 
 Es la propuesta aprobada por el SGR: la versión 7, del 10 de marzo de 2025. Tiene unas 130.000 palabras. Aquí resumo lo que toca el [[Objetivo 2]] y mi rol. El documento completo está en la carpeta compartida (ver [[Recursos y accesos#Carpeta compartida (copia local)]]).
 
-> [!warning] Falta el Anexo 5
-> La descarga de la carpeta compartida **no trae el Anexo 5**, el de las especificaciones del bot y la IA. En `Documento técnico y presupuesto` solo están los Anexos 2 y 3 y las cotizaciones. Hay que pedírselo a [[Milena González]]. Ver [[Pendientes]].
+> [!note] No hay "Anexo 5"
+> En la [[2026-12-01 Reunión de inicio]] se habló de un "Anexo 5" con las especificaciones del bot y la IA. **Era este Anexo 2.** Se aclaró el 2 de diciembre de 2026.
 
 ## Objetivos
 

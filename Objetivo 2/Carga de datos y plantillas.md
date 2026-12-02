@@ -160,6 +160,9 @@ Es el informe `OBJETIVO 2/Datos/Comparación BD y modelo/Informe_homologacion_BD
 
 ## Dónde entra la IA
 
+> [!info] Prioridad acordada el 2 de diciembre de 2026
+> El ETL lo están trabajando [[Daniel Ubaque]] y [[Andrea Chaparro]], y nos van a consultar en reuniones. Lo que se busca es **subir un archivo desde el chat y que quede organizado en la plantilla que le corresponde**, por ejemplo uno de la Universidad del Rosario que viene en otro formato. Debe exigir unos **mínimos**: sin latitud y longitud, el dato no se puede mostrar en el geoportal ni en el dashboard. Lo que el archivo traiga de más debe quedar consultable. Las plantillas, como `plantilla_flujos.xlsx` con sus hojas *Metadato*, *Dato* y *Diccionario de datos*, todavía están en revisión ([[2026-12-02 Revisión de la plataforma]]).
+
 - **El mapeo asistido por IA ya existe:** en el chat, `proponer_mapeo_columnas` / `confirmar_mapeo_columnas` consultan el catálogo de campos del backend, y la IA propone el mapeo con confirmación humana. Ver [[Motor de IA (ia-functions)#Herramientas del agente]]. **El punto de partida es mejorar esto, no empezar de cero.**
 - **Adaptación automática a la plantilla:** sugerir o hacer el mapeo de columnas, empezando por los conjuntos de RENARE.
 - **Formatos que varían según el fabricante,** por ejemplo torres de LI-COR y Campbell.

@@ -51,6 +51,6 @@ Esto conecta con [[Diseño y accesibilidad]].
 
 1. **Esta semana:** reportar en privado los hallazgos 1 a 6. Del 1 al 3 se arreglan con una línea cada uno, agregando el permiso que falta. El 6 se arregla cambiando una variable del servidor y reconstruyendo el frontend.
 2. **Para mi trabajo:** el 4 es mío, porque es parte de "contexto e historial" (actividad 5) y de la protección de datos (actividad 7). La solución es derivar el `usuario` del token verificado y no de lo que manda el cliente.
-3. **Transversal:** proponer pruebas mínimas (permisos y endpoints de escritura) y permisos cerrados por defecto en DRF (`DEFAULT_PERMISSION_CLASSES`).
+3. **Transversal:** la DTI de la Javeriana ya mandó recomendaciones de seguridad, y la plataforma va a pasar por su revisión de vulnerabilidades ([[Infraestructura y proveedores de IA#Infraestructura actual y próxima fase]]). Conviene cruzar estos hallazgos con esas recomendaciones antes de reportarlos. En la [[2026-12-02 Revisión de la plataforma]] propuse agregar Bandit a los Actions y hacer revisiones con criterios OWASP. Además: proponer pruebas mínimas (permisos y endpoints de escritura) y permisos cerrados por defecto en DRF (`DEFAULT_PERMISSION_CLASSES`).
 
 Relacionado: [[Backend y frontend (código)]] · [[Catálogo de funcionalidades y roadmap]]

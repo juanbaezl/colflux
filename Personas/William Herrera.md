@@ -13,3 +13,8 @@ correo: "herrerawilliamh@gmail.com"
 - En la [[2026-12-01 Reunión de inicio]] propuso usar la última ubicación registrada del dispositivo para validar si un reporte es plausible. Me preguntó qué tan legal sería (ver [[Retos técnicos#3. Geolocalización, privacidad y marco legal]]).
 - Tiene un segundo correo, de Outlook, que también agregaron a la carpeta del proyecto. Tuvo problemas para entrar a colflux.com ([[2026-12-01 Reunión de inicio]]).
 - En la [[2026-12-01 Reunión semanal OB2]] advirtió que colflux.com no tiene certificado SSL y que activarlo después podría causar problemas de compatibilidad con la carga de datos ([[Stack técnico]]).
+- En la [[2026-12-02 Revisión de la plataforma]] propuso:
+  - servicios en contenedores separados, con balanceo de carga;
+  - un **orquestador** con subagentes por tipo de entrada y un agente auditor ([[Motor de IA (ia-functions)#Propuesta de orquestador (2 de diciembre de 2026)]]);
+  - herramientas para ahorrar tokens al programar: **Graphify, CodeGraph y CocoIndex**.
+- Desarrolla en una máquina con GPU.

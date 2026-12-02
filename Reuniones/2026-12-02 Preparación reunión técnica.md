@@ -68,7 +68,7 @@ Es el resumen para leer durante la reunión técnica de seguimiento que se acord
 1. **Los datos de RENARE y los formatos de torres:** ¿cuál es el conjunto "difícil" y dónde lo encuentro?
 2. **Configuración en producción:** ¿qué `EMBEDDING_MODEL` y qué `LLM_PROVIDER` están activos?
 3. **Nube:** ¿qué se decidió en la reunión del 1 de diciembre? ¿GPU propia o LLM por API, por ejemplo con Bedrock? ([[Infraestructura y proveedores de IA]])
-4. **Anexo 5:** no venía en la carpeta compartida. ¿Dónde está?
+4. ~~**Anexo 5:** no venía en la carpeta compartida. ¿Dónde está?~~ Era el Anexo 2.
 5. **Roadmap contra mi contrato:** el roadmap deja WhatsApp para 2027 y mi contrato termina el 30 de marzo. ¿Qué se adelanta?
 6. **Alcance:** el plan me asigna la integración del analizador LICOR 7810 y un prototipo de hardware (2.4.3 y 2.4.4). ¿Va en serio? ([[Plan de trabajo OE2]])
 7. **Reparto entre William y yo:** ¿quién toma cada frente (ETL, RAG o bot)?

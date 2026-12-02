@@ -43,15 +43,17 @@ Están en la organización [github.com/colflux](https://github.com/colflux). Tod
   - `/api/`, `/admin/`, `/static/`, `/media/` y `/docs/` → backend (puerto interno 8001);
   - `/ia/` → ia-functions.
 - En el servidor corren **dos backends**, en los puertos 8000 y 8001. ia-functions usa otro puerto, por ejemplo 8003, y el servidor MCP el 8002.
-- **Bases de datos:**
-  - backend: PostgreSQL/PostGIS administrado por Lightsail (exige `sslmode=require`);
-  - ia-functions: su propio Postgres con pgvector.
+- **Máquina:** una sola instancia, `colflux-4gb`, sin recursos de sobra. La próxima fase está en [[Infraestructura y proveedores de IA#Infraestructura actual y próxima fase]].
+- **Bases de datos** (las dos administradas por Lightsail):
+  - backend: `colflux-DB`, PostgreSQL 16 con PostGIS (exige `sslmode=require`);
+  - ia-functions: `COLFLUX-IA`, PostgreSQL 18 con pgvector.
 - **Archivos:** bucket de Lightsail.
 - **Despliegue:** cada PR que se mergea a `main` dispara GitHub Actions, que entra por SSH al servidor y ejecuta `git reset --hard origin/main` + `docker compose build` + `up -d --wait`. En el servidor solo se edita el `.env`.
 
 ## Flujo de trabajo con Git
 
-- Ramas `feature/*` y `fix/*`, que entran a `main` **solo por Pull Request aprobado**. `main` está protegida, o lo va a estar.
+- Ramas `feature/*` y `fix/*`, que entran a `main` **solo por Pull Request aprobado**. El PR lo revisa el equipo antes de aprobarlo. [[Daniel Ubaque]] es el responsable de que cada cambio quede desplegado, y las llaves SSH viven en la máquina, a la que no todos tienen acceso ([[2026-12-02 Revisión de la plataforma]]).
+- **Propuesta (mía, 2 de diciembre de 2026):** agregar a los Actions pruebas en cada PR y un análisis de seguridad con Bandit. Hoy los Actions solo despliegan. `main` está protegida, o lo va a estar.
 - Antes de crear una rama: `git fetch && git checkout -b feature/x origin/main`, porque ya hubo un PR contaminado con commits de otra rama.
 - El modelo de ramas (GitHub Flow) sigue pendiente de validar con el equipo.
 
