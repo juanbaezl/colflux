@@ -14,7 +14,7 @@ Las tareas usan el formato del plugin Tasks: `📅` es la fecha límite y `⏫` 
 - [ ] Revisar el **Anexo 5** (especificaciones del bot y la IA) y anotar dudas técnicas en [[Preguntas abiertas]] 📅 2026-12-15
 - [ ] Registrarme en [colflux.com](https://colflux.com) y probar el asistente: qué responde, qué pide y qué archivos acepta. Llevar preguntas puntuales a la reunión técnica ([[Asistente IA y bot]]) 📅 2026-12-02
 - [ ] Proponer una herramienta o un enfoque para el ETL de archivos semiestructurados. El equipo pidió ayuda explícitamente ([[Retos técnicos#1. Estandarización y ETL de datos semiestructurados]])
-- [ ] Investigar qué tan legal es que el bot tome la última ubicación registrada del dispositivo. Me lo preguntó [[Milena González]] ([[Retos técnicos#3. Geolocalización, privacidad y marco legal]])
+- [ ] Investigar qué tan legal es que el bot tome la última ubicación registrada del dispositivo. Es una idea de [[William Herrera]], que me preguntó si yo sabía algo del tema ([[Retos técnicos#3. Geolocalización, privacidad y marco legal]])
 - [ ] Evaluar opciones técnicas y legales para capturar la ubicación y los metadatos (EXIF, marca de tiempo) en cada tipo de entrada: fotos, audios, archivos y texto ([[Retos técnicos#3. Geolocalización, privacidad y marco legal]])
 - [ ] Pedir la diapositiva con los sitios de trabajo de cada aliado ([[Aliados]])
 - [ ] Descargar de la carpeta `Formatos` los modelos de plan de trabajo e informe mensual, para ir registrando avances desde la semana 1 ([[Recursos y accesos#Carpeta compartida (SharePoint PUJ)]])

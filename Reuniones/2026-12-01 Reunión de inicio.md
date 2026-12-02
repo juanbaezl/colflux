@@ -48,7 +48,7 @@ fuente: Transcripción automática de la videollamada
 ## Ideas que surgieron sobre ubicación y trazabilidad
 
 - **Trazabilidad por marca de tiempo:** cruzar la hora de la foto con la lectura del sensor en ese momento, y que el bot exija esos metadatos. Respuesta: hoy ya se exige que cada foto tenga un dato medido a la misma hora.
-- **Plausibilidad de la ubicación:** Milena me preguntó qué tan legal es que el bot tome la última ubicación registrada del dispositivo. Esa ubicación serviría para detectar reportes imposibles, por ejemplo alguien que está en Santa Marta y 3 horas después reporta desde un humedal.
+- **Plausibilidad de la ubicación:** [[William Herrera]] propuso usar la última ubicación registrada del dispositivo para detectar reportes imposibles, por ejemplo alguien que está en Santa Marta y 3 horas después reporta desde un humedal. Me preguntó qué tan legal sería. Milena dijo que el punto había que revisarlo.
 - **Foto anclada al punto, como en Google Maps:** con un aviso de consentimiento que explique que la ubicación es necesaria. El problema es que también llegan descripciones, archivos y audios, y cada formato requiere su propio tratamiento.
 - **Jurídica** está revisando los consentimientos informados, incluido el uso de la IA.
 

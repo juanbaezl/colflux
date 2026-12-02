@@ -32,7 +32,7 @@ La plataforma tiene que aceptar y validar entradas no estructuradas antes de gua
 **Ideas que surgieron en la [[2026-12-01 Reunión de inicio]]:**
 
 1. **Trazabilidad por marca de tiempo:** cruzar la hora de la foto (metadatos EXIF) con la lectura del sensor en ese momento, y que el bot exija esos metadatos en lugar de dejarlo a elección del usuario.
-2. **Plausibilidad con la última ubicación registrada** del dispositivo: detectar reportes imposibles, por ejemplo alguien que está en Santa Marta y 3 horas después reporta desde un humedal. Hay que validar si esto es legal: [[Milena González]] me lo preguntó directamente.
+2. **Plausibilidad con la última ubicación registrada** del dispositivo: detectar reportes imposibles, por ejemplo alguien que está en Santa Marta y 3 horas después reporta desde un humedal. Lo propuso [[William Herrera]], y queda por validar si es legal.
 3. **Foto anclada al punto, como en Google Maps:** con un aviso de consentimiento explícito que explique por qué se necesita la ubicación.
 
 **Lo que falta resolver:**
