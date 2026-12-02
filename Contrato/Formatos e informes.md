@@ -9,7 +9,11 @@ Son las plantillas oficiales del proyecto. Están en `FORMATOS` de la carpeta co
 
 ## Informe mensual de actividades
 
-Es el formato `Formato Informe Actividades TECNICOS.docx`. Se entrega **dentro de los primeros 5 días calendario del mes siguiente**, según el indicador de gestión del [[Anexo 2 - Documento técnico]]. Tiene cuatro secciones:
+> [!important] Qué versión usar y cuándo entregarlo
+> - **Formato:** el modelo **"Informe para equipo técnico"** de la biblioteca para contratistas (`Informe Actividades TECNICOS.docx` y su `Anexo Tecnico - Modelo Informe Colflux.docx`). **Es el único permitido para el equipo técnico.** La copia que hay en `FORMATOS` trae texto de ejemplo y la actividad MGA "1.1.1" de otro perfil: no hay que usarla tal cual.
+> - **Entrega:** en Word el **día 25** para revisión y firma; el paquete en PDF el **día 30**. Detalle en [[Proceso mensual de pago]].
+
+El modelo tiene cuatro secciones:
 
 1. **Datos del proyecto:** BPIN `2024000100129`, nombre y **actividad MGA asociada**. En mi caso es probablemente la 2.2 o la 2.3; hay que confirmarlo.
 2. **Datos del contrato:** contratista, objeto, valor y fechas. Dependencia: Facultad de Estudios Ambientales.
@@ -22,7 +26,18 @@ Mis 8 obligaciones están en [[Actividades y entregables]]: cada una va como una
 
 ## Anexo del informe
 
-Es el formato `Modelo Anexo Informe Colflux.docx`. Se usa uno por evidencia (por ejemplo, "Anexo 1. Avance revisión de literatura"), con esta estructura: actividad, fecha, introducción, desarrollo, resultados, conclusiones, registro fotográfico, listas de asistencia y bibliografía.
+Es el formato `Anexo Tecnico - Modelo Informe Colflux.docx` de la biblioteca. Se usa uno por evidencia (por ejemplo, "Anexo 1. Avance revisión de literatura"), con esta estructura:
+- actividad del proyecto a la que se relaciona;
+- elaborado por y fecha;
+- introducción;
+- metodología o cómo se hizo;
+- resultados o descripción del avance;
+- conclusiones;
+- registro fotográfico, si aplica;
+- listas de asistencia, si aplica;
+- bibliografía.
+
+**Nombre del archivo de máximo 20 caracteres**, y sin enlaces externos.
 
 ## Plan de trabajo
 

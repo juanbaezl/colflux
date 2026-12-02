@@ -29,7 +29,7 @@ valor_total: 20036960
 2. Planilla de seguridad social al día.
 3. Visto bueno de la PUJ. Después el Sistema de Presupuesto y Giro de Regalías gira el pago.
 
-Los modelos de informe están en la carpeta `Formatos` y en la biblioteca para contratistas. Ver [[Recursos y accesos]].
+**El paso a paso, las fechas (25 y 30 de cada mes), los destinatarios y el cálculo de la seguridad social están en [[Proceso mensual de pago]].** El formato del informe está en [[Formatos e informes]].
 
 ## Seguridad social
 

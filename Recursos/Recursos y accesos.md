@@ -55,7 +55,7 @@ El resto de la carpeta del proyecto no la toca el Objetivo 2, pero la compartier
 
 ## Biblioteca para contratistas
 
-La envió [[Liana Padilla]] por correo el 19 de noviembre de 2026. Contiene:
+La envió [[Liana Padilla]] por correo el 19 de noviembre de 2026. **Copia local:** `D:\Documents\Colflux\biblioteca-contratistas`, fuera del vault. Ahí están los tres modelos de informe, descomprimidos en `modelos\`. **Lo que dice está resumido en [[Proceso mensual de pago]].** Contiene:
 
 - Guías de cierre 2026.
 - Modelos de informe de actividades.
