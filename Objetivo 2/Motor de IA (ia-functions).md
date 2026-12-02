@@ -1,99 +1,179 @@
 ---
 tipo: tecnico
 repo: https://github.com/colflux/ia-functions
+revisado: 2026-12-02
 ---
 # Motor de IA (ia-functions)
 
-Es el servicio que hay detrás del [[Asistente IA y bot]] y **la pieza central de mi contrato** ([[Actividades y entregables]]). Repositorio público: [github.com/colflux/ia-functions](https://github.com/colflux/ia-functions).
+Es el servicio que hay detrás del [[Asistente IA y bot]] y **la pieza central de mi contrato** ([[Actividades y entregables]]). Repositorio: [github.com/colflux/ia-functions](https://github.com/colflux/ia-functions).
 
-> [!info] Fuentes
-> README y `.env.example` del repo, wiki del equipo (páginas F08, F54, F55, F56 y F63, revisadas en octubre-noviembre de 2026) y pruebas a los endpoints de producción el 2 de diciembre de 2026. No he leído el código todavía; ver [[Pendientes]].
+> [!info] Fuente
+> Lectura del código y de la carpeta `specs/` del repo (commit del 2 de diciembre de 2026), más pruebas de solo lectura a producción. **Donde la wiki y el código no coinciden, manda el código**: la wiki está desactualizada en varios puntos (ver el final de la nota).
+
+## Quién y cómo se trabaja
+
+- **Autor principal:** [[Daniel Ubaque]], con unos 40 commits. [[Milena González]] revisa y fusiona los PR.
+- Cada funcionalidad tiene su spec en `specs/`, con contexto, cambios, plan por fases y verificación. **Ese es el estilo que hay que seguir.**
+- Los cambios se prueban en un **ambiente de laboratorio** (su propio backend, base y bucket con prefijo `lab/`) antes de ir a producción.
+- ⚠️ **No hay pruebas automáticas en el repo.** Se menciona una batería `pruebas-ia/bateria.py`, pero no está versionada.
+- **Despliegue:** cuando se fusiona un PR a `main`, GitHub Actions entra por SSH al servidor y ejecuta `git reset --hard` + `docker compose build` + `up -d --wait`. Ver [[Arquitectura y repositorios]].
 
 ## Arquitectura
 
-- **API:** FastAPI, con **arquitectura hexagonal**:
-  - `app/domain/`: puertos y servicios (RAG, registro de herramientas, orquestador del agente), sin dependencias de frameworks;
-  - `app/adapters/`: las implementaciones concretas (LLM, embeddings, base vectorial, herramientas, persistencia);
-  - `app/bootstrap/container.py`: elige qué adaptador usar según el `.env`.
-- **Agente:** `agent_orchestrator.py`. Hace **tool-calling**, y la lista `AUTH_REQUIRED_TOOLS` marca las herramientas que exigen sesión y confirmación del usuario antes de escribir.
-- **RAG:** `rag_service.py` y `chunking.py`, con **Postgres + pgvector** (tabla `document_chunks`, colecciones `documents` y `dictionary`). Recupera `RETRIEVAL_TOP_K=4` fragmentos por consulta.
-- **Embeddings:** `sentence-transformers/all-MiniLM-L6-v2`, un modelo local y gratuito. ⚠️ **Está entrenado sobre todo en inglés.** Esto choca con mi actividad 3, que pide embeddings multilingües adaptados a los términos locales.
-- **Servidor MCP** (`mcp_server/`): es un servicio aparte que expone los datos del backend Django como herramientas. Si no está disponible, el agente sigue funcionando solo con RAG.
-- **Archivos:** lo que se sube desde el chat va a un **bucket de Lightsail** (`POST /documentos`).
-- Hay un ambiente de **"laboratorio"** que guarda sus archivos con el prefijo `lab/`.
+```mermaid
+flowchart LR
+  WEB[Chat web] -->|/ia/chat| API
+  TG[Bot Telegram] -->|http://api:8000/chat| API
+  API[FastAPI · routes.py] --> ORQ[agent_orchestrator]
+  ORQ --> ROUTER[ToolRouter<br/>top-3 tools por embedding]
+  ORQ --> LLM[FailoverProvider<br/>cerebras → groq → gemini]
+  ORQ --> RAG[RagService<br/>pgvector]
+  ORQ --> TOOLS[ToolRegistry]
+  TOOLS --> LOCAL[Tools locales:<br/>RAG, archivos, mediciones_chat,<br/>observaciones_grupo]
+  TOOLS --> MCP[mcp_server<br/>→ API Django]
+  RAG --> WIKI[Wiki context<br/>sincronización diaria]
+```
 
-## Proveedores de LLM
+- **Hexagonal:**
+  - `app/domain/`: puertos y servicios, sin frameworks;
+  - `app/adapters/`: las implementaciones concretas;
+  - `app/bootstrap/container.py`: el único lugar que conecta todo, según el `.env`.
+- **Formato neutro** de mensajes y herramientas (`Message`, `ToolSpec`, `ToolCall`, `ModelReply`). Cada adaptador de LLM solo traduce, así que cambiar de proveedor es cambiar una variable.
+- **Integraciones externas por MCP:** el núcleo nunca llama directamente a otras APIs. Conectar una API nueva es escribir otro servidor MCP y agregarlo a `MCP_SERVERS`.
+- **Base propia** (Postgres + pgvector) con estas tablas:
+  - `document_chunks` (colecciones `documents` y `dictionary`);
+  - `conversations`, `messages` y `pending_confirmations`;
+  - `mediciones_chat`;
+  - `observaciones_grupo` y `descripciones_en_curso`.
 
-Se cambian sin tocar código, con la variable `LLM_PROVIDER`. Se pueden configurar proveedores de respaldo en orden con `LLM_RESPALDO`.
+## Proveedores de LLM y capacidad
 
-| Proveedor | Modelo configurado | Nota |
+- Configuración recomendada en las specs: **`LLM_PROVIDER=cerebras`, `LLM_RESPALDO=groq,gemini`**. Groq y Cerebras usan `gpt-oss-120b`; Gemini, `gemini-3.5-flash-lite`. También hay adaptadores para Anthropic y Ollama.
+- **`FailoverProvider`:**
+  - no reintenta, con un tiempo máximo de 45 s;
+  - ante cuota agotada, error 5xx, falla de conexión o error 400, pasa al siguiente proveedor;
+  - después de un 429, deja ese proveedor en pausa el tiempo que pida (20 s por defecto, máximo 120);
+  - si todos fallan, avisa que el servicio está saturado.
+- **Imágenes:** Gemini (`IMAGE_MODEL`). "Jin" = Gemini, confirmado en el código.
+- **Capacidad real con planes gratuitos:** **unas pocas preguntas por minuto.** Cerebras permite unas 5 peticiones por minuto, Groq unos 8.000 tokens por minuto, y Gemini respondía 503 "alta demanda". Para más capacidad hay que pagar. Antes de estos cambios había esperas de 55 a 120 s.
+- `temperature=0`, para que la misma pregunta dé la misma respuesta.
+
+## Costo por llamada (tokens)
+
+- Medido antes: sistema 538 + herramientas 1.535 = **2.314 tokens por llamada**, y una pregunta encadena varias llamadas.
+- **`ToolRouter`** compara la pregunta con la descripción de cada herramienta usando el modelo de embeddings local, y solo declara las **3 más parecidas**. Algunas herramientas se declaran siempre, como `listar_sitios`. Con eso el costo fijo bajó a **941 tokens por llamada**.
+- Se probó quitar las declaraciones de herramientas después del primer turno y **se descartó**: el modelo empezaba a inventar resultados.
+- Los saludos y las preguntas frecuentes se responden con textos fijos, sin llamar al modelo.
+- Hay **trazas en el registro**: cada herramienta queda con sus argumentos y su resultado, y cada llamada al modelo con su costo. Pero no hay un tablero ni métricas agregadas.
+
+## RAG y embeddings
+
+- **Fragmentación** por párrafos completos. Si un párrafo es muy largo se corta por frases, y el solapamiento son las frases finales del fragmento anterior.
+- **Embeddings:** el código ya soporta **`multilingual-e5-base`** (768 dimensiones, con los prefijos `query:` y `passage:`). La spec `embeddings-espanol.md` lo midió así: con `all-MiniLM-L6-v2`, el fragmento correcto quedaba en 2.º o 3.º lugar; con e5, 5 de 6 preguntas lo ponen de primero. Al cambiar de modelo, la base se reindexa sola al arrancar.
+  - ⚠️ Pero el valor por defecto en `config.py` y en `.env.example` **sigue siendo MiniLM**. **Falta confirmar cuál corre en producción.**
+  - El modelo e5 pesa más de 1 GB y se descarga en cada despliegue, porque no hay volumen de caché.
+- **No hay índice vectorial:** cada búsqueda recorre la tabla completa.
+- **No hay búsqueda híbrida.** Las specs dicen que es un pendiente: los embeddings no distinguen términos exactos, como códigos de sitio o fórmulas químicas. La solución propuesta es combinarlos con la búsqueda de texto en español de PostgreSQL. 👉 **Es mi actividad 3.**
+- **Fuentes del RAG:**
+  - **la wiki** (`colflux.github.io/context`): todas sus páginas y los PDF que enlaza, sincronizados cada 24 h, recalculando solo lo que cambió;
+  - el **diccionario de campo** (v1 o v2; la v2 trae reglas cuantitativas, y hay que verificar si ya se cargó en producción);
+  - los **archivos subidos desde el chat**.
+- **Consulta anticipada del diccionario:** antes del primer turno, se le pasan al modelo hasta 2 términos con parecido ≥ 0,86, o cuyas palabras aparezcan en la pregunta.
+- **Reglas del diccionario evaluadas por código:** por ejemplo, "CH₄ ≥ 0,0735 µmol/m²/s" corresponde a "olor a huevo podrido". La frase la agrega el código, sin convertir unidades.
+
+## Herramientas del agente
+
+| Herramienta | Dónde vive | Qué hace |
 | --- | --- | --- |
-| Groq | `openai/gpt-oss-120b` | Proveedor por defecto (capa gratuita) |
-| Cerebras | `gpt-oss-120b` | Capa gratuita de unas 5 peticiones por minuto. Es el que se mencionó en la reunión de bienvenida |
-| Gemini | `gemini-3.5-flash-lite` | Probablemente es el "Jin" que se usa para imágenes |
-| Anthropic | `claude-sonnet-5` | |
-| Ollama | `llama3.1` | Local, sin costo |
+| `listar_sitios` | MCP | Sitios con y sin mediciones, por departamento, municipio o vereda; búsqueda por nombre normalizado, id o coordenada |
+| `consultar_promedio`, `consultar_ultima_medicion`, `consultar_mediciones` | MCP | Flujos, biomasa y COS por sitio, vereda, municipio, departamento o coordenada. **Nunca promedian unidades distintas** |
+| `consultar_datos_campo` | MCP | Materia orgánica muerta y variables ambientales, con filtro de fecha (día, mes o año) |
+| `buscar_documentos`, `buscar_diccionario` | Local (RAG) | Búsqueda semántica |
+| `consultar_archivos_subidos` | Local | Lista, lee o busca texto exacto en los archivos subidos |
+| `registrar_medicion` → «confirmo» → `guardar_medicion` (oculta) | Local | **Mediciones dictadas por chat**, con nivel reportador. Se guardan en `mediciones_chat` con estado `pendiente_etl`; **no llegan todavía a la plataforma** |
+| `consultar_mediciones_chat` | Local | Consulta y exporta las mediciones dictadas |
+| `consultar_observaciones_grupo` | Local | Fotos y descripciones de los grupos de Telegram. Exige sesión |
 
-Falta saber cuál está activo en producción. Ver [[Preguntas abiertas]].
+- Patrones que vale la pena reutilizar:
+  - **herramientas "ocultas"** que solo ejecuta el orquestador después de que la persona escribe «confirmo»;
+  - **consultas encadenadas** (`consultar_tambien`);
+  - el orquestador **saca las filas que se van a exportar a Excel antes de que lleguen al modelo**.
+- El Excel queda en el bucket, bajo `descargas/`, con un enlace temporal de 1 hora.
 
-## Endpoints
+## Subida de archivos desde el chat
 
-| Endpoint | Para qué sirve |
-| --- | --- |
-| `POST /chat`, `GET /chat/historial` | Conversación con el agente |
-| `POST /ingest` | Indexar documentos en el RAG |
-| `GET /bienvenida` | Mensaje de bienvenida del chat |
-| `POST /documentos`, `GET /documentos/descargar`, `GET /documentos/imagen` | Subir y descargar archivos desde el chat |
-| `GET /descargas/excel` | Descargas en Excel |
-| `GET /health` | Verificación de estado |
+Requiere nivel reportador o superior, verificado contra `GET /api/auth/me/` del backend.
 
-En producción responde bajo **`https://colflux.com/ia/...`**. El 2 de diciembre de 2026, `health` respondía `ok`.
+1. **Descripción:** el modelo decide si tiene que ver con COLFLUX.
+2. **Lugar:** coordenadas dentro de Colombia, o municipio y departamento.
+3. **Archivo:** de hasta 25 MB (15 MB si es imagen):
+   - se descartan los duplicados por su hash sha256;
+   - se extrae el texto (PDF, docx, xlsx, CSV, txt), o se revisa la imagen con Gemini;
+   - se verifica que coincida con la descripción;
+   - si son datos, se validan contra los campos obligatorios del ETL (`GET /api/etl/campos-destino/`).
+- **Ubicación con su origen:** el lugar escrito, el **GPS del EXIF** de la foto y la **geolocalización del dispositivo**. Esta última solo funciona con HTTPS, que ya está activo, así que conviene verificar que funcione.
+- **Excel grandes** (por ejemplo, IDEAM con 12.558 filas): no se indexan enteros. Se hace una **revisión automática** (`perfil_datos.py`) que reporta valores sin dato, unidades mezcladas, atípicos, condición de luz que no cuadra con la hora, nombres escritos de varias formas, etc. **Esta revisión podría ser la validación previa del ETL** ([[Carga de datos y plantillas]]).
+- Limitaciones: los datos subidos quedan como texto consultable, no como mediciones. No hay OCR para PDF escaneados. Tampoco hay forma de borrar un archivo desde la plataforma.
 
-## Herramientas del agente (MCP)
+## Bot de Telegram y grupos de observación
 
-| Herramienta | Qué hace | Estado |
-| --- | --- | --- |
-| `listar_sitios` (`sitios.py`) | Sitios de monitoreo, leídos de `/api/geo/sitios/` | ✅ Funciona |
-| `mediciones.py` | Promedio, mínimo y máximo de CO₂, CH₄ y N₂O por sitio, leídos de `/api/geo/resumen/` y `/api/geo/series/` | ✅ Funciona |
-| `buscar_documentos`, `buscar_diccionario` | Búsqueda semántica en el RAG | ✅ Funciona |
-| `proponer_mapeo_columnas` / `confirmar_mapeo_columnas` (`carga_ia.py`) | **Mapeo de columnas de Excel o CSV asistido por IA**, con confirmación humana | ✅ Funciona. Es la base del ETL inteligente |
-| `proponer_guardar_medicion` / `confirmar_medicion` (`mediciones_chat.py`) | Guardar mediciones dictadas por chat | ⛔ Responde `NO_DISPONIBLE`, porque el backend no tiene endpoint de escritura ni campo de origen |
+- [@COLFLUXBOT](https://t.me/COLFLUXBOT) usa el mismo `/chat` que la web. Consulta Telegram periódicamente (sin webhook), con un tope de 20 mensajes por hora por persona.
+- Avisa por correo si se cae; Telegram falló durante horas el 17 de noviembre de 2026.
+- **Grupos de observación** (el ejercicio de fotos que se mencionó en las reuniones):
+  - el equipo envía fotos al grupo y cada persona las describe **en privado** con el bot, con las preguntas del instrumento (`app/data/preguntas_foto.csv`) o en descripción libre (PR del 2 de diciembre de 2026);
+  - **los audios se transcriben con faster-whisper** (`small`, int8, en CPU), con un glosario de unos 260 términos de campo y una segunda pasada si sale una palabra parecida a un término del glosario;
+  - el equipo revisa y corrige con `/transcripcion` y `/corregir`, y se conserva la versión de Whisper para medir su error;
+  - los audios se borran a los 5 días y la transcripción se queda;
+  - se exporta a Excel por sitio.
+- Lo que falta: vincular la cuenta de la plataforma (para subir archivos y registrar mediciones desde Telegram) y usar webhook ahora que hay HTTPS.
 
-El patrón **proponer → confirmar** ya está probado en `carga_ia.py`. Es el que se debe reutilizar para cualquier escritura que haga la IA.
+## Lo que falta (verificado en el código)
 
-## Bot de Telegram (`telegram_bot/`)
+- **WhatsApp:** no existe.
+- **Búsqueda híbrida e índice vectorial:** no existen.
+- **Pruebas automáticas:** no existen.
+- **Las mediciones del chat no llegan a la plataforma**, porque el backend no tiene un endpoint de escritura con campo de origen.
+- **Consentimiento y Habeas Data** (F58): no existen.
+- **OCR:** no existe.
+- **Observaciones cualitativas como registros estructurados** (F63): hoy viven solo en los grupos de Telegram.
+- **El enrutador de herramientas solo mira la pregunta**, no el historial, así que un seguimiento como "¿y el promedio?" puede quedar mal enrutado.
+- **La caché geográfica del MCP no caduca.**
+- **La protección contra unidades mezcladas solo cubre flujos**, no biomasa ni COS.
 
-- Módulos: `bot.py`, `asistente.py`, `telegram.py`, `transcriptor.py` (**transcribe audios**), `alertas.py`, `grupos.py`, `registro_grupos.py` y `glosario_campo.txt`.
-- Usuario del bot: [@COLFLUXBOT](https://t.me/COLFLUXBOT).
+## Hallazgos de riesgo
 
-## Lo que falta
+> [!bug] 1. El historial del chat no está protegido (privacidad)
+> `GET /chat/historial?usuario=X` (`app/api/routes.py:147`) devuelve los mensajes recientes de **cualquier** usuario sin autenticación, porque `usuario` lo manda el cliente. Pasa algo parecido con `POST /chat` y `usuario=X`: se puede escribir dentro de la conversación de otra persona. Las personas sin sesión comparten el historial `anonimo`; la spec lo reconoce y dice que "se corrige aparte". En Telegram el usuario es `telegram-<id>`. **No lo verifiqué en producción** (la prueba se bloqueó por permisos). Hay que confirmarlo con [[Daniel Ubaque]] antes de ampliar el bot.
 
-Según la wiki y lo que verifiqué:
+> [!bug] 2. Probable falla del chat en HTTPS
+> El frontend compilado llama a `http:/ia/chat`. En `https://colflux.com` el navegador lo resuelve como `http://ia/chat` y la petición falla. Hay que confirmarlo en el navegador. Causa y solución en [[Hallazgos de seguridad y calidad]].
 
-- **WhatsApp:** no hay integración con Meta ni con Twilio en ningún repo (F54, F40).
-- **OCR de PDFs y narrativas libres** (F55). La transcripción de audio sí existe en el bot de Telegram, aunque la wiki dice que no.
-- **Observaciones cualitativas:** convertir una frase del chat en un registro estructurado (F63). Hay un diseño propuesto, pero falta el modelo `ObservacionCualitativa` y su endpoint en el backend.
-- **Diccionario de campo inverso:** traduce, por ejemplo, "olor a huevo podrido" en "CH₄ ≥ 0,0735 µmol/m²/s". Existe en el prototipo como un CSV, pero no está conectado al chat (F59 y F61).
-- **Consentimiento y Habeas Data** (Ley 1581 de 2012): no existe nada en el código (F58).
-- **Recomendación proactiva de contenido** (F56).
-- El chat no sabe qué está viendo el usuario en el mapa. Tampoco cubre biomasa, stock de carbono, GPP ni cobertura (F08).
-- "Insights IA" del frontend es un texto fijo. La función de IA de Insights **se apagó el 20 de septiembre de 2026** (commit `7acfa13`) y no se sabe por qué.
-
-## Hallazgos en producción (2 de diciembre de 2026)
-
-> [!bug] Probable falla del chat en HTTPS
-> El frontend compilado llama al chat en `http:/ia/chat` (con una sola barra). Sobre `http://` el navegador lo resuelve como ruta interna y funciona. Sobre **`https://colflux.com`**, que ahora redirige todo a HTTPS, lo interpreta como el servidor `http://ia/chat` y además lo bloquea por contenido mixto. **Hay que confirmarlo en el navegador** (consola, al usar el chat) y avisarle a [[Daniel Ubaque]]. La solución sería compilar el frontend con `VITE_API_URL=/ia`, una ruta relativa sin esquema.
+> [!warning] 3. Otros
+> - `POST /ingest` no tiene autenticación en el código; en producción solo lo cierra nginx (`return 403`).
+> - CORS permite cualquier origen (`allow_origins=["*"]`).
+> - `/descargas/excel` y `/documentos/imagen` son públicos a propósito: dan enlaces temporales de 1 hora.
 
 ## Cómo encaja con mis actividades
 
-| Actividad del contrato | Punto de partida en el código |
+| Actividad del contrato | Qué existe | Qué falta (mi espacio de aporte) |
+| --- | --- | --- |
+| 1. Integración con APIs de IA | 5 proveedores con respaldo, sin reintentos y con pausas | Plan de pago o capacidad, y decidir qué proveedor queda como principal |
+| 2. Flujo RAG | Wiki + diccionario + archivos, con sincronización y depuración | Evaluación sistemática de la calidad de recuperación |
+| 3. Embeddings y búsqueda híbrida | e5 multilingüe soportado (falta confirmar en producción) | **Búsqueda híbrida (pgvector + texto en español de PostgreSQL), índice vectorial y vocabulario local** |
+| 4. Tool calling | 9 o más herramientas, MCP, patrón confirmar/ocultas | Escritura real en el backend; enrutador que tenga en cuenta el historial |
+| 5. Contexto e historial | Historial por usuario, con ventana de tiempo | **Identidad verificada en el historial (hallazgo 1)** y control del tamaño |
+| 6. Latencia y tokens | Trazas en el registro; costo medido a mano (941 tokens por llamada) | **Métricas agregadas, tablero e informes periódicos** (son un entregable del contrato) |
+| 7. Lineamientos éticos | Audios que se borran a los 5 días; descripciones en privado | **Consentimiento, Habeas Data y lineamientos escritos** |
+| Transversal | — | **Pruebas automáticas** (convertir la batería en pruebas versionadas) |
+
+## Dónde la wiki está desactualizada
+
+| La wiki dice | El código dice |
 | --- | --- |
-| 1. Integración con APIs de IA | Adaptadores de LLM con respaldo (`LLM_PROVIDER`, `LLM_RESPALDO`) |
-| 2. Flujo RAG | `rag_service.py` + pgvector |
-| 3. Embeddings y búsqueda híbrida | Hoy solo hay búsqueda semántica con MiniLM (inglés). **Falta un modelo multilingüe y una búsqueda híbrida** (léxica + semántica) |
-| 4. Tool calling | Servidor MCP (`sitios`, `mediciones`, `carga_ia`) |
-| 5. Contexto e historial | `/chat/historial` y el orquestador |
-| 6. Latencia y tokens | Por medir. No vi nada de observabilidad |
-| 7. Lineamientos éticos | F58 está vacío, y F54 y F63 tienen pendiente el consentimiento |
+| `ia-functions` no está desplegado en producción | Sí lo está, en `colflux.com/ia` |
+| Las mediciones por chat responden `NO_DISPONIBLE` | Funcionan; se guardan en `mediciones_chat` |
+| No hay transcripción de audio | Whisper en el bot de Telegram |
+| Solo hay 4 proveedores de LLM | 5, con respaldo (también Cerebras) |
+| Usa MiniLM | El código soporta e5 multilingüe |
 
 Relacionado: [[Arquitectura y repositorios]] · [[Catálogo de funcionalidades y roadmap]] · [[Carga de datos y plantillas]]

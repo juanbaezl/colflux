@@ -11,8 +11,16 @@ Son dudas detectadas al armar la base. Cuando una se resuelve, el dato pasa a su
 - ~~¿Dónde se guarda la información no estructurada (fotos)?~~ Los archivos del chat van a un bucket de Lightsail, y los documentos indexados a Postgres + pgvector ([[Motor de IA (ia-functions)]]).
 - ¿Por qué se apagó Insights IA el 20 de septiembre de 2026 (commit `7acfa13`)? ¿Fue por costo, por estabilidad o por calidad? Condiciona qué proveedor usar ([[Catálogo de funcionalidades y roadmap]]).
 - El roadmap deja WhatsApp y la IA ampliada para abril–septiembre de 2027, pero mi contrato termina el 30 de marzo de 2027. ¿Qué se adelanta? ([[Catálogo de funcionalidades y roadmap]])
-- ¿El chat falla de verdad en `https://colflux.com` por la ruta `http:/ia`? Hay que confirmarlo en el navegador ([[Motor de IA (ia-functions)#Hallazgos en producción (2 de diciembre de 2026)]]).
-- ¿Se puede cambiar el modelo de embeddings (`all-MiniLM-L6-v2`, de inglés) por uno multilingüe? Implica volver a indexar ([[Motor de IA (ia-functions)]]).
+- ¿El chat falla de verdad en `https://colflux.com` por la ruta `http:/ia`? Hay que confirmarlo en el navegador ([[Motor de IA (ia-functions)#Hallazgos de riesgo]]).
+- ~~¿Se puede cambiar el modelo de embeddings por uno multilingüe?~~ El código ya soporta `multilingual-e5-base` y reindexa solo (spec `embeddings-espanol.md`). **Nueva pregunta:** ¿cuál `EMBEDDING_MODEL` corre en producción? Por defecto sigue MiniLM ([[Motor de IA (ia-functions)#RAG y embeddings]]).
+- ¿Qué valor tiene `VITE_API_URL` en el `.env` del servidor? El valor `http:/ia` no está en el repo; parece un error de tipeo ([[Hallazgos de seguridad y calidad]]).
+- ¿Ya se cargó en producción el diccionario de campo v2, el que tiene reglas cuantitativas? ([[Motor de IA (ia-functions)]])
+- ¿Dónde está la batería de pruebas `pruebas-ia/bateria.py`? ¿Se puede versionar como pruebas automáticas? ([[Motor de IA (ia-functions)]])
+- ¿Quién debe revisar una carga mapeada por IA antes de importarla? Hoy nadie asigna `validado_por` ([[Carga de datos y plantillas#Qué dice el código (2 de diciembre de 2026)]]).
+- ¿Las mediciones que se dictan por chat (tabla `mediciones_chat`, estado `pendiente_etl`) cómo y cuándo pasan a la plataforma? Falta un endpoint de escritura con campo de origen en el backend ([[Backend y frontend (código)]]).
+- ¿El hilo de la importación del ETL y el bug de `hoja` vacía en `ia-carga` con Excel ya se probaron de punta a punta? ([[Hallazgos de seguridad y calidad]])
+- ¿Se reproyectan los sitios que vienen en EPSG 4686 o 4674? Hoy se guardan como 4326 ([[Backend y frontend (código)]]).
+- ¿Cuál es la unidad canónica de cada gas? Sin esa decisión, el geoportal promedia unidades distintas ([[Motor de IA (ia-functions)]]).
 - ~~¿Quiénes son "los chicos" con los que se trabajó la estructura de datos la mañana del 1 de diciembre?~~ Probablemente el frente de datos: [[Andrea Chaparro]] y [[Jenny Díaz]] presentaron sus pruebas de carga en la [[2026-12-01 Reunión semanal OB2]].
 - ~~¿Qué stack tiene el backend?~~ Django + DRF + PostGIS en AWS Lightsail ([[Stack técnico]], según la wiki).
 - ~~¿En qué repositorios están el asistente y el bot de Telegram?~~ Los dos en [`ia-functions`](https://github.com/colflux/ia-functions) ([[Motor de IA (ia-functions)]]).

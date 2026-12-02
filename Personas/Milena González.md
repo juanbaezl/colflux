@@ -11,3 +11,4 @@ correo: "malejandragonzalez@javeriana.edu.co"
 - Coordina el [[Objetivo 2]], que es mi equipo.
 - El equipo le dice "Mile".
 - Presentó el proyecto y el Objetivo 2 en la [[2026-12-01 Reunión de inicio]] (inferido de la transcripción).
+- Revisa y fusiona los PR de `ia-functions`.

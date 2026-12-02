@@ -24,7 +24,7 @@ Tiene 12 categorías. Cada funcionalidad tiene en la wiki su página con objetiv
 | Acceso a la plataforma | **F57** control de acceso por roles (RBAC) · **F58** protección de datos personales (Habeas Data) |
 | Addendum del prototipo | **F59** diccionario de campo inverso · **F60** semáforo de aceptación de términos · **F61** motor de inferencia dato↔diccionario · **F62** análisis estadístico exploratorio |
 
-El estado de cada funcionalidad de IA está en [[Motor de IA (ia-functions)#Lo que falta]].
+El estado de cada funcionalidad de IA está en [[Motor de IA (ia-functions)#Lo que falta (verificado en el código)]].
 
 ## Roadmap
 

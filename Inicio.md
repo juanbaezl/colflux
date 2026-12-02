@@ -11,7 +11,7 @@ Base de conocimiento de mi trabajo como **Especialista Desarrollo AI – Ingenie
 | --- | --- |
 | **Proyecto** | [[Ficha del proyecto]] · [[Contexto científico]] · [[Aliados]] |
 | **Plataforma (Objetivo 2)** | [[Objetivo 2]] · [[Geoportal]] · [[Dashboard]] · [[Wiki COLFLUX]] · [[Asistente IA y bot]] |
-| **Técnico** | [[Motor de IA (ia-functions)]] · [[Arquitectura y repositorios]] · [[Catálogo de funcionalidades y roadmap]] · [[Stack técnico]] · [[Carga de datos y plantillas]] · [[Diseño y accesibilidad]] · [[Retos técnicos]] |
+| **Técnico** | [[Motor de IA (ia-functions)]] · [[Hallazgos de seguridad y calidad]] · [[Backend y frontend (código)]] · [[Arquitectura y repositorios]] · [[Catálogo de funcionalidades y roadmap]] · [[Stack técnico]] · [[Carga de datos y plantillas]] · [[Diseño y accesibilidad]] · [[Retos técnicos]] |
 | **Mi rol** | [[Contrato PUJ-08677-26]] · [[Actividades y entregables]] |
 | **Personas** | [[Directorio]] |
 | **Recursos** | [[Recursos y accesos]] |

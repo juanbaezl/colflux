@@ -79,6 +79,26 @@ En la pantalla de gestión de datos, el 1 de diciembre de 2026:
 
 Además están los datos de **RENARE**, ya separados en un conjunto "fácil" y uno "difícil" (de biomasa), para probar la **adaptación automática a la plantilla** que haría el equipo de IA.
 
+## Qué dice el código (2 de diciembre de 2026)
+
+Esto explica los errores que encontraron Andrea y Jenny en la [[2026-12-01 Reunión semanal OB2]]:
+
+- **La validación compara los valores permitidos de forma exacta**, sin normalizar tildes ni mayúsculas. La única salida es configurar `mapeo_valores` columna por columna.
+- **`sistema_referencia` guarda `EPSG_4326`, `EPSG_4686`, `EPSG_4674` u `Otro`.** Por eso `EPSG:4326` se rechaza. En la capa bronce, si el valor viene vacío se rellena con `EPSG_4326`.
+- **`tipo_localizacion` tiene un máximo de 12 caracteres** y acepta solo `exacta`, `vereda`, `municipio` e `inferida`. "Localización exacta" falla por longitud y porque no es uno de esos valores.
+- Un campo es obligatorio **solo si el modelo no permite vacío ni nulo**. Los nulos en campos opcionales no deberían generar error. El caso de los 124 vacíos de `atm_press` hay que revisarlo en la regla específica de muestra ambiental.
+- **Capa bronce:**
+  - cada celda se guarda tal cual llegó (`FilaBronce` y `CeldaBronce`);
+  - las filas pasan por los estados pendiente, válida, inválida y **promovida**. "Promovida" significa que ya pasó a las tablas estructuradas y deja de ser editable;
+  - las celdas se corrigen desde la interfaz;
+  - aplica a las hojas de la plantilla: metadato y dato de flujos, biomasa, COS y MOM.
+- **Medallion:** solo existen bronce y las tablas estructuradas (que harían de "plata"). **No hay capa oro.**
+- **Torre EC:** se importa la salida de EddyPro directamente, agregada por día, sin mapeo ni capa bronce.
+- **El mapeo automático solo empareja por nombre exacto** de columna. Ese es el hueco que la IA puede cubrir.
+- **Ninguna compuerta humana:** nunca se asignan `validado_por`, `fecha_validacion` ni el estado `validado`. Una carga mapeada por IA puede importarse sin que nadie la revise.
+
+Detalle completo en [[Backend y frontend (código)]].
+
 ## Problemas conocidos
 
 Detectados en las pruebas de carga de [[Andrea Chaparro]] y [[Jenny Díaz]]. Detalle en [[2026-12-01 Reunión semanal OB2]].
@@ -112,7 +132,7 @@ Los nombres de columna siguen el estándar **BADM de AmeriFlux**.
 
 ## Dónde entra la IA
 
-- **El mapeo asistido por IA ya existe:** en el chat, `proponer_mapeo_columnas` / `confirmar_mapeo_columnas` consultan el catálogo de campos del backend, y la IA propone el mapeo con confirmación humana. Ver [[Motor de IA (ia-functions)#Herramientas del agente (MCP)]]. **El punto de partida es mejorar esto, no empezar de cero.**
+- **El mapeo asistido por IA ya existe:** en el chat, `proponer_mapeo_columnas` / `confirmar_mapeo_columnas` consultan el catálogo de campos del backend, y la IA propone el mapeo con confirmación humana. Ver [[Motor de IA (ia-functions)#Herramientas del agente]]. **El punto de partida es mejorar esto, no empezar de cero.**
 - **Adaptación automática a la plantilla:** sugerir o hacer el mapeo de columnas, empezando por los conjuntos de RENARE.
 - **Formatos que varían según el fabricante,** por ejemplo torres de LI-COR y Campbell.
 - **Normalización de valores** antes de validar: tildes, códigos EPSG, listas de valores.

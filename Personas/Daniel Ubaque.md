@@ -15,3 +15,4 @@ github: DanielUbaque
 - El equipo le dice "Dani".
 - Construyó el prototipo del bot de Telegram y el ejercicio de monitoreo participativo. Los explicó en la [[2026-12-01 Reunión de inicio]] (ver [[Asistente IA y bot]]).
 - Confirmó que el certificado SSL de colflux.com está previsto, pero no implementado ([[2026-12-01 Reunión semanal OB2]]).
+- Es el autor principal de [`ia-functions`](https://github.com/colflux/ia-functions), con unos 40 commits: el agente, el RAG, el bot de Telegram y los grupos de observación. Documenta cada cambio con una spec en `specs/` ([[Motor de IA (ia-functions)]]).

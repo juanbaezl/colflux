@@ -48,6 +48,8 @@ Están en rediseño con [[Paola Lozano]] y [[Fabio Rodríguez]].
 - [[Stack técnico]]
 - [[Arquitectura y repositorios]]
 - [[Motor de IA (ia-functions)]]: mi punto de partida
+- [[Backend y frontend (código)]]
+- [[Hallazgos de seguridad y calidad]]
 - [[Catálogo de funcionalidades y roadmap]]
 - [[Carga de datos y plantillas]]
 - [[Diseño y accesibilidad]]

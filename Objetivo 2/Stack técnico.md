@@ -7,7 +7,8 @@ Resumen rápido. El detalle está en [[Arquitectura y repositorios]] y en [[Moto
 
 | Capa | Tecnología |
 | --- | --- |
-| **Frontend** | React + TypeScript + Vite + Tailwind, mapas con MapLibre, Redux Toolkit. Repo [`frontend`](https://github.com/colflux/frontend) |
+| **Frontend** | React + TypeScript + Vite + Tailwind, mapas con MapLibre, estado con Zustand + TanStack Query. Repo [`frontend`](https://github.com/colflux/frontend) |
+| **Pruebas** | ⚠️ No hay pruebas automáticas en ningún repo. Ver [[Hallazgos de seguridad y calidad]] |
 | **Backend** | Django + Django REST Framework (autenticación por token) + Gunicorn, con PostgreSQL/PostGIS. Repo [`backend`](https://github.com/colflux/backend) |
 | **IA** | FastAPI con arquitectura hexagonal, RAG sobre pgvector, tool-calling con servidor MCP, embeddings `all-MiniLM-L6-v2`. Repo [`ia-functions`](https://github.com/colflux/ia-functions) |
 | **LLM** | Groq por defecto. Cerebras, Gemini, Anthropic y Ollama están como alternativas o respaldo. Groq y Cerebras usan `gpt-oss-120b`. Falta confirmar cuál está activo en producción |
@@ -19,7 +20,7 @@ Resumen rápido. El detalle está en [[Arquitectura y repositorios]] y en [[Moto
 
 ## Estado de la infraestructura (2 de diciembre de 2026)
 
-- **HTTPS ya está activo** en colflux.com, con redirección desde HTTP. En la reunión del 1 de diciembre [[Daniel Ubaque]] había dicho que faltaba. Pero probablemente esto rompió el chat: ver [[Motor de IA (ia-functions)#Hallazgos en producción (2 de diciembre de 2026)]].
+- **HTTPS ya está activo** en colflux.com, con redirección desde HTTP. En la reunión del 1 de diciembre [[Daniel Ubaque]] había dicho que faltaba. Pero probablemente esto rompió el chat: ver [[Motor de IA (ia-functions)#Hallazgos de riesgo]].
 - **Copias de seguridad:** el Anexo dice que deben guardarse en servidores de la PUJ. No he visto cómo se hacen.
 - **Servicios de nube:** se estaban definiendo con la universidad para comprarlos antes de que termine 2026. Ver [[Preguntas abiertas]].
 - El roadmap incluye apagar la infraestructura de otras nubes que ya no se usa, como Render.

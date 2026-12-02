@@ -21,10 +21,14 @@ Las tareas usan el formato del plugin Tasks: `📅` es la fecha límite y `⏫` 
 - [ ] Preguntarle a [[Viviana Bautista]] cómo funcionan las capas de la carga (pendiente → promovido, "bronce") y el modelo de datos ([[Carga de datos y plantillas]])
 - [ ] Responder el ejercicio de fotos de Telegram (dos grupos más, cuatro fotos) ([[Asistente IA y bot#Monitoreo participativo (con el Objetivo 3)]])
 - [ ] Confirmar que Milena me agregó al grupo de WhatsApp del Objetivo 2
-- [ ] Probar el chat en `https://colflux.com` con la consola del navegador abierta. Si falla por la ruta `http:/ia`, avisarle a [[Daniel Ubaque]] con la causa y la solución (`VITE_API_URL=/ia`) ([[Motor de IA (ia-functions)#Hallazgos en producción (2 de diciembre de 2026)]]) 📅 2026-12-03 ⏫
+- [ ] Probar el chat en `https://colflux.com` con la consola del navegador abierta. Si falla por la ruta `http:/ia`, avisarle a [[Daniel Ubaque]] con la causa y la solución (`VITE_API_URL=/ia`) ([[Motor de IA (ia-functions)#Hallazgos de riesgo]]) 📅 2026-12-03 ⏫
 - [ ] Clonar `backend`, `ia-functions` y `frontend`, y levantarlos en local con la guía de la wiki ([[Arquitectura y repositorios#Desarrollo local]])
-- [ ] Leer `arquitectura.md` y `adl.md` de `ia-functions` y el código de `agent_orchestrator.py`, `rag_service.py` y `carga_ia.py` ([[Motor de IA (ia-functions)]])
-- [ ] Evaluar un modelo de embeddings multilingüe y búsqueda híbrida para reemplazar `all-MiniLM-L6-v2` (actividad 3 del contrato) ([[Motor de IA (ia-functions)#Cómo encaja con mis actividades]])
+- [x] Leer el código de `ia-functions`, `backend` y `frontend` ✅ 2026-12-02
+- [ ] Reportar en privado a [[Daniel Ubaque]] y [[Viviana Bautista]] los hallazgos de seguridad 1 a 6 ([[Hallazgos de seguridad y calidad]]) 📅 2026-12-04 ⏫
+- [ ] Confirmar qué `EMBEDDING_MODEL` y qué `LLM_PROVIDER` corren en producción ([[Motor de IA (ia-functions)]])
+- [ ] Diseñar la búsqueda híbrida (pgvector + texto en español de PostgreSQL) y un índice vectorial, siguiendo el formato de las specs del repo (actividad 3) ([[Motor de IA (ia-functions)#RAG y embeddings]])
+- [ ] Proponer que el historial del chat se derive del token verificado y no del `usuario` que manda el cliente (actividades 5 y 7) ([[Hallazgos de seguridad y calidad]])
+- [ ] Proponer métricas agregadas de tokens y latencia, a partir de las trazas que ya existen. Es la base del informe periódico de desempeño del contrato (actividad 6) ([[Motor de IA (ia-functions)#Costo por llamada (tokens)]])
 - [ ] Hablar con [[Milena González]] sobre el choque entre el roadmap (WhatsApp en 2027) y mi contrato (hasta marzo de 2027) ([[Catálogo de funcionalidades y roadmap]])
 - [ ] Descargar de la carpeta `Formatos` los modelos de plan de trabajo e informe mensual, para ir registrando avances desde la semana 1 ([[Recursos y accesos#Carpeta compartida (SharePoint PUJ)]])
 
