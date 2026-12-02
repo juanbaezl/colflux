@@ -50,6 +50,8 @@ Están en rediseño con [[Paola Lozano]] y [[Fabio Rodríguez]].
 - [[Motor de IA (ia-functions)]]: mi punto de partida
 - [[Backend y frontend (código)]]
 - [[Hallazgos de seguridad y calidad]]
+- [[Plan de trabajo OE2]]: subactividades y fechas oficiales
+- [[Infraestructura y proveedores de IA]]
 - [[Catálogo de funcionalidades y roadmap]]
 - [[Carga de datos y plantillas]]
 - [[Diseño y accesibilidad]]

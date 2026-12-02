@@ -10,8 +10,8 @@ Las tareas usan el formato del plugin Tasks: `📅` es la fecha límite y `⏫` 
 - [ ] Reunión técnica de seguimiento con el equipo, después de las 11:00 a. m. 📅 2026-12-02 ⏫
 - [ ] Leer la parte del Anexo 2 sobre herramientas de IA y llevar dudas concretas a la reunión técnica 📅 2026-12-02 ⏫
 - [ ] Aceptar la invitación a la organización `colflux` en GitHub, antes de que expire, y revisar los repositorios y los flujos de GitHub Actions ([[Recursos y accesos#GitHub]]) 📅 2026-12-09 ⏫
-- [ ] Revisar el **Anexo 2** (documento técnico general) y anotar dudas técnicas en [[Preguntas abiertas]] 📅 2026-12-15
-- [ ] Revisar el **Anexo 5** (especificaciones del bot y la IA) y anotar dudas técnicas en [[Preguntas abiertas]] 📅 2026-12-15
+- [x] Revisar el **Anexo 2** (documento técnico general) y anotar dudas técnicas en [[Preguntas abiertas]] 📅 2026-12-15 ✅ 2026-12-02 → [[Anexo 2 - Documento técnico]]
+- [ ] **Pedirle a [[Milena González]] el Anexo 5** (no venía en la descarga) y revisarlo 📅 2026-12-15 ⏫
 - [ ] Registrarme en [colflux.com](https://colflux.com) y probar el asistente: qué responde, qué pide y qué archivos acepta. Llevar preguntas puntuales a la reunión técnica ([[Asistente IA y bot]]) 📅 2026-12-02
 - [ ] Proponer una herramienta o un enfoque para el ETL de archivos semiestructurados. El equipo pidió ayuda explícitamente ([[Retos técnicos#1. Estandarización y ETL de datos semiestructurados]])
 - [ ] Investigar qué tan legal es que el bot tome la última ubicación registrada del dispositivo. Es una idea de [[William Herrera]], que me preguntó si yo sabía algo del tema ([[Retos técnicos#3. Geolocalización, privacidad y marco legal]])
@@ -30,7 +30,12 @@ Las tareas usan el formato del plugin Tasks: `📅` es la fecha límite y `⏫` 
 - [ ] Proponer que el historial del chat se derive del token verificado y no del `usuario` que manda el cliente (actividades 5 y 7) ([[Hallazgos de seguridad y calidad]])
 - [ ] Proponer métricas agregadas de tokens y latencia, a partir de las trazas que ya existen. Es la base del informe periódico de desempeño del contrato (actividad 6) ([[Motor de IA (ia-functions)#Costo por llamada (tokens)]])
 - [ ] Hablar con [[Milena González]] sobre el choque entre el roadmap (WhatsApp en 2027) y mi contrato (hasta marzo de 2027) ([[Catálogo de funcionalidades y roadmap]])
-- [ ] Descargar de la carpeta `Formatos` los modelos de plan de trabajo e informe mensual, para ir registrando avances desde la semana 1 ([[Recursos y accesos#Carpeta compartida (SharePoint PUJ)]])
+- [x] Descargar de la carpeta `Formatos` los modelos de plan de trabajo e informe mensual ✅ 2026-12-02 → [[Formatos e informes]]
+- [ ] Armar mi plan de trabajo con el `Modelo plan de trabajo.xlsx`, usando mis subactividades del plan del Objetivo 2 ([[Plan de trabajo OE2#Mis subactividades dentro del contrato (1 de diciembre de 2026 a 30 de marzo de 2027)]])
+- [ ] Entregar el informe mensual de diciembre, con las listas de asistencia y la planilla de seguridad social ([[Formatos e informes]]) 📅 2027-01-05 ⏫
+- [ ] Aclarar con [[Milena González]] el alcance de las subactividades 2.4.3 y 2.4.4 (LICOR 7810 y hardware) ([[Plan de trabajo OE2]])
+- [ ] Usar las transcripciones, los glosarios y el diccionario del sprint de mayo como conjunto de evaluación de embeddings y búsqueda híbrida ([[Plan de trabajo OE2#Sprint de mayo de 2026 (Scrum)]])
+- [ ] Empezar el borrador de los lineamientos éticos a partir de las brechas identificadas ([[Insumos para lineamientos éticos]])
 
 ## Recurrentes
 

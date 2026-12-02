@@ -18,7 +18,6 @@ Son personas que se nombraron en reuniones, pero de las que todavía no se sabe 
 
 | Nombre | Lo que se sabe | Fuente |
 | --- | --- | --- |
-| Martín | **Ecólogo, encargado del contexto científico del Objetivo 2.** Apoya al frente de datos (COS, sensor). La wiki lo propone como "validador experto" en el flujo de calidad de datos | [[2026-12-01 Reunión semanal OB2]], wiki |
 | Gerald | Mujer. Tiene las coordenadas que faltan de los datos de Ecopetrol y sale a campo seguido. ¿Del Objetivo 1? | [[2026-12-01 Reunión semanal OB2]] |
 | Alejo | Experto en torres Eddy Covariance. Valida la visualización y los datos de torres | [[2026-12-01 Reunión semanal OB2]] |
 | Camilo Chica | Comunicaciones. Decide sobre el manual de marca | [[2026-12-01 Reunión semanal OB2]] |

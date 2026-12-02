@@ -19,4 +19,7 @@ bpin: "2024000100129"
 2. **Objetivo 2: desarrollo tecnológico.** Es mi equipo. Ver [[Objetivo 2]].
 3. **Objetivo 3: componente social y apropiación**, liderado por el OTEC. Ver [[Contexto científico#Objetivo 3 — Componente social y apropiación]].
 
+- **Comité directivo:** investigador principal [[Juan Carlos Benavides]] y representantes Adriana Sánchez Andrade, Belisario Cepeda Quilindo, Juan Fernando Phillips Bernal, Raymond Jiménez y William Espinosa Hernández ([[Cocreación con aliados]]).
+- **Documento técnico aprobado:** [[Anexo 2 - Documento técnico]].
+
 Relacionado: [[Aliados]] · [[Contrato PUJ-08677-26]]

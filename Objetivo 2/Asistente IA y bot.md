@@ -56,13 +56,17 @@ Se hizo con todo el equipo de COLFLUX (Objetivos 1, 2 y 3 y aliados) y **sigue e
 4. Las respuestas sirven para dos cosas:
    - **Vocabulario local.** El modelo debe entender palabras como "llovizna" y la forma en que cada territorio nombra sus ecosistemas, que cambia de un lugar a otro.
    - **Asociar lo cualitativo con lo cuantitativo.** Por ejemplo, relacionar "hay mucha neblina", "está inundado", "está lloviendo", "la vegetación se ve oscura" o la época del año con la medición de carbono que tomó la torre ese día.
-5. **Estado de la participación** (según la [[2026-12-01 Reunión semanal OB2]]):
+5. **De dónde salieron las fotos** (archivo `Cruce de fotos.xlsx` de la carpeta compartida):
+   - son fotos del IDEAM (Laguna Seca, Perig, **Calostros**) y de SWAMP (Guatavita), tomadas entre 2019 y 2023;
+   - cada foto se cruzó con las mediciones de CO₂ o CH₄ tomadas **hasta 4 horas antes o después**, en el mismo sitio, con sus variables de clima;
+   - **Calostros** es un sitio del IDEAM en el **PNN Chingaza**, en La Calera (3.068 m).
+6. **Estado de la participación** (según la [[2026-12-01 Reunión semanal OB2]]):
    - Responde poca gente. Casi todas las respuestas vienen del equipo de Jonas, de Edna y del equipo social. Del Objetivo 2, nadie.
    - En **Calostros** la gente se cansaba a mitad del cuestionario de 31 preguntas y empezaba a responder "no sé" o "no aplica". Ahora se hace **una sola pregunta: "describe la foto"**.
    - En **Monquentiva** solo respondieron 8 personas.
    - Quedan dos grupos (cuatro fotos, dos semanas). Se enviará un correo recordatorio. **William y yo también vamos a participar.**
    - [[Jenny Díaz]] tiene un análisis de quién respondió. Le falta muestrear los audios para comprobar si coinciden con lo que la IA extrae en la plantilla.
-6. **Meta:** en Colombia hay muchos ecosistemas que no se pueden monitorear con sensores. La idea es combinar las descripciones con datos satelitales (temperatura, etc.) y con condiciones similares (altitud, temperatura, tipo de ecosistema). Así se podrían estimar emisiones en sitios sin instrumentos, en un monitoreo participativo a escala nacional.
+7. **Meta:** en Colombia hay muchos ecosistemas que no se pueden monitorear con sensores. La idea es combinar las descripciones con datos satelitales (temperatura, etc.) y con condiciones similares (altitud, temperatura, tipo de ecosistema). Así se podrían estimar emisiones en sitios sin instrumentos, en un monitoreo participativo a escala nacional.
 
 Ver [[Contexto científico#Objetivo 3 — Componente social y apropiación]].
 
@@ -73,6 +77,8 @@ Ver [[Contexto científico#Objetivo 3 — Componente social y apropiación]].
 
 ## Especificación
 
-Las especificaciones del bot y la IA están en el **Anexo 5** (ver [[Recursos y accesos#Carpeta compartida (SharePoint PUJ)]]). Está pendiente revisarlo: ver [[Pendientes]].
+- **Anexo 2:** pide la API oficial de WhatsApp Business de Meta a través de un proveedor autorizado (Twilio, Vonage o 360dialog), notificaciones programadas, caché con Redis, OAuth 2.0 y control de acceso por roles. También pide una IA que se entrene de forma continua con consultas de los territorios y que esté integrada al geoportal y al dashboard. Ver [[Anexo 2 - Documento técnico#Lo que el Anexo 2 pide para la IA y el bot]].
+- **Las comunidades** pusieron el chatbot y WhatsApp entre sus prioridades más altas. También pidieron que la plataforma "narre" la información y que haya una versión sin internet ([[Cocreación con aliados]]).
+- El **Anexo 5**, que trae las especificaciones del bot y la IA, **no venía en la descarga** de la carpeta compartida. Hay que pedirlo: ver [[Pendientes]].
 
 Fuente: [[2026-12-01 Reunión de inicio]].

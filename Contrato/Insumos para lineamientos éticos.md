@@ -1,0 +1,42 @@
+---
+tipo: contrato
+revisado: 2026-12-02
+---
+# Insumos para los lineamientos éticos
+
+Este es el material de base para uno de mis entregables: el **"Documento de lineamientos éticos y técnicos para el uso de IA en COLFLUX"** ([[Actividades y entregables]]). Aquí junto lo que ya existe y las brechas que encontré.
+
+## Lo que existe
+
+| Fuente | Qué cubre | Qué falta |
+| --- | --- | --- |
+| **Anexo 2, aspectos éticos** | Comités de ética de la PUJ, cuidado de animales (CICUA) y permisos de colecta de especímenes | **No dice nada de datos personales, IA ni consentimiento digital** ([[Anexo 2 - Documento técnico#Aspectos éticos]]) |
+| **Formato 01, consentimiento de mayores** | Autorización de uso de imagen, audio y video; enfoque de derechos de autor (licencias, Creative Commons) | **No es una autorización de tratamiento de datos personales** (Ley 1581 de 2012). No dice la finalidad, cuánto tiempo se guardan los datos, quién es el responsable del tratamiento, los derechos del titular (ARCO) ni si se procesan con IA |
+| **Formato 02, autorización de menores** | Lo mismo, para menores | Lo mismo, más los requisitos especiales para datos de menores |
+| **Formato 05, obras audiovisuales** | Cesión de uso de obras | Solo una cláusula en la que quien firma garantiza que tiene autorización de terceros |
+| **Código de `ia-functions`** | Los audios se borran a los 5 días (la transcripción se queda); las descripciones se hacen en privado; los grupos solo se consultan con sesión | No hay consentimiento en el flujo del bot, ni política de retención para el texto, ni anonimización. **El historial del chat no está protegido** ([[Hallazgos de seguridad y calidad]]) |
+| **Wiki F58** | Identifica la necesidad de cumplir Habeas Data | "No hay nada implementado" |
+| **Reunión de bienvenida** | Jurídica está revisando los consentimientos informados, incluido el uso de la IA | Falta el resultado ([[2026-12-01 Reunión de inicio]]) |
+
+## Temas que deben cubrir los lineamientos
+
+1. **Tratamiento de datos personales (Ley 1581 de 2012 y Decreto 1377 de 2013):**
+   - una autorización previa, expresa e informada, **dentro del bot y de la plataforma** y no solo en papel;
+   - la finalidad;
+   - quién es el responsable;
+   - los derechos del titular y el canal para ejercerlos.
+2. **Ubicación:** cuándo se captura (GPS de la foto, del dispositivo o descrita), con qué precisión se publica (por escalas) y cómo se protege a quien mide en su casa ([[Retos técnicos#3. Geolocalización, privacidad y marco legal]]).
+3. **Voz e imagen:** consentimiento para grabar y transcribir audios, cuánto tiempo se guardan y quién puede ver las transcripciones.
+4. **Uso de proveedores de IA externos:** qué datos salen hacia Groq, Cerebras, Gemini u otros; si el proveedor los usa para entrenar; en qué región se procesan.
+5. **Transparencia:** aclarar siempre cuándo una respuesta es una sugerencia de la IA y cuándo es un dato medido y validado (ya es un patrón en F63 y en las reglas del diccionario).
+6. **Validación previa con las comunidades:** lo pide el contrato. Se puede conectar con el [[Contexto científico#Objetivo 3 — Componente social y apropiación|Objetivo 3]] y con la cocreación ([[Cocreación con aliados]]).
+7. **Menores de edad** en los grupos de observación.
+8. **Datos de terceros en archivos subidos**: correos, nombres, fotos de personas.
+
+## Fuentes que hay que consultar
+
+- La política de tratamiento de datos de la PUJ.
+- El resultado de la revisión de jurídica.
+- El Anexo 5, que todavía falta.
+
+Relacionado: [[Contrato PUJ-08677-26]] · [[Motor de IA (ia-functions)]]

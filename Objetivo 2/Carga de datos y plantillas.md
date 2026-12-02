@@ -130,6 +130,34 @@ Cada plantilla tiene su página en la wiki, con el metadato y el dato:
 
 Los nombres de columna siguen el estándar **BADM de AmeriFlux**.
 
+## RENARE y datos externos
+
+- **RENARE** es el Registro Nacional de Reducción de las Emisiones de GEI. El equipo revisó los proyectos registrados que están en estado de "implementación" y tienen sus datos en EcoRegistry, que los publica a través de CERCARBONO. El informe es `OBJETIVO 2/Datos/BD Externos (RENARE)/Informe EcoRegistry.docx`.
+- **Descartados:**
+  - las hidroeléctricas Santa Ana y Porce III, porque reportan emisiones *evitadas* y la plataforma solo guarda carbono emitido o capturado;
+  - Bonanza Verde, porque solo tiene PDF.
+- **Viables:**
+  - reforestación en Antioquia (RIA): biomasa por individuo, con coordenadas;
+  - Refosinú: sin coordenadas, se ubica en un punto general;
+  - Custodiar: la ubicación está desordenada en un PDF;
+  - fincas La Clara y Suebrá: solo hay ubicación por zona.
+- **El conjunto "fácil" recomendado:** "Recuperación de suelos degradados con incentivos financieros". Tiene 34 fincas en Antioquia, Caldas, Risaralda, Meta y Vichada, con biomasa por individuo, DAP, altura y coordenadas (mediciones de 2019). El informe lo propone como **"la base para el testeo de la carga de archivos externos"**.
+
+## Homologación entre la base de datos y la plataforma
+
+Es el informe `OBJETIVO 2/Datos/Comparación BD y modelo/Informe_homologacion_BD_vs_plataforma.docx`. Cruza las variables de la base de datos histórica con el catálogo de campos de la plataforma:
+
+- **Muchas variables están cargadas, pero la plataforma las "ignora" y no las muestra.** Pasa, por ejemplo, con la región, el departamento, la vereda, el nombre del sitio, la cobertura y el estado de conservación.
+- **Variables sin campo en la plataforma:**
+  - número de unidades de muestreo;
+  - periodicidad del muestreo;
+  - anillo;
+  - volumen de la cámara;
+  - pH;
+  - **materia orgánica**;
+  - cobertura CLC, IGBP y nombre local de la cobertura (hay un solo campo para todas las coberturas).
+- Las torres EC se iban a revisar después.
+
 ## Dónde entra la IA
 
 - **El mapeo asistido por IA ya existe:** en el chat, `proponer_mapeo_columnas` / `confirmar_mapeo_columnas` consultan el catálogo de campos del backend, y la IA propone el mapeo con confirmación humana. Ver [[Motor de IA (ia-functions)#Herramientas del agente]]. **El punto de partida es mejorar esto, no empezar de cero.**

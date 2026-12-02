@@ -20,4 +20,5 @@ Vault de Obsidian sobre mi trabajo en COLFLUX. Se alimenta de forma progresiva c
 - Cuando entra información nueva (una reunión, un correo), se crea su nota en `Reuniones/` y **además** se actualizan las notas temáticas a las que afecta.
 - Si una fuente nueva contradice algo, se actualiza el dato y se deja constancia de la fuente y la fecha.
 - No se guardan en este repo datos científicos, código del proyecto ni copias de los Anexos: la cláusula de confidencialidad del contrato los cubre. Aquí solo van notas propias y enlaces.
+- La carpeta compartida del proyecto (SharePoint de la PUJ) está descargada en `D:DocumentsColfluxmpartido`, **fuera del vault**. Se lee desde ahí y aquí solo se resume. Nunca se copian archivos de esa carpeta al vault. Las rutas tienen tildes y pueden pasar de 260 caracteres: hay que usar PowerShell o rutas largas para leerlas.
 - Todo se escribe en español de Colombia.
