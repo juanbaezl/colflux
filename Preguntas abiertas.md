@@ -25,6 +25,7 @@ Son dudas detectadas al armar la base. Cuando una se resuelve, el dato pasa a su
   - ver la **ubicación desde donde se subió cada uno**, incluidas las coordenadas del dispositivo con su precisión en metros.
 
   Además del tema de privacidad, listar todo sin filtro puede generar carga innecesaria en el servidor y gastar tokens. Si no es intencional: ¿se limita la lista a quien subió el archivo o a reportadores, se quitan del índice las coordenadas del dispositivo y se pagina la lista? ([[Motor de IA (ia-functions)#Subida de archivos desde el chat]])
+- **¿Cuánto tiempo se deben guardar las conversaciones del chat?** Hoy `messages` guarda el texto completo de cada turno para siempre, sin forma de pedir que se borre. ¿Se define un plazo (por ejemplo, 90 días) o se anonimiza después de un tiempo? Hay que decidirlo con el equipo de ética y con jurídica ([[Motor de IA (ia-functions)#Lo que falta (verificado en el código)]], [[Insumos para lineamientos éticos]]).
 - ¿Quién debe revisar una carga mapeada por IA antes de importarla? Hoy nadie asigna `validado_por` ([[Carga de datos y plantillas#Qué dice el código (2 de diciembre de 2026)]]).
 - ¿Las mediciones que se dictan por chat (tabla `mediciones_chat`, estado `pendiente_etl`) cómo y cuándo pasan a la plataforma? Falta un endpoint de escritura con campo de origen en el backend ([[Backend y frontend (código)]]).
 - ¿El hilo de la importación del ETL y el bug de `hoja` vacía en `ia-carga` con Excel ya se probaron de punta a punta? ([[Hallazgos de seguridad y calidad]])

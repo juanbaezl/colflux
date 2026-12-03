@@ -88,7 +88,7 @@
     <div><b>Actividad del proyecto:</b> 2.2 Prototipo de la plataforma (por confirmar)</div>
     <div><b>Elaborado por:</b> Juan Baez, Ingeniero de Integración IA/API</div>
     <div><b>Fecha:</b> 2 de diciembre de 2026</div>
-    <div><b>Versión:</b> 0.1 · borrador para revisar con el equipo</div>
+    <div><b>Versión:</b> 0.1.1 · borrador para revisar con el equipo</div>
   </div>
 </header>
 
@@ -248,6 +248,7 @@ flowchart TD
 <h3>RAG</h3>
 <ul>
   <li><strong>Fuentes:</strong> la wiki completa (sincronizada cada 24 horas, solo lo que cambió), el diccionario de campo y los archivos subidos desde el chat.</li>
+  <li><strong>Almacenamiento:</strong> los fragmentos y sus vectores quedan guardados en <code>document_chunks</code> (PostgreSQL con pgvector). En cada pregunta solo se calcula el vector de la pregunta. La wiki no se vuelve a procesar entera: se descarga su índice, se compara con lo guardado y solo se recalculan las páginas que cambiaron. Como el contador de 24 horas vive en memoria, cada reinicio del servicio vuelve a descargar la wiki completa con la primera pregunta.</li>
   <li><strong>Embeddings:</strong> <code>multilingual-e5</code> en producción, con fragmentos de unos 900 caracteres cortados por párrafo.</li>
   <li><strong>Búsqueda:</strong> similitud de coseno sobre toda la tabla, sin índice vectorial ni búsqueda por texto combinada.</li>
 </ul>
@@ -293,7 +294,7 @@ flowchart LR
   <tr><td>Revisor de imágenes</td><td>Gemini</td><td>Si la imagen subida es del proyecto y qué se ve</td><td><code>gemini_vision.py</code></td></tr>
   <tr><td>Observador de fotos</td><td>Gemini</td><td>Si la foto del grupo sirve y qué atributos del sitio se ven, antes de que la gente la describa</td><td><code>gemini_observador.py</code></td></tr>
   <tr><td>Filtro de descripciones</td><td>LLM principal</td><td>Si un mensaje del grupo es una descripción y qué atributos menciona</td><td><code>filtro_descripciones.py</code></td></tr>
-  <tr><td>Transcriptor</td><td>Whisper <code>small</code>, int8, CPU</td><td>El texto de los audios, con un glosario de unos 260 términos</td><td><code>transcriptor.py</code></td></tr>
+  <tr><td>Transcriptor</td><td>Whisper <code>small</code>, int8, CPU</td><td>El texto de los audios, con un glosario de 258 términos (56 siempre en el contexto) y una segunda pasada cuando sale una palabra parecida a un término</td><td><code>transcriptor.py</code></td></tr>
 </table></div>
 
 <h3>6.1 Subida de un archivo desde el chat</h3>
@@ -357,6 +358,9 @@ flowchart TD
   <tr><td>Búsqueda</td><td><span class="tag warn">Parcial</span></td><td>No hay índice vectorial ni búsqueda híbrida: los embeddings no distinguen bien términos exactos como códigos de sitio o fórmulas.</td></tr>
   <tr><td>Enrutador de herramientas</td><td><span class="tag warn">Parcial</span></td><td>Solo mira la última pregunta, no el historial. Un seguimiento como «¿y el promedio?» puede quedar mal enrutado.</td></tr>
   <tr><td>Privacidad del historial</td><td><span class="tag bad">Revisar</span></td><td>La identidad del historial depende de un dato que envía el cliente. El detalle se compartió aparte con el equipo de desarrollo.</td></tr>
+  <tr><td>Archivos subidos</td><td><span class="tag bad">Revisar</span></td><td>Todo lo que se sube queda en una base de conocimiento compartida, junto con la ubicación desde donde se subió. Cualquier persona puede pedir la lista completa. Falta confirmar si es intencional (duda 7).</td></tr>
+  <tr><td>Retención de datos</td><td><span class="tag bad">Falta</span></td><td>Las conversaciones se guardan para siempre, con el texto completo, y las propuestas pendientes de «confirmo» no vencen. Solo los audios (5 días) y los Excel del chat (7 días) tienen plazo. La tabla <code>conversations</code> se crea pero no se usa.</td></tr>
+  <tr><td>Glosario de Whisper</td><td><span class="tag warn">Parcial</span></td><td>Whisper trabaja por ventanas de 30 segundos y, con la configuración actual, el glosario solo se le entrega en la primera. En un audio largo, el resto se transcribe sin el vocabulario de campo.</td></tr>
   <tr><td>Infraestructura</td><td><span class="tag bad">Revisar</span></td><td>Una sola máquina saturada. El modelo de embeddings (más de 1 GB) se descarga en cada despliegue. Whisper corre en CPU con el modelo <code>small</code>.</td></tr>
   <tr><td>WhatsApp</td><td><span class="tag bad">Falta</span></td><td>Lo pide el documento técnico y es lo que más valoran las comunidades; no existe todavía.</td></tr>
   <tr><td>Consentimiento y Habeas Data</td><td><span class="tag bad">Falta</span></td><td>No hay un flujo de consentimiento para fotos, audios y ubicación en el bot ni en los grupos.</td></tr>
@@ -376,6 +380,7 @@ flowchart TD
   <li><strong>Telegram:</strong> ¿sigue en pie vincular la cuenta de la plataforma, para subir archivos y registrar mediciones desde el bot?</li>
   <li><strong>WhatsApp:</strong> ¿con qué proveedor autorizado, de qué rubro sale el costo y en qué fecha? El roadmap lo deja para 2027, después de que termine mi contrato.</li>
   <li><strong>Unidades:</strong> ¿cuál es la unidad canónica de cada gas? Sin esa decisión, el geoportal promedia unidades distintas.</li>
+  <li><strong>Retención:</strong> ¿cuánto tiempo se deben guardar las conversaciones del chat? ¿Se borran o se anonimizan después de un plazo? Conviene decidirlo con el equipo de ética y con jurídica.</li>
 </ol>
 
 <!-- ───────────────────────── 9 ───────────────────────── -->
@@ -450,7 +455,7 @@ flowchart TD
   <h3>P3 · Evaluación automática</h3>
   <dl>
     <dt>Problema</dt><dd>Las pruebas son manuales y no quedan documentadas, así que no se puede comparar un modelo con otro ni saber si un cambio empeoró algo.</dd>
-    <dt>Propuesta</dt><dd>Un banco de preguntas versionado en el repositorio, con la respuesta o el dato esperado. Un script lo corre contra el ambiente de laboratorio y un modelo fuerte califica cada respuesta como juez. El resultado es un reporte por categoría (datos, wiki, diccionario, fuera del tema).<br>Para Whisper: medir el error con las correcciones que el equipo ya hace (se guarda la versión original) y proponer de forma automática los términos nuevos para el glosario.</dd>
+    <dt>Propuesta</dt><dd>Un banco de preguntas versionado en el repositorio, con la respuesta o el dato esperado. Un script lo corre contra el ambiente de laboratorio y un modelo fuerte califica cada respuesta como juez. El resultado es un reporte por categoría (datos, wiki, diccionario, fuera del tema).<br>El banco se arma con tres fuentes: el banco que el equipo ya usa, preguntas generadas desde la wiki con la página que las responde como referencia (revisadas por una persona) y preguntas que hoy faltan, como las fuera del tema y las de herramientas con el valor esperado sacado de la base.<br>Para Whisper: un conjunto de audios reales con su transcripción revisada (las correcciones del equipo ya conservan la versión original). Se mide el error por palabra (WER), el porcentaje de términos del glosario bien escritos, los términos que aparecen sin haberse dicho y el tiempo por minuto de audio.</dd>
     <dt>Compatibilidad</dt><dd>Es una carpeta nueva y un script aparte; no toca el servicio. Puede correr en GitHub Actions de forma manual o programada.</dd>
     <dt>Obligaciones</dt><dd>2, 3, 6 y 7</dd>
   </dl>
@@ -516,24 +521,57 @@ flowchart TD
   </dl>
 </div>
 
+<div class="prop">
+  <h3>P10 · Vocabulario de campo en todo el audio</h3>
+  <dl>
+    <dt>Problema</dt><dd>El glosario solo llega a la primera ventana de 30 segundos de cada audio. Además, la segunda pasada solo se activa si una palabra se parece por escrito a un término del glosario, así que se le escapan las palabras que Whisper escribió muy distinto.</dd>
+    <dt>Propuesta</dt><dd>
+      <ul>
+        <li>Entregar el glosario con el parámetro <code>hotwords</code> de faster-whisper, que se aplica a todas las ventanas. El límite de tamaño es el mismo, así que los términos se eligen según el sitio de cada grupo, más los generales.</li>
+        <li>Activar la segunda pasada también cuando Whisper tenga baja confianza en una palabra.</li>
+        <li>Proponer términos nuevos para el glosario a partir de las correcciones del equipo, con aprobación humana.</li>
+      </ul>
+      No se corrige el texto después de transcribir, porque puede dañar palabras correctas. Tampoco se limpia el ruido por defecto: solo se normaliza el volumen, y se prueba quitar el ruido si la evaluación lo justifica. Cada variante se compara con la evaluación de la P3 antes de activarla.</dd>
+    <dt>Compatibilidad</dt><dd>Mismo <code>glosario_campo.txt</code> y mismas variables <code>WHISPER_*</code>. Variable nueva <code>WHISPER_HOTWORDS</code> (<code>false</code> por defecto).</dd>
+    <dt>Obligaciones</dt><dd>2 y 6</dd>
+  </dl>
+</div>
+
+<div class="prop">
+  <h3>P11 · Retención y exposición de datos</h3>
+  <dl>
+    <dt>Problema</dt><dd>Las conversaciones se guardan para siempre, las propuestas pendientes no vencen y lo que se sube queda consultable por cualquiera, junto con la ubicación desde donde se subió.</dd>
+    <dt>Propuesta</dt><dd>Según lo que decidan el equipo, ética y jurídica (dudas 7 y 12):
+      <ul>
+        <li>una tarea diaria que borre o anonimice las conversaciones vencidas, igual a la que ya borra los audios;</li>
+        <li>que las propuestas de «confirmo» venzan, por ejemplo a los 30 minutos;</li>
+        <li>no indexar las coordenadas del dispositivo, o reducir su precisión, y paginar o restringir la lista de archivos subidos.</li>
+      </ul></dd>
+    <dt>Compatibilidad</dt><dd>Variables nuevas con un valor por defecto que conserva el comportamiento actual (por ejemplo, <code>CHAT_DIAS_RETENCION</code> vacía significa sin borrado). Las tablas no cambian.</dd>
+    <dt>Obligaciones</dt><dd>5 y 7</dd>
+  </dl>
+</div>
+
 <h3>9.4 Orden sugerido</h3>
 <div class="scroll"><table>
   <tr><th>Orden</th><th>Propuesta</th><th>Por qué en este orden</th><th>Esfuerzo</th></tr>
   <tr><td>1</td><td>P3 Evaluación y P4 Métricas</td><td>Sin medir no se puede decidir nada de lo demás ni justificar gastos. Además, son entregables del contrato.</td><td>Medio</td></tr>
   <tr><td>2</td><td>P1 Filtro de tema</td><td>Ahorra tokens de inmediato y es el cambio más visible para los usuarios.</td><td>Bajo</td></tr>
   <tr><td>3</td><td>P6 Mapeo con IA</td><td>Es la prioridad del equipo para el ETL.</td><td>Medio</td></tr>
-  <tr><td>4</td><td>P8 CI y P7 Identidad</td><td>Protegen todo lo que viene y coinciden con la revisión de la DTI.</td><td>Bajo</td></tr>
-  <tr><td>5</td><td>P5 Búsqueda híbrida</td><td>Se valida con el conjunto de evaluación de la P3.</td><td>Medio</td></tr>
-  <tr><td>6</td><td>P2 Agentes por intención</td><td>El cambio más grande. Conviene hacerlo con las métricas y la evaluación ya funcionando.</td><td>Alto</td></tr>
-  <tr><td>7</td><td>P9 Infraestructura</td><td>Depende de la compra autorizada y de las métricas.</td><td>Medio</td></tr>
+  <tr><td>4</td><td>P8 CI, P7 Identidad y P11 Retención</td><td>Protegen todo lo que viene y coinciden con la revisión de la DTI. La P11 depende de lo que decidan ética y jurídica.</td><td>Bajo</td></tr>
+  <tr><td>5</td><td>P10 Vocabulario de Whisper</td><td>El cambio es pequeño, pero se activa solo si la evaluación de la P3 muestra que mejora.</td><td>Bajo</td></tr>
+  <tr><td>6</td><td>P5 Búsqueda híbrida</td><td>Se valida con el conjunto de evaluación de la P3.</td><td>Medio</td></tr>
+  <tr><td>7</td><td>P2 Agentes por intención</td><td>El cambio más grande. Conviene hacerlo con las métricas y la evaluación ya funcionando.</td><td>Alto</td></tr>
+  <tr><td>8</td><td>P9 Infraestructura</td><td>Depende de la compra autorizada y de las métricas.</td><td>Medio</td></tr>
 </table></div>
-<p>WhatsApp no aparece en el orden porque depende de decisiones de presupuesto y de proveedor (ver la duda 9). Técnicamente es un cliente más de <code>/chat</code>, como Telegram, así que entraría por la misma puerta del flujo propuesto.</p>
+<p>WhatsApp no aparece en el orden porque depende de decisiones de presupuesto y de proveedor (ver la duda 10). Técnicamente es un cliente más de <code>/chat</code>, como Telegram, así que entraría por la misma puerta del flujo propuesto.</p>
 
 <!-- ───────────────────────── 10 ───────────────────────── -->
 <h2 id="s10">10. Conclusiones</h2>
 <ul>
   <li>El motor de IA está más avanzado de lo que dice la documentación: tiene RAG, herramientas, respaldo entre proveedores, subida de archivos, mediciones por chat y grupos de observación con transcripción.</li>
   <li>Hoy funciona con <strong>un solo agente</strong> y varias llamadas puntuales a un modelo. No hay orquestación entre agentes, ni filtro de tema, ni evaluación o métricas sistemáticas.</li>
+  <li>Hay que definir con el equipo de ética y con jurídica qué datos personales se exponen y por cuánto tiempo se guardan: hoy las conversaciones no vencen y la ubicación de quien sube un archivo queda consultable.</li>
   <li>La arquitectura hexagonal permite agregar todo lo propuesto <strong>sin romper</strong> las variables, endpoints, herramientas ni tablas actuales.</li>
   <li>El primer paso es <strong>medir</strong> (evaluación y métricas). De ahí salen las decisiones sobre el filtro, los agentes, el modelo y la infraestructura, y también el soporte de los gastos.</li>
 </ul>

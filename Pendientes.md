@@ -15,6 +15,9 @@ Las tareas usan el formato del plugin Tasks: `📅` es la fecha límite y `⏫` 
 - [ ] Revisar a fondo los procesos actuales del motor de IA y proponer mejoras, qué reutilizar y qué cambiar. Es lo primero que pidió Dani ([[Motor de IA (ia-functions)]])
 - [ ] Hacer el **diagrama de flujo del orquestador**: detectar el tipo de entrada, filtrar el tema, clasificar y pasar a agentes especializados, con un auditor. Incluir el costo en tokens de cada paso ([[Motor de IA (ia-functions)#Propuesta de orquestador (2 de diciembre de 2026)]])
 - [ ] Proponer la **evaluación automática**: un banco de preguntas versionado y un modelo como juez que califique a Cerebras. Para Whisper: transcripciones de referencia y extracción automática de los términos que falla. Documentarlo para la wiki
+- [ ] Probar en el asistente, como anónimo, si muestra la lista de archivos subidos y la ubicación del dispositivo. Usar una foto mía, subida con sesión de reportador, para no tocar datos de otras personas ([[Hallazgos de seguridad y calidad]], hallazgo 7)
+- [ ] Armar el conjunto de audios de referencia para evaluar Whisper (lo actual frente a `hotwords`, glosario por sitio, baja confianza y un modelo más grande) ([[Motor de IA (ia-functions)#Transcripción con Whisper]])
+- [ ] Proponer una política de retención para `messages` y un vencimiento para `pending_confirmations` (actividades 5 y 7) ([[Motor de IA (ia-functions)#Lo que falta (verificado en el código)]])
 - [ ] Proponer la CI en los PR: pruebas, Bandit y revisión con criterios OWASP ([[Arquitectura y repositorios#Flujo de trabajo con Git]])
 - [ ] Revisar Graphify, CodeGraph y CocoIndex, que recomendó William para gastar menos tokens al programar con agentes
 - [ ] Proponer la arquitectura de máquinas para el segundo prototipo (frontend, backend, IA y GPU), dentro de los créditos autorizados ([[Infraestructura y proveedores de IA#Infraestructura actual y próxima fase]])
@@ -33,7 +36,7 @@ Las tareas usan el formato del plugin Tasks: `📅` es la fecha límite y `⏫` 
 - [ ] Probar el chat en `https://colflux.com` con la consola del navegador abierta. Si falla por la ruta `http:/ia`, avisarle a [[Daniel Ubaque]] con la causa y la solución (`VITE_API_URL=/ia`) ([[Motor de IA (ia-functions)#Hallazgos de riesgo]]) 📅 2026-12-03 ⏫
 - [ ] Clonar `backend`, `ia-functions` y `frontend`, y levantarlos en local con la guía de la wiki ([[Arquitectura y repositorios#Desarrollo local]])
 - [x] Leer el código de `ia-functions`, `backend` y `frontend` ✅ 2026-12-02
-- [ ] Reportar en privado a [[Daniel Ubaque]] y [[Viviana Bautista]] los hallazgos de seguridad 1 a 6 ([[Hallazgos de seguridad y calidad]]) 📅 2026-12-04 ⏫
+- [ ] Reportar en privado a [[Daniel Ubaque]] y [[Viviana Bautista]] los hallazgos de seguridad 1 a 7 ([[Hallazgos de seguridad y calidad]]) 📅 2026-12-04 ⏫
 - [x] Confirmar qué `EMBEDDING_MODEL` y qué `LLM_PROVIDER` corren en producción ✅ 2026-12-02 → e5 multilingüe y Cerebras ([[Motor de IA (ia-functions)]])
 - [ ] Diseñar la búsqueda híbrida (pgvector + texto en español de PostgreSQL) y un índice vectorial, siguiendo el formato de las specs del repo (actividad 3) ([[Motor de IA (ia-functions)#RAG y embeddings]])
 - [ ] Proponer que el historial del chat se derive del token verificado y no del `usuario` que manda el cliente (actividades 5 y 7) ([[Hallazgos de seguridad y calidad]])

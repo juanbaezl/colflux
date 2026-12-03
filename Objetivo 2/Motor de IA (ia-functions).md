@@ -77,7 +77,10 @@ flowchart LR
 - **No hay índice vectorial:** cada búsqueda recorre la tabla completa.
 - **No hay búsqueda híbrida.** Las specs dicen que es un pendiente: los embeddings no distinguen términos exactos, como códigos de sitio o fórmulas químicas. La solución propuesta es combinarlos con la búsqueda de texto en español de PostgreSQL. 👉 **Es mi actividad 3.**
 - **Fuentes del RAG:**
-  - **la wiki** (`colflux.github.io/context`): todas sus páginas y los PDF que enlaza, sincronizados cada 24 h, recalculando solo lo que cambió;
+  - **la wiki** (`colflux.github.io/context`): todas sus páginas y los PDF que enlaza, sincronizados cada 24 h, recalculando solo lo que cambió. Cómo funciona (`app/domain/services/wiki.py`, verificado el 2 de diciembre de 2026):
+    - **queda guardada en la base:** los fragmentos y sus vectores van a `document_chunks`. En cada pregunta solo se calcula el vector de la pregunta;
+    - la sincronización corre en segundo plano y la dispara `buscar_documentos` cuando ya pasaron 24 h (`WIKI_INTERVALO_HORAS`). Descarga `search/search_index.json` de MkDocs y los PDF enlazados, compara los fragmentos con los guardados y solo recalcula los vectores de las páginas que cambiaron; las que desaparecen se retiran;
+    - el contador de 24 h vive en memoria, así que **cada reinicio del contenedor vuelve a descargar toda la wiki y sus PDF** con la primera pregunta. No recalcula vectores si nada cambió;
   - el **diccionario de campo** (v1 o v2; la v2 trae reglas cuantitativas, y hay que verificar si ya se cargó en producción);
   - los **archivos subidos desde el chat**.
 - **Consulta anticipada del diccionario:** antes del primer turno, se le pasan al modelo hasta 2 términos con parecido ≥ 0,86, o cuyas palabras aparezcan en la pregunta.
@@ -131,11 +134,33 @@ Requiere nivel reportador o superior, verificado contra `GET /api/auth/me/` del 
 - Avisa por correo si se cae; Telegram falló durante horas el 17 de noviembre de 2026.
 - **Grupos de observación** (el ejercicio de fotos que se mencionó en las reuniones):
   - el equipo envía fotos al grupo y cada persona las describe **en privado** con el bot, con las preguntas del instrumento (`app/data/preguntas_foto.csv`) o en descripción libre (PR del 2 de diciembre de 2026);
-  - **los audios se transcriben con faster-whisper** (`small`, int8, en CPU; Dani lo describió como "el modelo más básico" y quiere uno mejor para las entrevistas de campo), con un glosario de unos 260 términos de campo y una segunda pasada si sale una palabra parecida a un término del glosario;
+  - **los audios se transcriben con faster-whisper** (`small`, int8, en CPU; Dani lo describió como "el modelo más básico" y quiere uno mejor para las entrevistas de campo). Detalle en [[#Transcripción con Whisper]];
   - el equipo revisa y corrige con `/transcripcion` y `/corregir`, y se conserva la versión de Whisper para medir su error;
   - los audios se borran a los 5 días y la transcripción se queda;
   - se exporta a Excel por sitio.
-- Lo que falta: vincular la cuenta de la plataforma (para subir archivos y registrar mediciones desde Telegram) y usar webhook ahora que hay HTTPS.
+- **Identidad sin inicio de sesión:** el bot identifica a cada persona por su id de Telegram (`telegram-<id>`) y no le manda ningún token a `/chat`, así que funciona como un usuario anónimo: consulta lo público, pero no puede subir archivos ni registrar mediciones. En el chat privado solo acepta texto. Las rutas internas `/grupos/*` sí exigen un secreto compartido entre el bot y la API (`X-Grupos-Token`), y los comandos de administración solo los usan los administradores del grupo. Las observaciones quedan a nombre del id y el nombre de Telegram, no de un usuario de la plataforma.
+- Lo que falta: vincular la cuenta de la plataforma (para subir archivos y registrar mediciones desde Telegram; lo habitual es un código de un solo uso con `t.me/<bot>?start=<código>`) y usar webhook ahora que hay HTTPS.
+
+### Transcripción con Whisper
+
+Según `telegram_bot/transcriptor.py` (verificado el 2 de diciembre de 2026):
+
+- **Configuración:** `language="es"`, `beam_size=5`, `vad_filter=True` (quita los silencios) y `condition_on_previous_text=False`. Modelo `small` en int8 sobre CPU (`WHISPER_MODELO`, `WHISPER_HILOS`).
+- **Glosario** (`glosario_campo.txt`): 258 términos. Los 56 marcados con `*` siempre van en el contexto (`initial_prompt`, máximo 700 caracteres).
+- **Segunda pasada por parecido de texto, no por probabilidad:** cada palabra de la transcripción, y cada par de palabras seguidas, se compara con el glosario (`difflib`). Si un término se parece al menos en un 80 % sin coincidir exacto ("turbeira" → "turbera", "un dado" → "inundado"), Whisper vuelve a oír el audio con hasta 25 términos sugeridos. Solo cuentan palabras de 5 letras o más. No se reemplaza texto a mano: Whisper decide al volver a oír.
+- **Correcciones:** el equipo corrige con `/transcripcion` y `/corregir`. Se guardan en `transcripcion_corregida` y `corregida_por`, y se conserva la versión de Whisper.
+
+> [!bug] El glosario solo ayuda en los primeros 30 segundos de cada audio
+> Whisper trabaja por ventanas de 30 s. Con `condition_on_previous_text=False`, faster-whisper borra el contexto después de la primera ventana (`transcribe.py`, `prompt_reset_since`), así que el `initial_prompt` con el glosario **solo aplica a los primeros 30 s de habla**. La segunda pasada tiene el mismo límite. Lo revisé en faster-whisper 1.1.1; el proyecto usa la 1.2.1 y hay que confirmarlo ahí.
+
+**Propuesta (por evaluar antes de aplicar):**
+1. Pasar el glosario por `hotwords` en lugar de `initial_prompt`. faster-whisper pone las `hotwords` al comienzo del contexto de **todas** las ventanas. El límite es el mismo (~223 tokens), así que no agranda el glosario. Iría detrás de una variable nueva, apagada por defecto.
+2. Elegir los términos según el `sitio` de cada grupo, más los generales.
+3. Disparar la segunda pasada también cuando haya palabras de baja confianza (`word_timestamps=True` da la probabilidad de cada palabra).
+4. Proponer términos nuevos para el glosario a partir de las diferencias entre `transcripcion` y `transcripcion_corregida`, con aprobación humana y por PR. No corregir el texto después de transcribir, porque puede dañar palabras correctas.
+5. No limpiar el ruido por defecto: Whisper se entrenó con audio ruidoso y los filtros suelen dejar artefactos. Solo normalizar el volumen, y probar quitar el ruido si la evaluación lo justifica.
+
+**Cómo evaluarlo:** audios reales con transcripción revisada, comparando lo actual, `hotwords`, `hotwords` con glosario por sitio, segunda pasada por baja confianza y un modelo más grande. Las métricas son el WER, el porcentaje de términos del glosario bien escritos, los términos que aparecen sin haberse dicho y el tiempo por minuto de audio.
 
 ## Lo que falta (verificado en el código)
 
@@ -151,6 +176,10 @@ Requiere nivel reportador o superior, verificado contra `GET /api/auth/me/` del 
 - **Observaciones cualitativas como registros estructurados** (F63): hoy viven solo en los grupos de Telegram.
 - **El enrutador de herramientas solo mira la pregunta**, no el historial, así que un seguimiento como "¿y el promedio?" puede quedar mal enrutado.
 - **La caché geográfica del MCP no caduca.**
+- **Retención de las conversaciones:** la tabla `messages` guarda cada turno para siempre (quién, rol, texto completo, herramientas usadas y fecha). No hay borrado, vencimiento ni forma de pedir que se borre el historial. El modelo solo usa los últimos 6 turnos, pero en la base queda todo. En cambio, los audios de los grupos se borran a los `GRUPOS_DIAS_AUDIO` días y los Excel del chat a los 7 días.
+- **Las propuestas de `pending_confirmations` no vencen:** un «confirmo» escrito días después guarda una propuesta vieja. Al confirmar solo se marca `resolved = true`; nunca se borran. Esa tabla la usa solo `registrar_medicion` → `guardar_medicion`.
+- **La tabla `conversations` no tiene uso:** se crea en `app/db/session.py`, pero ninguna parte del código la lee ni la escribe.
+- **Las trazas solo quedan en los registros del contenedor** (herramienta, argumentos y los primeros 400 caracteres del resultado), no en la base.
 - **La protección contra unidades mezcladas solo cubre flujos**, no biomasa ni COS.
 
 ## Hallazgos de riesgo
