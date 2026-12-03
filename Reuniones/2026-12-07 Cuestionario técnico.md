@@ -1,14 +1,11 @@
 ---
 tipo: preparacion
 fecha: 2026-12-07
-estado: borrador
+estado: listo
 ---
 # Cuestionario técnico (lunes 7 de diciembre de 2026)
 
 Son las preguntas para la reunión del lunes, como hizo el equipo de diseño ([[2026-12-02 Revisión de la plataforma#Acuerdos y logística]]). Salen de [[Preguntas abiertas]], donde quedan el contexto y las respuestas, y de la revisión del código ([[Exploración del motor de IA]]). Las revisé el 3 de diciembre de 2026 y dejé solo las que no puedo responder yo.
-
-> [!todo] Falta
-> Las preguntas de RENARE, después de revisar los conjuntos ([[Carga de datos y plantillas#Los conjuntos "fácil" y "difícil"]]).
 
 ## Para Dani ([[Daniel Ubaque]]): motor de IA e infraestructura
 
@@ -52,3 +49,12 @@ Nuestro foco es el bot, así que estas son para entender cómo funciona hoy.
     - **Materia orgánica muerta (MOM):** ¿t/ha o kg/m²?
     - **Variables ambientales y clima:** temperatura (°C), humedad (%), precipitación (mm), radiación (W/m² o PAR en µmol/m²/s), nivel freático (cm). ¿Son esas?
     - ¿Se sigue algún estándar o protocolo, como las guías del IPCC o FLUXNET para las torres? ¿Hay una tabla de conversiones oficial? El diccionario de campo tiene una hoja de conversiones.
+
+## Para el equipo de datos ([[Milena González]]): conjuntos de RENARE
+
+Son los dos conjuntos de biomasa que eligieron para probar la adaptación automática a la plantilla ([[Carga de datos y plantillas#Los conjuntos "fácil" y "difícil"]]).
+
+17. **Plantilla destino:** ¿cada conjunto se lleva a la plantilla de biomasa? ¿Solo la hoja del inventario árbol por árbol o también los resúmenes (lotes, ecuaciones, carbono por año)?
+18. **Referencia para comparar:** ¿existe un mapeo hecho a mano de alguno de los dos, para medir qué tan bien lo hace la IA?
+19. **Ubicación:** el conjunto fácil (La Clara y Suebrá) no trae coordenadas, solo la finca, y el difícil trae departamento y municipio. ¿Cómo se ubican los sitios en la plataforma?
+20. **Propósito:** son plantaciones forestales y COLFLUX trabaja en ecosistemas no forestales. ¿Se usan solo como prueba del ETL, o también se van a mostrar en la plataforma?
