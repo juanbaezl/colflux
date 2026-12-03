@@ -23,7 +23,7 @@ Informes/
 - **`Informe.md` no lleva wikilinks ni marcas de Obsidian en el cuerpo**, para que se convierta limpio a Word. Lo que es solo para mí va en el frontmatter o en `Cierre del mes.md`.
 - Cada fila del informe es una **obligación del contrato** ([[Actividades y entregables]]). Las fichas de actividad dicen a qué obligaciones aportan, y de ahí sale el texto de cada fila.
 - **Los anexos** se entregan en PDF, con un nombre de **máximo 20 caracteres** y **sin enlaces externos**. Los entregables HTML siguen la estructura del anexo oficial (actividad, introducción, metodología, resultados, conclusiones y fuentes), así que basta con imprimirlos a PDF desde el navegador.
-- **Conversión a Word:** con pandoc (`pandoc Informe.md -o Informe.docx`) y después se pasa al modelo oficial "Informe para equipo técnico". Pandoc todavía no está instalado: se instala con `winget install JohnMacFarlane.Pandoc`.
+- **Conversión a Word:** con pandoc (`pandoc Informe.md -o Informe.docx`) y después se pasa al modelo oficial "Informe para equipo técnico". Pandoc 3.14 está instalado desde el 2 de diciembre de 2026. Si la terminal no lo encuentra, hay que abrir una nueva para que tome el PATH.
 
 ## Meses
 
