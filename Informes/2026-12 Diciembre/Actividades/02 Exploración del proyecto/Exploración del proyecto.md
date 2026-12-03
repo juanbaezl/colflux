@@ -14,7 +14,7 @@ Entender COLFLUX como proyecto antes de proponer cambios: qué problema resuelve
 
 ## Entregable
 
-**[Exploración del proyecto COLFLUX](exploracion-proyecto.html)**, un HTML que se abre en el navegador; impreso a PDF queda como el **Anexo 2** del informe de diciembre.
+**[Exploración del proyecto COLFLUX](exploracion-proyecto.html)**, un HTML que se abre en el navegador; impreso a PDF queda como el **Anexo 2** del informe de diciembre. Versión en línea (artefacto privado de Claude, v0.1 del 3 de diciembre de 2026): <https://claude.ai/artifact/A3zgHqLrwW3EByfMbuvokE>. Si el HTML cambia, hay que volver a publicarlo.
 
 Contiene:
 1. El problema explicado desde cero (stocks, flujos, factores de emisión, inventario nacional y NDC).
