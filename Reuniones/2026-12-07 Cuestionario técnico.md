@@ -1,0 +1,54 @@
+---
+tipo: preparacion
+fecha: 2026-12-07
+estado: borrador
+---
+# Cuestionario técnico (lunes 7 de diciembre de 2026)
+
+Son las preguntas para la reunión del lunes, como hizo el equipo de diseño ([[2026-12-02 Revisión de la plataforma#Acuerdos y logística]]). Salen de [[Preguntas abiertas]], donde quedan el contexto y las respuestas, y de la revisión del código ([[Exploración del motor de IA]]). Las revisé el 3 de diciembre de 2026 y dejé solo las que no puedo responder yo.
+
+> [!todo] Falta
+> Las preguntas de RENARE, después de revisar los conjuntos ([[Carga de datos y plantillas#Los conjuntos "fácil" y "difícil"]]).
+
+## Para Dani ([[Daniel Ubaque]]): motor de IA e infraestructura
+
+1. **Recomendaciones de la DTI:** ¿nos las puedes compartir? ¿Cuándo es la revisión de vulnerabilidades?
+2. **Modelo local o por API:** ya sabemos que no lo decide el equipo. ¿De qué depende la decisión: costo, privacidad de los datos, capacidad, otra cosa? Así preparamos las métricas que la sustenten.
+3. **Whisper:** ¿en producción corre el modelo `small`?
+4. **Diccionario de campo:** ¿qué versión está cargada en producción? ¿La v2, la que trae las reglas cuantitativas?
+5. **Evaluación:** ¿nos compartes el banco de preguntas con el que se ha probado el asistente, las bases de reentrenamiento y de fallos, y el anexo con el flujo de pruebas?
+6. **Wiki:** el asistente indexa toda la wiki, incluidas las páginas internas del equipo. ¿Conviene separar lo público de lo interno?
+7. **Telegram:** ¿sigue en pie vincular la cuenta de la plataforma, para que desde el bot se puedan subir archivos y registrar mediciones?
+8. **Archivos subidos (también para Viviana):** hoy cualquiera, incluso sin sesión, puede pedirle al asistente la lista de todos los archivos subidos y ver desde dónde se subió cada uno, con las coordenadas del dispositivo. ¿Es intencional? Además de la privacidad, listar todo sin filtro puede generar carga innecesaria en el servidor. Si no lo es, proponemos:
+   - limitar la lista a quien subió el archivo o a los reportadores;
+   - quitar del índice las coordenadas del dispositivo;
+   - paginar la lista.
+9. **Mediciones dictadas por chat (también para Viviana):** ¿cómo y cuándo pasan de `pendiente_etl` a la plataforma, y quién las valida? Y para confirmar: si alguien sube la foto de una medición, ¿la foto se guarda pero el valor no queda registrado como medición?
+
+## Para Viviana ([[Viviana Bautista]]): backend y ETL
+
+Nuestro foco es el bot, así que estas son para entender cómo funciona hoy.
+
+10. **Mapeo con IA:** ¿la rama `feature/test-vivi` se va a integrar? ¿Quién la retoma y qué le falta?
+11. **El ETL hoy:**
+    - ¿cuál es el recorrido de una carga, de bronce a la promoción, y qué quedó implementado de verdad?
+    - la importación corre en hilos dentro del servidor: ¿se ha perdido alguna carga por un reinicio?
+    - ¿ya se probó un Excel con varias hojas mapeado desde el chat? En el código vimos que los mapeos de `ia-carga` se guardan sin la hoja;
+    - ¿llegan archivos con coordenadas planas, en metros (por ejemplo CTM12, EPSG 9377)? Hoy solo se aceptan coordenadas en grados.
+
+## Para Milena ([[Milena González]]): coordinación y decisiones
+
+12. **Retención de las conversaciones:** hoy el chat guarda todo para siempre. ¿Cuánto tiempo se deben conservar? ¿Se borran o se anonimizan después de un plazo? ¿Lo vemos con ética y con jurídica?
+13. **Nombre y tono del asistente:** ¿ya hay definición de comunicaciones? Por ejemplo: más formal o más cercano, de tú o de usted, con o sin emojis, respuestas cortas o detalladas.
+14. **WhatsApp:** ¿con qué opción se haría, de qué rubro sale el costo, en qué fecha y quién es dueño de la cuenta de Meta Business? Las opciones son la API de Meta directa o un proveedor autorizado como Twilio, Vonage o 360dialog ([[Asistente IA y bot#Opciones para WhatsApp]]).
+15. **Diferencias con el Anexo 2:** el documento planeaba Google Cloud, Prometheus y Grafana, Redis y WhatsApp. Hoy hay Lightsail y Telegram, y no hay monitoreo, Redis ni gestor de tareas. ¿Hay que justificar esas diferencias en el documento técnico de la actividad 2.2?
+
+## Para el equipo científico y de datos: unidades
+
+16. **¿Qué unidades se usan en cada tipo de dato, y son estándar?** ¿Cuál debería ser la unidad canónica para mostrar y promediar? ¿Se convierten al cargar o se guardan como vienen?
+    - **Flujos de gases (CO₂, CH₄ y, si aplica, N₂O):** el asistente acepta µmol/m²/s, nmol/m²/s y g/m²/h, y el backend tiene un catálogo configurable por equipo. ¿Se reportan en otras, como mg/m²/h? ¿Cuál es la de referencia?
+    - **Biomasa:** ¿t/ha, Mg/ha o kg por individuo? ¿Siempre en materia seca?
+    - **Carbono orgánico del suelo:** ¿porcentaje, g/kg o t C/ha? ¿A qué profundidad y con qué densidad aparente?
+    - **Materia orgánica muerta (MOM):** ¿t/ha o kg/m²?
+    - **Variables ambientales y clima:** temperatura (°C), humedad (%), precipitación (mm), radiación (W/m² o PAR en µmol/m²/s), nivel freático (cm). ¿Son esas?
+    - ¿Se sigue algún estándar o protocolo, como las guías del IPCC o FLUXNET para las torres? ¿Hay una tabla de conversiones oficial? El diccionario de campo tiene una hoja de conversiones.

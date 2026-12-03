@@ -57,6 +57,16 @@ Campos que se mencionaron o se vieron:
   - `EPSG:4686` (MAGNA-SIRGAS, el oficial de Colombia);
   - `EPSG:4674` (SIRGAS2000);
   - OTRO, indicando el código EPSG.
+
+  > [!info] Qué es un código EPSG
+  > Es el número con el que se identifica un **sistema de referencia de coordenadas**: dice desde qué modelo de la Tierra se miden la latitud y la longitud. Los tres de la lista son coordenadas geográficas en grados:
+  > - **4326 (WGS84):** el del GPS y de casi todos los mapas web;
+  > - **4686 (MAGNA-SIRGAS):** el oficial de Colombia (IGAC);
+  > - **4674 (SIRGAS 2000):** el regional de Suramérica.
+  >
+  > Los tres están alineados con el mismo marco internacional, así que entre ellos la diferencia es de centímetros. Que el backend guarde 4686 o 4674 como si fuera 4326, sin reproyectar, **no cambia nada visible en el mapa**.
+  >
+  > El problema real serían las **coordenadas planas, en metros**: por ejemplo el Origen Nacional (CTM12, EPSG 9377) o MAGNA-SIRGAS Bogotá (EPSG 3116), comunes en cartografía colombiana. Un valor como `4900000, 1000000` interpretado como grados no tiene sentido. Hoy esos sistemas solo caben en "Otro" y no se convierten.
 - **`tipo_localizacion`:**
   - exacta;
   - aproximada a nivel de vereda (centroide de la vereda según el DANE);
@@ -77,7 +87,9 @@ En la pantalla de gestión de datos, el 1 de diciembre de 2026:
 | TEST-bronce-temporal-borrar | 5 | 5 pendientes |
 | **Total** | **29** | 3 completas, 26 pendientes, 0 con errores |
 
-Además están los datos de **RENARE**, ya separados en un conjunto "fácil" y uno "difícil" (de biomasa), para probar la **adaptación automática a la plantilla** que haría el equipo de IA.
+Además están los datos de **RENARE**, ya separados en un conjunto "fácil" y uno "difícil" (de biomasa), para probar la **adaptación automática a la plantilla** que haría el equipo de IA. Cuál es cada uno: [[#RENARE y datos externos]].
+
+- **Hoy el mapeo de columnas se hace a mano.** La idea es automatizar el flujo y dejar una **aprobación manual** antes de importar (lo confirmé el 3 de diciembre de 2026).
 
 ## Qué dice el código (2 de diciembre de 2026)
 
@@ -141,7 +153,36 @@ Los nombres de columna siguen el estándar **BADM de AmeriFlux**.
   - Refosinú: sin coordenadas, se ubica en un punto general;
   - Custodiar: la ubicación está desordenada en un PDF;
   - fincas La Clara y Suebrá: solo hay ubicación por zona.
-- **El conjunto "fácil" recomendado:** "Recuperación de suelos degradados con incentivos financieros". Tiene 34 fincas en Antioquia, Caldas, Risaralda, Meta y Vichada, con biomasa por individuo, DAP, altura y coordenadas (mediciones de 2019). El informe lo propone como **"la base para el testeo de la carga de archivos externos"**.
+- **El informe recomendó** "Recuperación de suelos degradados con incentivos financieros" como **"la base para el testeo de la carga de archivos externos"**. Tiene 34 fincas en Antioquia, Caldas, Risaralda, Meta y Vichada, con biomasa por individuo, DAP, altura y coordenadas (mediciones de 2019).
+
+### Los conjuntos "fácil" y "difícil"
+
+> [!warning] Corrección del 3 de diciembre de 2026
+> Antes esta nota decía que el conjunto "fácil" era el de Recuperación de suelos. Los nombres de las carpetas en `OBJETIVO 2/Datos/BD Externos (RENARE)/Implementacion - EcoRegistry/` dicen lo contrario: ese proyecto es el **difícil**.
+
+**Qué son.** RENARE es el registro nacional de iniciativas de mitigación de gases de efecto invernadero. Algunos proyectos inscritos publican sus soportes en EcoRegistry, la plataforma de registro que usa el estándar CERCARBONO. Los archivos son los **anexos de cálculo de proyectos de reforestación**: inventarios forestales por árbol y el carbono que, según esos cálculos, capturan las plantaciones. Los dos conjuntos tienen la misma lógica:
+1. ecuaciones alométricas (de DAP a biomasa);
+2. estratos o lotes;
+3. inventario por árbol;
+4. resúmenes por parcela y por estrato;
+5. remociones de CO₂ por año.
+
+| | **Fácil** | **Difícil** |
+| --- | --- | --- |
+| Proyecto | Proyecto forestal en áreas degradadas por ganadería, fincas **La Clara y Suebrá** (Buriticá y Yolombó, Antioquia) | **Recuperación de suelos degradados con incentivos financieros** en el centro y oriente de Colombia (Finagro, con Certificado de Incentivo Forestal, CIF) |
+| Archivo principal | `191219_V4_Ex-post_estimaciones.xlsx` | `191127_Estimaciones_Actuales.xlsx` |
+| Hojas | Fuentes, Estratos, Valores defecto, Monitoreo, Línea base, Resumen, Remoción de emisiones, Reducción de emisiones neta | Fuentes, Estratos, Valores defecto, Monitoreo, Resumen, Estimaciones, Reducción de emisiones neta |
+| Inventario por árbol (hoja Monitoreo) | ~2.900 filas, 10 columnas: estrato, finca, lote, especie, elegibilidad, parcela, individuo, DAP, biomasa (kg y t) | ~9.600 filas, 20 columnas: estrato, departamento, municipio, lote, CIF, especie, parcela, CAP, DAP, altura, observación y otras |
+| Estratos | 19, con finca, lote, fechas de establecimiento y muestreo, área y edad | 33, con finca, especie, área elegible, precipitación y elevación, con sus fuentes |
+| Ecuaciones | Una general (Yepes, 2011) | Una por especie (pino, eucalipto, acacia, ciprés…) |
+| Ubicación | Solo por finca o zona | Departamento y municipio por fila; coordenadas según el informe |
+| Por qué es "fácil" o "difícil" | Pocas columnas limpias, dos fincas, una sola ecuación | Más columnas y especies, columnas compuestas (`Departamento_Municipio`, `Lote_Especie_Estrato`), textos con espacios sobrantes (`"Risaralda "`) y fechas guardadas a veces como texto (`11/08/2019`) y a veces como fecha |
+
+- **Otros archivos de la carpeta:**
+  - `202607 BASE_RENARE.xlsx`: la base general de proyectos del registro;
+  - la subcarpeta `Factibilidad` (proyectos Planeta Agradecido, en Guainía);
+  - los proyectos descartados (hidroeléctricas y Bonanza Verde).
+- **Un punto para tener en cuenta:** son plantaciones forestales, y COLFLUX trabaja en ecosistemas **no forestales**. Se entiende que sirven para probar la carga de archivos externos, no por su contenido científico. Hay que confirmarlo.
 
 ## Homologación entre la base de datos y la plataforma
 

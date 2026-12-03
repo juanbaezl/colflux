@@ -9,7 +9,7 @@ Las tareas usan el formato del plugin Tasks: `📅` es la fecha límite y `⏫` 
 
 - [x] Reunión técnica de seguimiento con el equipo 📅 2026-12-02 ✅ 2026-12-02 → [[2026-12-02 Revisión de la plataforma]]
 - [x] Leer la parte del Anexo 2 sobre herramientas de IA y llevar dudas concretas a la reunión técnica 📅 2026-12-02 ✅ 2026-12-02
-- [ ] **Armar el cuestionario de dudas para la reunión del lunes**, como hizo el equipo de diseño. Sale de [[Preguntas abiertas]] y de la revisión del código ([[2026-12-02 Revisión de la plataforma#Acuerdos y logística]]) 📅 2026-12-07 ⏫
+- [ ] **Armar el cuestionario de dudas para la reunión del lunes**, como hizo el equipo de diseño. Borrador en [[2026-12-07 Cuestionario técnico]]; faltan las preguntas de RENARE ([[2026-12-02 Revisión de la plataforma#Acuerdos y logística]]) 📅 2026-12-07 ⏫
 - [ ] Reunirme con [[William Herrera]] para repartir los frentes y preparar las dudas, quizá el viernes 📅 2026-12-04
 - [ ] Pedirle a [[Daniel Ubaque]] las **recomendaciones de seguridad de la DTI** y su **anexo con el flujo de pruebas del modelo** 📅 2026-12-04
 - [ ] Revisar a fondo los procesos actuales del motor de IA y proponer mejoras, qué reutilizar y qué cambiar. Es lo primero que pidió Dani ([[Motor de IA (ia-functions)]])
@@ -29,11 +29,11 @@ Las tareas usan el formato del plugin Tasks: `📅` es la fecha límite y `⏫` 
 - [ ] Investigar qué tan legal es que el bot tome la última ubicación registrada del dispositivo. Es una idea de [[William Herrera]], que me preguntó si yo sabía algo del tema ([[Retos técnicos#3. Geolocalización, privacidad y marco legal]])
 - [ ] Evaluar opciones técnicas y legales para capturar la ubicación y los metadatos (EXIF, marca de tiempo) en cada tipo de entrada: fotos, audios, archivos y texto ([[Retos técnicos#3. Geolocalización, privacidad y marco legal]])
 - [ ] Pedir la diapositiva con los sitios de trabajo de cada aliado ([[Aliados]])
-- [ ] Pedir acceso a los conjuntos de RENARE ("fácil" y "difícil") y revisar el mapeo manual en "Gestión de datos" antes de proponer el ETL ([[Carga de datos y plantillas]])
+- [ ] Revisar el mapeo manual en "Gestión de datos" antes de proponer el ETL. Los conjuntos de RENARE ya están en la carpeta compartida ([[Carga de datos y plantillas#Los conjuntos "fácil" y "difícil"]])
 - [ ] Preguntarle a [[Viviana Bautista]] cómo funcionan las capas de la carga (pendiente → promovido, "bronce") y el modelo de datos ([[Carga de datos y plantillas]])
 - [ ] Responder el ejercicio de fotos de Telegram (dos grupos más, cuatro fotos) ([[Asistente IA y bot#Monitoreo participativo (con el Objetivo 3)]])
 - [ ] Confirmar que Milena me agregó al grupo de WhatsApp del Objetivo 2
-- [ ] Probar el chat en `https://colflux.com` con la consola del navegador abierta. Si falla por la ruta `http:/ia`, avisarle a [[Daniel Ubaque]] con la causa y la solución (`VITE_API_URL=/ia`) ([[Motor de IA (ia-functions)#Hallazgos de riesgo]]) 📅 2026-12-03 ⏫
+- [x] Probar el chat en `https://colflux.com` con la consola del navegador abierta ([[Motor de IA (ia-functions)#Hallazgos de riesgo]]) 📅 2026-12-03 ✅ 2026-12-03 → no falla en producción
 - [ ] Clonar `backend`, `ia-functions` y `frontend`, y levantarlos en local con la guía de la wiki ([[Arquitectura y repositorios#Desarrollo local]])
 - [x] Leer el código de `ia-functions`, `backend` y `frontend` ✅ 2026-12-02
 - [ ] Reportar en privado a [[Daniel Ubaque]] y [[Viviana Bautista]] los hallazgos de seguridad 1 a 7 ([[Hallazgos de seguridad y calidad]]) 📅 2026-12-04 ⏫

@@ -35,8 +35,30 @@ El asistente está en [colflux.com](https://colflux.com). Hay que estar **regist
 - **Requerido:** el [[Anexo 2 - Documento técnico|Anexo 2]] especifica **WhatsApp**, que se usa mucho más en Colombia. Su API se paga.
   - No existe ninguna integración con WhatsApp en el código (F54 y F40).
   - En el roadmap está para abril–septiembre de 2027, después de que termine mi contrato. Ver [[Catálogo de funcionalidades y roadmap]].
+  - Las opciones están en [[#Opciones para WhatsApp]].
 - **Formulario web "Reportar":** el avistamiento es una demo: confirma en pantalla, pero no envía nada, y la "foto" es un elemento decorativo. En el backend no hay ningún modelo para estos reportes.
 - **Chat web:** no muestra markdown, no acepta audio (el bot de Telegram sí), y guarda el historial solo en memoria. Ver [[Backend y frontend (código)#Frontend (React)]].
+
+## Opciones para WhatsApp
+
+Preparadas el 3 de diciembre de 2026 para la pregunta a [[Milena González]]. **Los precios y condiciones de Meta cambian seguido: hay que verificarlos antes de decidir.** Lo que sigue es lo que sé hasta mi fecha de corte.
+
+| Opción | Cómo funciona | A favor | En contra |
+| --- | --- | --- | --- |
+| **1. API en la nube de Meta, directa** (WhatsApp Business Platform, Cloud API) | Meta aloja el servicio. El motor recibe los mensajes por un webhook HTTPS (ya hay HTTPS) y responde por la API | No hay intermediario ni su recargo; control total; es la API oficial | Nosotros manejamos el webhook, las plantillas y la verificación de la cuenta. El [[Anexo 2 - Documento técnico\|Anexo 2]] habla de "proveedor autorizado", así que habría que justificarlo |
+| **2. Proveedor autorizado (BSP)**: Twilio, 360dialog, Vonage (los del Anexo 2) u otros como Infobip o Gupshup | El proveedor se conecta a la misma API de Meta y nos da su propia API, un panel y soporte | Alta más sencilla y soporte; cumple el Anexo 2 al pie de la letra | Suma un costo por mensaje o una mensualidad por número, encima de lo que cobra Meta |
+| **3. Plataformas de chatbot sin código** (Botmaker, Treble, Respond.io…) | Traen su propio constructor de flujos | Rápidas para flujos simples | Duplican lo que ya hace nuestro motor; poco control. No las recomiendo |
+| **4. Librerías no oficiales** (whatsapp-web.js, Baileys) | Simulan WhatsApp Web | Gratis | **Violan los términos de WhatsApp** y el número puede quedar bloqueado. **Descartada** |
+
+- **Cómo cobra Meta** (hasta donde sé): cobra por mensaje de plantilla, es decir, los que inicia la empresa (marketing, utilidad, autenticación). Las respuestas dentro de la ventana de 24 horas que abre la persona al escribir no se cobran. Un bot que **responde** preguntas gastaría poco en Meta; el costo fuerte sería el del proveedor, si se usa uno.
+- **Requisitos en cualquier opción:**
+  - una cuenta de Meta Business verificada a nombre de la PUJ o del proyecto;
+  - un número dedicado que no esté en uso en la app de WhatsApp;
+  - un nombre visible aprobado por Meta;
+  - plantillas aprobadas para los mensajes que inicie el bot, como los recordatorios.
+- **En el motor:** sería un cliente más de `/chat`, como Telegram, pero por webhook en vez de consulta periódica. Podría reutilizar Whisper para los audios y Gemini para las fotos.
+- **Identidad:** el número de teléfono es un dato personal (Habeas Data). Hay que pedir consentimiento ([[Insumos para lineamientos éticos]]).
+- **Mi recomendación preliminar:** la opción 1 si el equipo puede manejar el webhook, porque evita el recargo y nos da control; la opción 2 si se prefiere soporte o cumplir el Anexo 2 sin discusión. Se decide con el presupuesto.
 
 ## Cómo está construido
 

@@ -44,7 +44,7 @@ El estado de cada funcionalidad de IA está en [[Motor de IA (ia-functions)#Lo q
 ## Riesgos que pueden mover el roadmap
 
 - **Login o datos abiertos:** el grupo de Nariño pidió que no se pueda acceder a nada sin iniciar sesión, lo que choca con el principio de datos abiertos. Mientras no se resuelva, no se pueden diseñar F19 ni F58.
-- **No se sabe por qué se apagó Insights.** Si fue por costo o estabilidad, hay que decidir si F08 y F54–F56 siguen con el mismo proveedor de IA.
+- **Por qué se apagó Insights:** nunca usó IA. La página mostraba un texto de ejemplo escrito a mano. [[Viviana Bautista]] la deshabilitó el 20 de septiembre de 2026 (commit `9b82c53` del `frontend`) "para no exponer los datos de ejemplo mientras se define el análisis real". No condiciona la elección del proveedor de IA.
 - No hay plan de mantenimiento para cuando termine la financiación.
 - La meta del proyecto es llegar a **TRL 6 en 2028**.
 

@@ -68,7 +68,7 @@ Es la propuesta aprobada por el SGR: la versión 7, del 10 de marzo de 2025. Tie
 | Tema | Lo que dice el Anexo 2 | Lo que existe (dic. 2026) |
 | --- | --- | --- |
 | Nube | Google Cloud: CloudSQL `db-standard-2`, Cloud Storage, Cloud Run o Kubernetes | **AWS Lightsail** (ver [[Arquitectura y repositorios]]) |
-| Backend | FastAPI o Flask, caché con Redis o Memcached, tareas con Celery o Airflow | Django + DRF y FastAPI (IA). **No hay Redis ni un gestor de tareas**: las tareas corren en hilos |
+| Backend | FastAPI o Flask, caché con Redis o Memcached, tareas con Celery o Airflow | Django + DRF y FastAPI (IA). **No hay Redis ni un gestor de tareas**: las tareas corren en hilos. Verificado en el código el 3 de diciembre de 2026: no hay Redis, Celery, RQ ni otro gestor en ningún repositorio. La importación del ETL y la capa bronce corren en hilos dentro de gunicorn ("sin worker/Celery separado", dice el código) y se pierden si el proceso se reinicia. En `ia-functions`, la sincronización de la wiki, el procesamiento de fotos de los grupos (`BackgroundTasks` de FastAPI), las alertas y Whisper (una cola en memoria) también corren en hilos; los audios pendientes sí se vuelven a encolar al reiniciar. Las cachés y el límite de mensajes de Telegram viven en memoria |
 | Frontend | Dash, Streamlit o React con D3; mapas con Mapbox o Leaflet | React + MapLibre |
 | Autenticación | OAuth o Keycloak, autenticación multifactor | Token de DRF, sin expiración y sin multifactor |
 | Monitoreo | **Prometheus y Grafana**, alertas automáticas | Solo trazas en el registro |

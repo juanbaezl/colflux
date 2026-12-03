@@ -81,7 +81,7 @@ flowchart LR
     - **queda guardada en la base:** los fragmentos y sus vectores van a `document_chunks`. En cada pregunta solo se calcula el vector de la pregunta;
     - la sincronización corre en segundo plano y la dispara `buscar_documentos` cuando ya pasaron 24 h (`WIKI_INTERVALO_HORAS`). Descarga `search/search_index.json` de MkDocs y los PDF enlazados, compara los fragmentos con los guardados y solo recalcula los vectores de las páginas que cambiaron; las que desaparecen se retiran;
     - el contador de 24 h vive en memoria, así que **cada reinicio del contenedor vuelve a descargar toda la wiki y sus PDF** con la primera pregunta. No recalcula vectores si nada cambió;
-  - el **diccionario de campo** (v1 o v2; la v2 trae reglas cuantitativas, y hay que verificar si ya se cargó en producción);
+  - el **diccionario de campo** (colección `dictionary`). No es el glosario de Whisper: es un Excel que se carga con `app/scripts/cargar_diccionario.py`, una fila por término, con las columnas Observación de campo, Definición ecológica, Variable asociada, Variable secundaria, **Regla cuantitativa** e Interpretación. La v2 es la que trae llenas las reglas cuantitativas, y hay que verificar qué versión está cargada en producción;
   - los **archivos subidos desde el chat**.
 - **Consulta anticipada del diccionario:** antes del primer turno, se le pasan al modelo hasta 2 términos con parecido ≥ 0,86, o cuyas palabras aparezcan en la pregunta.
 - **Reglas del diccionario evaluadas por código:** por ejemplo, "CH₄ ≥ 0,0735 µmol/m²/s" corresponde a "olor a huevo podrido". La frase la agrega el código, sin convertir unidades.
@@ -187,8 +187,8 @@ Según `telegram_bot/transcriptor.py` (verificado el 2 de diciembre de 2026):
 > [!bug] 1. El historial del chat no está protegido (privacidad)
 > `GET /chat/historial?usuario=X` (`app/api/routes.py:147`) devuelve los mensajes recientes de **cualquier** usuario sin autenticación, porque `usuario` lo manda el cliente. Pasa algo parecido con `POST /chat` y `usuario=X`: se puede escribir dentro de la conversación de otra persona. Las personas sin sesión comparten el historial `anonimo`; la spec lo reconoce y dice que "se corrige aparte". En Telegram el usuario es `telegram-<id>`. **No lo verifiqué en producción** (la prueba se bloqueó por permisos). Hay que confirmarlo con [[Daniel Ubaque]] antes de ampliar el bot.
 
-> [!bug] 2. Probable falla del chat en HTTPS
-> El frontend compilado llama a `http:/ia/chat`. En `https://colflux.com` el navegador lo resuelve como `http://ia/chat` y la petición falla. Hay que confirmarlo en el navegador. Causa y solución en [[Hallazgos de seguridad y calidad]].
+> [!success] 2. ~~Probable falla del chat en HTTPS~~ (descartado)
+> El código hacía pensar que el frontend llamaba a `http:/ia/chat`, pero el chat funciona en producción (lo confirmé el 3 de diciembre de 2026).
 
 > [!warning] 3. Otros
 > - `POST /ingest` no tiene autenticación en el código; en producción solo lo cierra nginx (`return 403`).

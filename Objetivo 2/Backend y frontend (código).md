@@ -79,7 +79,7 @@ revisado: 2026-12-02
   - **no renderiza markdown y no tiene audio**;
   - muestra miniaturas, el botón de Excel y las fuentes.
 - **Variable del chat:** `VITE_API_URL` (por defecto `http://localhost:8001`). El valor que causa el bug (`http:/ia`) **no está en el repo**: viene del `.env` del servidor.
-- **Insights IA:** es texto escrito a mano y no tiene ruta (en el menú aparece como "próximamente").
+- **Insights IA:** es texto escrito a mano y no tiene ruta (en el menú aparece como "próximamente"). Se retiró a propósito para no mostrar datos de ejemplo ([[Catálogo de funcionalidades y roadmap]]).
 - **Otros detalles:**
   - un workflow de GitHub Pages ya no funciona;
   - Google Tag Manager solo tiene la parte `noscript`, así que **no mide a nadie**;

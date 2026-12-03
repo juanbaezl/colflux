@@ -18,7 +18,7 @@ Esto salió de leer el código de los tres repos el 2 de diciembre de 2026. **Ni
 | 3 ✅ | **`GET /api/usuarios/` y `/api/responsables/` son públicos** | `backend/app/api/usuario/views.py:27-43` | **Exponen nombres y correos sin login** (Habeas Data) |
 | 4 ✅ | **El historial del chat no está protegido**: `GET /chat/historial?usuario=X` y `POST /chat` aceptan cualquier `usuario` sin verificarlo | `ia-functions/app/api/routes.py:124-150` | Leer o escribir en la conversación de otra persona |
 | 5 | **Posible SSRF y lectura de archivos del servidor**: `FuenteDatos.url` se puede editar, y el ETL descarga cualquier URL o abre cualquier ruta absoluta (requiere nivel reportador) | `backend/app/api/etl/views.py:389-517` | Leer archivos del servidor o hacer peticiones a la red interna |
-| 6 ✅ | **El chat probablemente falla en HTTPS**, porque `VITE_API_URL` quedó como `http:/ia` en el `.env` del servidor | Build del frontend | El asistente no funciona en `https://colflux.com` |
+| 6 ❌ | ~~**El chat probablemente falla en HTTPS**, porque `VITE_API_URL` quedó como `http:/ia`~~. **Descartado:** el chat funciona en producción (lo confirmé el 3 de diciembre de 2026) | Build del frontend | Ninguno |
 | 7 ✅ | **Los archivos subidos y la ubicación de quien los subió quedan abiertos**: cualquiera, sin sesión, puede pedirle al asistente la lista de todos los archivos y ver las coordenadas del dispositivo con su precisión en metros. Falta confirmar si es intencional ([[Preguntas abiertas]]) | `ia-functions/app/domain/services/carga_documentos.py:554-582` y `consultar_archivos_subidos` | Exposición de la ubicación de personas (Habeas Data) y carga innecesaria en el servidor |
 
 ## Prioridad media
@@ -35,7 +35,7 @@ Esto salió de leer el código de los tres repos el 2 de diciembre de 2026. **Ni
 - **No hay pruebas automáticas en ningún repo.**
 - Las importaciones del ETL corren en hilos dentro de gunicorn y se pierden si el proceso se reinicia. La caché en memoria crece sin límite.
 - **Posible bug sin verificar:** en `ia-carga/confirmar`, los mapeos se guardan sin `hoja`. Si se valida un Excel con `validar_carga`, que filtra por la hoja activa, no encontraría ningún mapeo. El asistente de mapeo usa otra validación, por sección, que sí maneja varias hojas. Hay que probarlo de punta a punta.
-- Los sitios en EPSG 4686 o 4674 **no se reproyectan**, y se guardan como si estuvieran en 4326.
+- Los sitios en EPSG 4686 o 4674 **no se reproyectan**, y se guardan como si estuvieran en 4326. La diferencia entre esos sistemas es de centímetros, así que en la práctica no afecta; el riesgo real son las coordenadas planas en metros ([[Carga de datos y plantillas#Listas de valores]]).
 - El geoportal promedia unidades distintas en `resumen_geografico`. ia-functions ya se protege de eso, pero el backend no ([[Motor de IA (ia-functions)]]).
 
 ## UX y accesibilidad (frontend)
@@ -50,7 +50,7 @@ Esto conecta con [[Diseño y accesibilidad]].
 
 ## Qué propongo
 
-1. **Esta semana:** reportar en privado los hallazgos 1 a 7. Del 1 al 3 se arreglan con una línea cada uno, agregando el permiso que falta. El 6 se arregla cambiando una variable del servidor y reconstruyendo el frontend.
+1. **Esta semana:** reportar en privado los hallazgos 1 a 5 y 7 (el 6 se descartó). Del 1 al 3 se arreglan con una línea cada uno, agregando el permiso que falta.
 2. **Para mi trabajo:** el 4 es mío, porque es parte de "contexto e historial" (actividad 5) y de la protección de datos (actividad 7). La solución es derivar el `usuario` del token verificado y no de lo que manda el cliente.
 3. **Transversal:** la DTI de la Javeriana ya mandó recomendaciones de seguridad, y la plataforma va a pasar por su revisión de vulnerabilidades ([[Infraestructura y proveedores de IA#Infraestructura actual y próxima fase]]). Conviene cruzar estos hallazgos con esas recomendaciones antes de reportarlos. En la [[2026-12-02 Revisión de la plataforma]] propuse agregar Bandit a los Actions y hacer revisiones con criterios OWASP. Además: proponer pruebas mínimas (permisos y endpoints de escritura) y permisos cerrados por defecto en DRF (`DEFAULT_PERMISSION_CLASSES`).
 
