@@ -51,7 +51,7 @@ pendientes_del_formato:
 | 4 | Desarrollar y mantener herramientas de consulta (tool calling) | Inventario de las herramientas del agente y de su selección por similitud. Identificación de las herramientas de mapeo de columnas con IA que están pendientes de integrar. | Anexo 1, secciones 5 y 7 |
 | 5 | Implementar el manejo de contexto, historial y selección de herramientas | Análisis del manejo del historial (ventana de 6 turnos, 30 minutos y 6.000 caracteres) y de la selección de herramientas. Identificación de mejoras en la identidad del historial. | Anexo 1, secciones 5 y 7 |
 | 6 | Monitorear el consumo de tokens, los tiempos de respuesta y las trazas | Revisión de las trazas existentes y del costo por llamada. Propuesta de métricas agregadas. | Anexo 1, sección 9 |
-| 7 | Documentar la arquitectura y redactar lineamientos éticos y técnicos | Elaboración del documento de exploración y diagnóstico del componente de IA, con diagramas de la arquitectura y de los flujos actuales, dudas abiertas y propuestas de cambio. Identificación de insumos para los lineamientos éticos. | Anexo 1 |
+| 7 | Documentar la arquitectura y redactar lineamientos éticos y técnicos | Elaboración del documento de exploración y diagnóstico del componente de IA, con diagramas de la arquitectura y de los flujos actuales, dudas abiertas y propuestas de cambio. Identificación de insumos para los lineamientos éticos. Elaboración del documento de exploración del proyecto: contexto científico, objetivos, fuentes de datos y su recorrido hasta la plataforma, y condiciones de uso de los datos (Parques Nacionales, comunidades, datos personales). | Anexos 1 y 2 |
 | 8 | Participar en las reuniones del Objetivo 2, mesas de trabajo y comités | Reunión de bienvenida (1 de diciembre), reunión semanal del Objetivo 2 (1 de diciembre) y reunión técnica de revisión de la plataforma (2 de diciembre). | Listas de asistencia |
 
 ## 5. Anexos
@@ -59,7 +59,8 @@ pendientes_del_formato:
 | Anexo | Nombre del archivo | Descripción |
 | --- | --- | --- |
 | 1 | Anexo1_Diagnostico.pdf | Exploración y diagnóstico del componente de inteligencia artificial |
-| 2 | Anexo2_Asistencia.pdf | Listas de asistencia de las reuniones del periodo |
+| 2 | Anexo2_Proyecto.pdf | Exploración del proyecto: contexto, datos y papel del frente de IA |
+| 3 | Anexo3_Asistencia.pdf | Listas de asistencia de las reuniones del periodo |
 
 ## 6. Firmas
 

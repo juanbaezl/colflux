@@ -17,7 +17,8 @@ Todo lo que hay que tener listo para cobrar diciembre. El detalle de cada paso e
 - [ ] Copiar el **objeto del contrato** textual en el informe (está en el contrato firmado)
 - [ ] Exportar los anexos a PDF, con un nombre de **máximo 20 caracteres** y **sin enlaces externos**:
   - Anexo 1: [[Exploración del motor de IA|exploración y diagnóstico del motor de IA]] → `Anexo1_Diagnostico.pdf`
-  - **Listas de asistencia firmadas** de cada reunión del mes
+  - Anexo 2: [[Exploración del proyecto|exploración del proyecto]] → `Anexo2_Proyecto.pdf`
+  - Anexo 3: **listas de asistencia firmadas** de cada reunión del mes → `Anexo3_Asistencia.pdf`
 - [ ] Pasar el texto al modelo oficial **"Informe para equipo técnico"** (`Informe Actividades TECNICOS.docx`) ([[Formatos e informes]])
 - [ ] Enviar el informe y los anexos **en Word** a [[Marian Cabrera]] y [[Yeraldin Roa]] 📅 2026-12-24 ⏫
 

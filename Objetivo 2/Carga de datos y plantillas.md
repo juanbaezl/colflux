@@ -89,6 +89,19 @@ En la pantalla de gestión de datos, el 1 de diciembre de 2026:
 
 Además están los datos de **RENARE**, ya separados en un conjunto "fácil" y uno "difícil" (de biomasa), para probar la **adaptación automática a la plantilla** que haría el equipo de IA. Cuál es cada uno: [[#RENARE y datos externos]].
 
+### Lo que traen los archivos fuente (revisado el 3 de diciembre de 2026)
+
+Detalle por fuente en la sección 9 de [[Exploración del proyecto]]. Lo más importante:
+
+- **IDEAM:** los archivos tienen 4 códigos de metadato en los PNN Chingaza y Los Nevados, con 12 sitios entre biomasa, MOM y COS. No está claro de dónde salen las "14 fuentes" de la pantalla. **Los flujos de CH₄ están vacíos**: el metano se midió con viales y cromatógrafo, así que hay que calcular el flujo.
+- **SWAMP** es un solo sitio en los archivos: la turbera de la Reserva Vista Hermosa (Guatavita), con 76 unidades de muestreo y datos de 2021 a 2025.
+- **Ecopetrol** tiene dos versiones de biomasa ("nuevo" y "viejo"), y `Datos Mile` duplica casi todo `Proyectos`, pero con algunas versiones distintas bajo el mismo nombre. Hay que definir cuál es la vigente.
+- **Amazonas y Chemonics** no están cargados. Chemonics no tiene coordenadas y trae nombres de propietarios.
+- **Unidades mezcladas en todas las fuentes de flujos:** µmol/m²/s, nmol/m²/s (escrito incluso `nomol`) y g/m²/h.
+- **Datos personales en los archivos fuente:** correos personales en las hojas `Responsables` y nombres de propietarios. No deben indexarse ni publicarse.
+- **El Objetivo 1 tiene una base armonizada de flujos** (4.439 de CO₂ y 1.800 de CH₄, de Ecopetrol, IDEAM y SWAMP 1 y 2), con unidades unificadas, una marca de calidad por medición y el metano del IDEAM ya calculado. Puede ser mejor fuente que los archivos del Objetivo 2.
+- **Sin plantilla todavía:** las series de tiempo de las torres EC, los sensores, la química del agua y las dataciones de turba.
+
 - **Hoy el mapeo de columnas se hace a mano.** La idea es automatizar el flujo y dejar una **aprobación manual** antes de importar (lo confirmé el 3 de diciembre de 2026).
 
 ## Qué dice el código (2 de diciembre de 2026)

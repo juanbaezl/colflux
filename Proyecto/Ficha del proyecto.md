@@ -9,7 +9,9 @@ bpin: "2024000100129"
 - **Financiación:** Fondo de Ciencia, Tecnología e Innovación del Sistema General de Regalías (SGR).
 - **Entidad ejecutora y ordenadora del gasto:** Pontificia Universidad Javeriana (PUJ), Facultad de Estudios Ambientales y Rurales (FEAR), Laboratorio de Ecosistemas y Cambio Climático (LECC).
 - **Pagos:** los gira directamente el Sistema de Presupuesto y Giro de Regalías, después del visto bueno de la PUJ.
-- **Duración total:** 3 años (2025–2028). A diciembre de 2026 quedan casi 2 años de ejecución.
+- **Duración total:** 36 meses, desde el **10 de octubre de 2025**. El **cierre técnico es en el mes 32 (alrededor de mayo de 2028)**; lo administrativo sigue hasta el mes 36. Mi contrato cubre los meses 15 a 18 (actas de comité, revisadas el 3 de diciembre de 2026).
+- **Valor:** unos $34.805 millones, de los que cerca de $30.000 millones son del SGR (aportados por 8 departamentos) y el resto es contrapartida de los aliados (Anexo 2, §22).
+- **Convocatoria:** la 34 del SGR, asignación de ciencia y tecnología ambiental.
 - **Director:** [[Juan Carlos Benavides]].
 - **Directora técnico-científica:** [[Marian Cabrera]].
 
@@ -21,5 +23,7 @@ bpin: "2024000100129"
 
 - **Comité directivo:** investigador principal [[Juan Carlos Benavides]] y representantes Adriana Sánchez Andrade, Belisario Cepeda Quilindo, Juan Fernando Phillips Bernal, Raymond Jiménez y William Espinosa Hernández ([[Cocreación con aliados]]).
 - **Documento técnico aprobado:** [[Anexo 2 - Documento técnico]].
+
+Contexto completo del proyecto, explicado para alguien que no viene de la ecología: [[Exploración del proyecto]].
 
 Relacionado: [[Aliados]] · [[Contrato PUJ-08677-26]]

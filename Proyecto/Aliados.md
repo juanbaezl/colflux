@@ -16,15 +16,25 @@ Cada aliado es autónomo para elegir su experimento y su pregunta de investigaci
 
 ## Zonas de trabajo
 
-| Aliado | Zona |
-| --- | --- |
-| Universidad del Rosario | El Cocuy, entre otras |
-| PUJ | La Calera, Choachí, Fómeque (Cundinamarca) |
-| Demás aliados | Por completar |
+Son las 9 "ventanas" (sitios piloto) del Anexo 2, actividad 1.4:
 
-> [!note] Por completar
-> En la presentación de bienvenida hay una diapositiva con los sitios de cada aliado. Hay que pedirla.
->
-> En la reunión solo se dijo "la corporación del medio ambiente". El nombre "CDA" venía del resumen consolidado, así que el nombre exacto está por confirmar. Ver [[Preguntas abiertas]].
+| Ventana | Ecosistema | Responsable |
+| --- | --- | --- |
+| Cocuy y Güicán (Boyacá) | Páramo y turbera | Universidad del Rosario, con el PNN Cocuy |
+| La Calera, Choachí, Fómeque (Cundinamarca) | Páramo y turbera; torre EC y experimento de calentamiento | Jardín Botánico de Bogotá, con el PNN Chingaza (la PUJ también trabaja ahí) |
+| Bordoncillo, Santiago (Putumayo) | Páramo | Universidad de Nariño |
+| San Luis de Palenque (Casanare) | Sabana inundable, estero, morichal | Universidad del Rosario |
+| Puerto Lleras (Meta) | Morichal | Corporación Corredor del Jaguar |
+| San José del Guaviare y Calamar | Cananguchal, bosque de galería | Corporación Corredor del Jaguar |
+| Inírida (Guainía) | Varillal, bosque inundable | CDA |
+| La Chorrera (Amazonas) | Cananguchal | PUJ |
+| Amacayacu y Tarapoto (Amazonas) | Cananguchal; torre del IDEAM | IDEAM |
 
-Fuente: [[2026-12-01 Reunión de inicio]].
+- **"La corporación del medio ambiente" es la CDA**, la corporación autónoma ambiental de Guainía, Guaviare y Vaupés (Anexo 2 y actas de comité).
+- **El IDEAM** tiene además un papel de gobernanza de datos: validar que los datos cumplan el estándar nacional para oficializarlos en el inventario de GEI. Su convenio seguía sin formalizar en septiembre de 2026.
+- **Parques Nacionales** no es aliado formal: otorga los avales de investigación. Las condiciones que afectan la plataforma están en la sección 6.3 de [[Exploración del proyecto]].
+
+> [!note] Asignación por confirmar
+> Una hoja de localidades más reciente asigna varias ventanas amazónicas a la PUJ. Hay que confirmar la asignación vigente.
+
+Fuentes: [[2026-12-01 Reunión de inicio]]; Anexo 2 y actas de comité, revisados el 3 de diciembre de 2026 ([[Exploración del proyecto]]).

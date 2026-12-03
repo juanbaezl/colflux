@@ -79,6 +79,7 @@ Las que van a la reunión del lunes 7 de diciembre están ordenadas por persona 
 - ~~¿Cuáles son los apellidos de Paola y Fabio?~~ Lozano y Rodríguez, según los nombres en Teams. Faltan sus correos.
 - ~~¿Quiénes componen el frente de Datos?~~ [[Andrea Chaparro]] y [[Jenny Díaz]]. ¿Martín también? ([[2026-12-01 Reunión semanal OB2]])
 - ¿Quiénes son **Gerald, Alejo, Jonas, Edna, María y Juliana**, que se mencionaron en la reunión semanal? Ver [[Directorio#Otras personas mencionadas]]. (Martín ya está identificado: [[Martín Otálora]].)
-- El plan de trabajo tiene los perfiles "Coordinador de integración IA" y "Experto en interfaz IA / UX conversacional". ¿Alguno es [[William Herrera]]? ¿Quién ocupa el otro? ([[Plan de trabajo OE2]])
+- El plan de trabajo tiene los perfiles "Coordinador de integración IA" y "Experto en interfaz IA / UX conversacional". ¿Alguno es [[William Herrera]]? ¿Quién ocupa el otro? En el presupuesto son el TH081 (líder de IA) y el TH019 (interfaz IA y UX conversacional); el mío es el TH082 ([[Plan de trabajo OE2#Perfiles de IA en el presupuesto]]).
 - ~~En la reunión semanal, ¿quién preguntó por el certificado SSL?~~ Fue [[William Herrera]] (confirmado por mí).
-- ¿Cuál es el nombre exacto de "la corporación del medio ambiente"? En la reunión no se dijo "CDA"; eso venía del resumen consolidado. ¿En qué zonas trabaja cada aliado? ([[Aliados]])
+- ~~¿Cuál es el nombre exacto de "la corporación del medio ambiente"? ¿En qué zonas trabaja cada aliado?~~ Es la **CDA** (corporación ambiental de Guainía, Guaviare y Vaupés), según el Anexo 2 y las actas de comité. Las zonas están en [[Aliados#Zonas de trabajo]] (revisado el 3 de diciembre de 2026).
+- Hay 15 preguntas candidatas sobre el proyecto (rol, datos, Parques, acceso y avance) en la sección 14 de [[Exploración del proyecto]]. Falta elegir cuáles se hacen y a quién.
