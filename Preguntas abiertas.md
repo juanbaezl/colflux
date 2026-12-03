@@ -20,6 +20,11 @@ Son dudas detectadas al armar la base. Cuando una se resuelve, el dato pasa a su
 - ¿Qué valor tiene `VITE_API_URL` en el `.env` del servidor? El valor `http:/ia` no está en el repo; parece un error de tipeo ([[Hallazgos de seguridad y calidad]]).
 - ¿Ya se cargó en producción el diccionario de campo v2, el que tiene reglas cuantitativas? ([[Motor de IA (ia-functions)]])
 - ¿Dónde está la batería de pruebas `pruebas-ia/bateria.py`? ¿Se puede versionar como pruebas automáticas? Dani dice que la evaluación ha sido manual y no está documentada; va a compartir un anexo con el flujo ([[Motor de IA (ia-functions)]]).
+- **¿Es intencional que el asistente le muestre a cualquiera lo que otros suben?** Hoy cualquier persona, incluso sin sesión en la web o por Telegram, puede:
+  - pedir la lista de **todos** los archivos subidos;
+  - ver la **ubicación desde donde se subió cada uno**, incluidas las coordenadas del dispositivo con su precisión en metros.
+
+  Además del tema de privacidad, listar todo sin filtro puede generar carga innecesaria en el servidor y gastar tokens. Si no es intencional: ¿se limita la lista a quien subió el archivo o a reportadores, se quitan del índice las coordenadas del dispositivo y se pagina la lista? ([[Motor de IA (ia-functions)#Subida de archivos desde el chat]])
 - ¿Quién debe revisar una carga mapeada por IA antes de importarla? Hoy nadie asigna `validado_por` ([[Carga de datos y plantillas#Qué dice el código (2 de diciembre de 2026)]]).
 - ¿Las mediciones que se dictan por chat (tabla `mediciones_chat`, estado `pendiente_etl`) cómo y cuándo pasan a la plataforma? Falta un endpoint de escritura con campo de origen en el backend ([[Backend y frontend (código)]]).
 - ¿El hilo de la importación del ETL y el bug de `hoja` vacía en `ia-carga` con Excel ya se probaron de punta a punta? ([[Hallazgos de seguridad y calidad]])

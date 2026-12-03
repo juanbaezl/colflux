@@ -115,6 +115,14 @@ Requiere nivel reportador o superior, verificado contra `GET /api/auth/me/` del 
    - si son datos, se validan contra los campos obligatorios del ETL (`GET /api/etl/campos-destino/`).
 - **Ubicación con su origen:** el lugar escrito, el **GPS del EXIF** de la foto y la **geolocalización del dispositivo**. Esta última solo funciona con HTTPS, que ya está activo, así que conviene verificar que funcione.
 - **Excel grandes** (por ejemplo, IDEAM con 12.558 filas): no se indexan enteros. Se hace una **revisión automática** (`perfil_datos.py`) que reporta valores sin dato, unidades mezcladas, atípicos, condición de luz que no cuadra con la hora, nombres escritos de varias formas, etc. **Esta revisión podría ser la validación previa del ETL** ([[Carga de datos y plantillas]]).
+- **Todo lo subido queda abierto a cualquiera que pregunte** (verificado en el código el 2 de diciembre de 2026):
+  - el texto se indexa en la colección compartida (`documents` o `dictionary`) sin columna de dueño, y la búsqueda solo filtra por colección;
+  - con el texto se indexan las ubicaciones (`_ubicacion` y `_info` en `carga_documentos.py`): el lugar escrito, el GPS de la foto y **las coordenadas del dispositivo de quien subió el archivo, con su precisión en metros**;
+  - `consultar_archivos_subidos` no pide sesión. Sin argumentos lista **todos** los archivos subidos con el comienzo de cada uno, así que un usuario anónimo de la web o de Telegram puede pedir la lista completa;
+  - el nombre de quien subió el archivo no se indexa, solo va en los metadatos del bucket;
+  - el enlace a las imágenes está abierto a propósito; el original de los documentos solo lo descargan reportadores.
+
+  Está por confirmar si eso es lo que se busca: [[Preguntas abiertas]].
 - Limitaciones: los datos subidos quedan como texto consultable, no como mediciones. No hay OCR para PDF escaneados. Tampoco hay forma de borrar un archivo desde la plataforma.
 
 ## Bot de Telegram y grupos de observación
