@@ -1,0 +1,80 @@
+{
+  "CLAUDE.md": {
+    "mtime": 1796395220.8086903,
+    "seen": 1796395226.7315848,
+    "ast_hash": "3018496194e609a1ee54a8bb3c98c185",
+    "semantic_hash": ""
+  },
+  "Contrato/Actividades y entregables.md": {
+    "mtime": 1796394614.5273187,
+    "seen": 1796395202.3601265,
+    "ast_hash": "a12ac9586e5a0b31fccb652c1f572a49",
+    "semantic_hash": ""
+  },
+  "Contrato/Contrato PUJ-08677-26.md": {
+    "mtime": 1796236017.5891776,
+    "seen": 1796395202.3601265,
+    "ast_hash": "d9dfd1a9a29dd6334730d51bc6c59a93",
+    "semantic_hash": ""
+  },
+  "Contrato/Formatos e informes.md": {
+    "mtime": 1796394453.2006247,
+    "seen": 1796395202.3601265,
+    "ast_hash": "3473178fbb4504b18b980c1ed37c0a76",
+    "semantic_hash": ""
+  },
+  "Contrato/Pendientes personales.md": {
+    "mtime": 1796394633.0526955,
+    "seen": 1796395202.3601265,
+    "ast_hash": "51a3c5de00537547f5b158ae14f2b5e1",
+    "semantic_hash": ""
+  },
+  "Contrato/Preguntas del contrato.md": {
+    "mtime": 1796394440.1591752,
+    "seen": 1796395202.3601265,
+    "ast_hash": "0f58aa6f42e90470d55affb28873285a",
+    "semantic_hash": ""
+  },
+  "Contrato/Proceso mensual de pago.md": {
+    "mtime": 1796394506.7105691,
+    "seen": 1796395202.3601265,
+    "ast_hash": "78d22d0395d37584be5f3d7deab97b40",
+    "semantic_hash": ""
+  },
+  "Informes/2026-12 Diciembre/Actividades/01 Exploraci\u00f3n del motor de IA/Exploraci\u00f3n del motor de IA.md": {
+    "mtime": 1796394491.9540944,
+    "seen": 1796395202.3601265,
+    "ast_hash": "f4358a69df0845cefa061419f2d21454",
+    "semantic_hash": ""
+  },
+  "Informes/2026-12 Diciembre/Actividades/02 Exploraci\u00f3n del proyecto/Exploraci\u00f3n del proyecto.md": {
+    "mtime": 1796394491.9540944,
+    "seen": 1796395202.3601265,
+    "ast_hash": "3b8b4bd3a3367c78bebc60ab3f9260e7",
+    "semantic_hash": ""
+  },
+  "Informes/2026-12 Diciembre/Cierre del mes.md": {
+    "mtime": 1796328119.93447,
+    "seen": 1796395202.3601265,
+    "ast_hash": "6a6c23be35827b0684277bfe1ac6fe7d",
+    "semantic_hash": ""
+  },
+  "Informes/2026-12 Diciembre/Informe.md": {
+    "mtime": 1796328116.1765916,
+    "seen": 1796395202.3601265,
+    "ast_hash": "390d6c7f68c7798e79171dad9a50c825",
+    "semantic_hash": ""
+  },
+  "Informes/Informes.md": {
+    "mtime": 1796394491.9551096,
+    "seen": 1796395202.3601265,
+    "ast_hash": "183c8f3c297387fcdfa6b87a0df7c850",
+    "semantic_hash": ""
+  },
+  "Inicio.md": {
+    "mtime": 1796394501.7851846,
+    "seen": 1796395202.3601265,
+    "ast_hash": "146a8970dca2b45f4cb8edceabd38653",
+    "semantic_hash": ""
+  }
+}

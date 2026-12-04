@@ -13,3 +13,11 @@ desktop.ini
 
 # Repositorio compartido con William (git aparte)
 Equipo IA/
+
+# Graphify: la caché es local; graph.json y GRAPH_REPORT.md sí se versionan
+graphify-out/cache/
+.claude/settings.local.json
+graphify-out/graph.html
+graphify-out/.graphify_build_state.json
+graphify-out/.graphify_partition_cache.json
+graphify-out/.graphify_labels.pending.json
