@@ -75,5 +75,18 @@ Salen de la sección 14 de la [[Exploración del proyecto]].
     - si se carga desde las dos, ¿cuál manda cuando no coinciden?
 22. **Datos de los aliados:** ¿cuándo empiezan a llegar y en qué formato? ¿Hay una fecha acordada?
 23. **Estándares de datos:** ¿qué estándares deben cumplir los datos (formato, metadatos, vocabularios, unidades) para que el IDEAM los oficialice y para el resto de entidades que los van a usar?
-24. **Niveles de acceso y bot:** ¿cuáles son los niveles de acceso (por ejemplo, público, investigador acreditado y entidad)? ¿Qué puede responder el bot en cada nivel? Por ejemplo, qué datos, con qué detalle de ubicación y qué archivos.
+24. **Niveles de acceso y bot:** la plataforma tiene cuatro niveles: ciudadano, investigador, reportador y administrador ([[Catálogo de funcionalidades y roadmap#Roles de acceso (F57)]]).
+    - ¿Esos son los definitivos? Falta la matriz de unos 18 actores territoriales.
+    - ¿Qué debe mostrarle el bot a cada persona cuando consulta algo? Por ejemplo, qué datos, con qué detalle de ubicación y qué archivos.
 25. **Validaciones del bot:** ¿qué validaciones o pruebas tiene que pasar el bot para darse por aceptado? Por ejemplo, para el TRL 6, para el comité científico o para la DTI. Queremos diseñar desde ya con esos criterios.
+
+## Para Milena ([[Milena González]]) y Dani ([[Daniel Ubaque]]): propósito del bot
+
+26. **Cómo responde el bot:** en la entrada, el diccionario de campo convierte lo cualitativo en cuantitativo ("huele a huevo podrido" → metano). ¿En la respuesta se hace el camino inverso? Es decir, ¿el bot traduce el dato científico a algo que la comunidad entienda?
+    - El catálogo ya tiene el "diccionario de campo inverso" (F59 a F61), y las comunidades pidieron que la plataforma "narre" la información ([[Asistente IA y bot#Especificación]]).
+    - ¿Eso es para todos, o el bot responde en lenguaje científico o comunitario según quién pregunta?
+    - Si se traduce, ¿se muestra también el valor con su unidad, para no perder precisión?
+27. **Para qué sirven las fotos:** en el ejercicio de Telegram el propósito está claro: cada foto tiene una medición de la misma hora, y se busca aprender el vocabulario local, asociar lo que la gente describe con lo medido y, a futuro, estimar emisiones donde no hay sensores ([[Asistente IA y bot#Monitoreo participativo (con el Objetivo 3)]]).
+    - Pero cualquiera puede subir una foto por el chat: Gemini la valida, la interpreta ("está soleado") y la guarda. ¿Para qué se usan esas fotos?
+    - ¿Se cruzan con las mediciones de los sensores del mismo sitio y hora?
+    - ¿La interpretación de Gemini cuenta como dato, o solo como apoyo para el monitoreo participativo?
