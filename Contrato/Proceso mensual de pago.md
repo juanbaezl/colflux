@@ -5,7 +5,7 @@ revisado: 2026-12-02
 ---
 # Proceso mensual de pago
 
-Así se cobra cada mes del [[Contrato PUJ-08677-26]]. Sale de la **biblioteca para contratistas** que envió [[Liana Padilla]] (ver [[Recursos y accesos#Biblioteca para contratistas]]).
+Así se cobra cada mes del [[Contrato PUJ-08677-26]]. Sale de la **biblioteca para contratistas** que envió [[Liana Padilla]] (ver [[Formatos e informes#Biblioteca para contratistas]]).
 
 > [!important] Las dos fechas de cada mes
 > 1. **Día 25:** el informe de actividades y sus anexos, **en Word**, al equipo técnico para que lo revise y lo firme.

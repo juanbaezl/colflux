@@ -15,7 +15,7 @@ Informes/
     └── Actividades/
         └── NN Nombre/            ← una carpeta por actividad o frente de trabajo
             ├── Nombre.md         ← ficha: objetivo, avance, evidencias, obligaciones que cubre
-            └── *.html            ← entregables; cada uno puede ser un anexo del informe
+            └── (enlace)          ← los entregables HTML viven en Equipo IA/Documentos/; cada uno puede ser un anexo del informe
 ```
 
 ## Reglas

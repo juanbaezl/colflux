@@ -16,7 +16,7 @@ Es lo primero que pidieron [[Daniel Ubaque]] y [[Milena González]] en la [[2026
 
 ## Entregable
 
-**[Exploración y diagnóstico del motor de IA](exploracion-motor-ia.html)**, un HTML que se abre en el navegador. Obsidian no lo muestra: hay que abrirlo desde el explorador de archivos. Sigue la estructura del anexo oficial, así que impreso a PDF queda como el **Anexo 1** del informe de diciembre.
+**[[Documentos#Exploración del motor de IA|Exploración y diagnóstico del motor de IA]]** (el HTML está en `Equipo IA/Documentos/`), un HTML que se abre en el navegador. Obsidian no lo muestra: hay que abrirlo desde el explorador de archivos. Sigue la estructura del anexo oficial, así que impreso a PDF queda como el **Anexo 1** del informe de diciembre.
 
 Contiene:
 1. Lo que entiendo del proyecto y de mi rol.

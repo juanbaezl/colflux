@@ -57,3 +57,14 @@ Son los formatos 01 (mayores), 02 (menores) y 05 (obras audiovisuales). Los anal
 - Una plantilla de presentación (`.potx`), una hoja membrete y los logos.
 
 Relacionado: [[Pendientes]]
+
+## Biblioteca para contratistas
+
+La envió [[Liana Padilla]] por correo el 19 de noviembre de 2026. **Copia local:** `D:\Documents\Colflux\biblioteca-contratistas`, fuera del vault. Ahí están los tres modelos de informe, descomprimidos en `modelos\`. **Lo que dice está resumido en [[Proceso mensual de pago]].** Contiene:
+
+- Guías de cierre 2026.
+- Modelos de informe de actividades.
+- Guía de pagos por honorarios.
+- Normativa de seguridad social.
+- Instrucciones para editar PDF (APCB/DSA).
+- Fecha límite de la factura electrónica: **5.º día hábil**.
