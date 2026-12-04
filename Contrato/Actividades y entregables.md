@@ -6,7 +6,7 @@ tipo: contrato
 Estas son las obligaciones del [[Contrato PUJ-08677-26]]. Casi todo gira alrededor del [[Asistente IA y bot]].
 
 > [!tip] Punto de partida
-> El código que ya existe para cada actividad está en [[Motor de IA (ia-functions)#Cómo encaja con las actividades de Juan]].
+> El código que ya existe para cada actividad está en [[Motor de IA (ia-functions)#Cómo encaja con las líneas de trabajo de IA]].
 > Las subactividades oficiales con fechas están en [[Plan de trabajo OE2]]. El formato del informe está en [[Formatos e informes]] y la base de los lineamientos éticos en [[Insumos para lineamientos éticos]].
 
 ## Actividades específicas

@@ -9,7 +9,7 @@ Tareas de mi contrato, informes y cobro. Las del frente de IA están en [[Pendie
 
 - [ ] Hablar con [[Milena González]] sobre el choque entre el roadmap (WhatsApp en 2027) y mi contrato (hasta marzo de 2027) ([[Catálogo de funcionalidades y roadmap]])
 - [x] Descargar de la carpeta `Formatos` los modelos de plan de trabajo e informe mensual ✅ 2026-12-02 → [[Formatos e informes]]
-- [ ] Armar mi plan de trabajo con el `Modelo plan de trabajo.xlsx`, usando mis subactividades del plan del Objetivo 2 ([[Plan de trabajo OE2#Subactividades de Juan dentro del contrato (1 de diciembre de 2026 a 30 de marzo de 2027)]])
+- [ ] Armar mi plan de trabajo con el `Modelo plan de trabajo.xlsx`, usando mis subactividades del plan del Objetivo 2 ([[Plan de trabajo OE2#Subactividades del perfil de integración IA/API]])
 - Cierre y cobro de diciembre (informe el 24, planilla el 29, paquete el 30): las tareas están en [[2026-12 Diciembre/Cierre del mes|Cierre del mes]].
 - [ ] Verificar que el RUT y la certificación bancaria estén vigentes ([[Proceso mensual de pago#Reglas para no tener devoluciones]])
 - [ ] Confirmar con [[Liana Padilla]] o [[César Melo]] qué planilla va en el primer cobro (diciembre o noviembre) y si recibo DSA o debo emitir factura electrónica ([[Preguntas abiertas]])
