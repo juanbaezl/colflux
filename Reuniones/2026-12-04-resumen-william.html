@@ -158,7 +158,7 @@
 
 <div class="diagram"><pre class="mermaid">
 flowchart LR
-  A["Campo y laboratorio<br/>cada aliado en su formato"] --> B{"¿Viene en la<br/>plantilla?"}
+  A["Campo y laboratorio<br/>cada aliado en su formato"] --> B{"¿Viene en el formato<br/>de la plantilla?"}
   B -- "sí" --> D["Importación"]
   B -- "no" --> C["Mapeo de columnas<br/>hoy a mano · aquí entra la IA"]
   C --> D
@@ -173,7 +173,7 @@ flowchart LR
   <li><strong>Unidades mezcladas en todas las fuentes</strong> (µmol/m²/s, nmol/m²/s, g/m²/h, incluso "nomol"). Si el asistente las promedia, responde mal con mucha seguridad.</li>
   <li><strong>El OE1 ya tiene una base armonizada</strong> de flujos (4.439 de CO₂ y 1.800 de CH₄), con unidades unificadas y marcas de calidad. Puede ser mejor fuente que los archivos crudos.</li>
   <li><strong>Los archivos fuente traen datos personales</strong> (correos de responsables, nombres de propietarios). El ETL y el asistente no deberían indexarlos.</li>
-  <li><strong>Sin plantilla todavía:</strong> series de las torres y sensores (se están modelando), química del agua y dataciones.</li>
+  <li><strong>Datos para los que COLFLUX aún no tiene plantilla de carga:</strong> hoy solo hay plantillas para flujos de cámara, biomasa, carbono del suelo (COS) y materia orgánica muerta (MOM). No existen para las series de las torres y los sensores (se están modelando), la química del agua ni las dataciones de la turba. Es distinto del caso del diagrama, donde la plantilla sí existe pero el archivo llega en otro formato.</li>
 </ul>
 
 <!-- 5 -->
