@@ -11,7 +11,7 @@ Las tareas usan el formato del plugin Tasks: `📅` es la fecha límite y `⏫` 
 - [x] Leer la parte del Anexo 2 sobre herramientas de IA y llevar dudas concretas a la reunión técnica 📅 2026-12-02 ✅ 2026-12-02
 - [ ] **Armar el cuestionario de dudas para la reunión del lunes**, como hizo el equipo de diseño. Listo en [[2026-12-07 Cuestionario técnico]], con 27 preguntas ([[2026-12-02 Revisión de la plataforma#Acuerdos y logística]]) 📅 2026-12-07 ⏫
 - [x] Leer la [[Exploración del proyecto]] y elegir qué preguntas candidatas (sección 14) se llevan y a quién. Pasaron cinco al cuestionario (21 a 25) 📅 2026-12-07 ✅ 2026-12-03
-- [ ] Reunirme con [[William Herrera]] para repartir los frentes y preparar las dudas, quizá el viernes 📅 2026-12-04
+- [ ] Reunirme con [[William Herrera]] para repartir los frentes y preparar las dudas. Material listo en [[2026-12-04 Integración con William]] 📅 2026-12-04
 - [ ] Pedirle a [[Daniel Ubaque]] las **recomendaciones de seguridad de la DTI** y su **anexo con el flujo de pruebas del modelo** 📅 2026-12-04
 - [ ] Revisar a fondo los procesos actuales del motor de IA y proponer mejoras, qué reutilizar y qué cambiar. Es lo primero que pidió Dani ([[Motor de IA (ia-functions)]])
 - [ ] Hacer el **diagrama de flujo del orquestador**: detectar el tipo de entrada, filtrar el tema, clasificar y pasar a agentes especializados, con un auditor. Incluir el costo en tokens de cada paso ([[Motor de IA (ia-functions)#Propuesta de orquestador (2 de diciembre de 2026)]])
