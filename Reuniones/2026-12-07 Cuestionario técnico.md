@@ -58,3 +58,22 @@ Son los dos conjuntos de biomasa que eligieron para probar la adaptación autom�
 18. **Referencia para comparar:** ¿existe un mapeo hecho a mano de alguno de los dos, para medir qué tan bien lo hace la IA?
 19. **Ubicación:** el conjunto fácil (La Clara y Suebrá) no trae coordenadas, solo la finca, y el difícil trae departamento y municipio. ¿Cómo se ubican los sitios en la plataforma?
 20. **Propósito:** son plantaciones forestales y COLFLUX trabaja en ecosistemas no forestales. ¿Se usan solo como prueba del ETL, o también se van a mostrar en la plataforma?
+
+## Para Milena ([[Milena González]]) y el equipo de datos: datos del proyecto y alcance del bot
+
+Salen de la sección 14 de la [[Exploración del proyecto]].
+
+21. **Bases armonizadas del Objetivo 1:** revisando las carpetas encontramos que los flujos llegan de dos formas:
+    - **Archivos de cada fuente** (carpeta de datos del Objetivo 2):
+      - cada uno trae sus propias unidades (µmol, nmol, g/m²/h);
+      - los de metano del IDEAM tienen el flujo vacío: traen la concentración de los viales medida con FID, y falta calcular el flujo.
+    - **Bases armonizadas del Objetivo 1:** unos 4.439 flujos de CO₂ y 1.800 de CH₄, con las unidades unificadas, una marca de calidad por dato y el metano del IDEAM ya calculado.
+
+    Si la plataforma carga los archivos de cada fuente, tiene que repetir ese trabajo, y el asistente podría promediar unidades distintas o datos que el Objetivo 1 ya marcó como dudosos. Entonces:
+    - ¿la plataforma debería cargar los flujos desde las bases armonizadas?
+    - ¿esas bases son definitivas o siguen cambiando, y quién las mantiene?
+    - si se carga desde las dos, ¿cuál manda cuando no coinciden?
+22. **Datos de los aliados:** ¿cuándo empiezan a llegar y en qué formato? ¿Hay una fecha acordada?
+23. **Estándares de datos:** ¿qué estándares deben cumplir los datos (formato, metadatos, vocabularios, unidades) para que el IDEAM los oficialice y para el resto de entidades que los van a usar?
+24. **Niveles de acceso y bot:** ¿cuáles son los niveles de acceso (por ejemplo, público, investigador acreditado y entidad)? ¿Qué puede responder el bot en cada nivel? Por ejemplo, qué datos, con qué detalle de ubicación y qué archivos.
+25. **Validaciones del bot:** ¿qué validaciones o pruebas tiene que pasar el bot para darse por aceptado? Por ejemplo, para el TRL 6, para el comité científico o para la DTI. Queremos diseñar desde ya con esos criterios.

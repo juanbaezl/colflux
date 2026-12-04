@@ -100,7 +100,7 @@ Detalle por fuente en la sección 9 de [[Exploración del proyecto]]. Lo más im
 - **Unidades mezcladas en todas las fuentes de flujos:** µmol/m²/s, nmol/m²/s (escrito incluso `nomol`) y g/m²/h.
 - **Datos personales en los archivos fuente:** correos personales en las hojas `Responsables` y nombres de propietarios. No deben indexarse ni publicarse.
 - **El Objetivo 1 tiene una base armonizada de flujos** (4.439 de CO₂ y 1.800 de CH₄, de Ecopetrol, IDEAM y SWAMP 1 y 2), con unidades unificadas, una marca de calidad por medición y el metano del IDEAM ya calculado. Puede ser mejor fuente que los archivos del Objetivo 2.
-- **Sin plantilla todavía:** las series de tiempo de las torres EC, los sensores, la química del agua y las dataciones de turba.
+- **Sin plantilla todavía:** las series de tiempo de las torres EC, los sensores, la química del agua y las dataciones de turba. Las series de las torres y los sensores todavía se están modelando, según nos dijo el equipo; no se pregunta por ahora (3 de diciembre de 2026).
 
 - **Hoy el mapeo de columnas se hace a mano.** La idea es automatizar el flujo y dejar una **aprobación manual** antes de importar (lo confirmé el 3 de diciembre de 2026).
 

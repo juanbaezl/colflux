@@ -33,6 +33,7 @@ El asistente está en [colflux.com](https://colflux.com). Hay que estar **regist
 
 - **Actual:** prototipo en **Telegram**, porque es gratis y fácil.
 - **Requerido:** el [[Anexo 2 - Documento técnico|Anexo 2]] especifica **WhatsApp**, que se usa mucho más en Colombia. Su API se paga.
+  - **Telegram no cuenta como cumplimiento: hay que migrar a WhatsApp** (3 de diciembre de 2026, al revisar la [[Exploración del proyecto]]).
   - No existe ninguna integración con WhatsApp en el código (F54 y F40).
   - En el roadmap está para abril–septiembre de 2027, después de que termine mi contrato. Ver [[Catálogo de funcionalidades y roadmap]].
   - Las opciones están en [[#Opciones para WhatsApp]].
