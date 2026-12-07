@@ -54,9 +54,9 @@
     "semantic_hash": "3b8b4bd3a3367c78bebc60ab3f9260e7"
   },
   "Informes/2026-12 Diciembre/Cierre del mes.md": {
-    "mtime": 1796681149.5925248,
-    "seen": 1796681157.544709,
-    "ast_hash": "d374528b68bb465dcad6f2c9dee5ca32",
+    "mtime": 1796681871.8526466,
+    "seen": 1796681880.6185908,
+    "ast_hash": "3d2ec79205b5e2320ec1c228cb3e75b3",
     "semantic_hash": ""
   },
   "Informes/2026-12 Diciembre/Informe.md": {
@@ -81,6 +81,12 @@
     "mtime": 1796681143.67993,
     "seen": 1796681157.544709,
     "ast_hash": "d761c456aa50bcae8d7a001d7da0a7d8",
+    "semantic_hash": ""
+  },
+  "Informes/2026-12 Diciembre/Actividades/04 Comparaci\u00f3n de arquitecturas/Comparaci\u00f3n de arquitecturas.md": {
+    "mtime": 1796681849.544118,
+    "seen": 1796681880.6185908,
+    "ast_hash": "5973ef07194755e44bab934f3b9d11e8",
     "semantic_hash": ""
   }
 }

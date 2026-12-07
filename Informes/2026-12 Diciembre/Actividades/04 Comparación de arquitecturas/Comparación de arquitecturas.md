@@ -1,0 +1,57 @@
+---
+tipo: actividad
+mes: 2026-12
+estado: en curso
+inicio: 2026-12-07
+obligaciones: [4, 5, 6, 7]
+---
+# 04 · Comparación de la arquitectura actual con el orquestador propuesto
+
+## Objetivo
+
+Decidir con datos si el orquestador que propusimos con [[William Herrera]] (filtro de tema, intención y agentes especializados) es mejor que la arquitectura actual de [[Daniel Ubaque]]. Hay que medir si acierta más, cuesta menos o responde más rápido, y cuánto aporta cada pieza por separado.
+
+Es la primera aplicación del flujo de la actividad 03 ([[Evaluación y medición de consumo]]). Por ahora es **solo el planteamiento escrito**. El desarrollo empieza después de la reunión del 9 de diciembre, y desde un entorno aparte.
+
+## Planteamiento
+
+1. **Revisar el código actual** y describir las dos arquitecturas con lo que hace cada pieza. La actual ya hace por código varias cosas que pedía la propuesta: respuestas fijas, diccionario anticipado y un enrutador que declara 3 herramientas.
+2. **Comparar pieza por pieza** y anotar qué debería cambiar en precisión, costo y latencia, con los riesgos de la propuesta: error en cascada, preguntas mixtas, rechazos falsos.
+3. **Diseñar la corrida por partes**, siempre con el mismo modelo, banco y datos:
+   - A0: línea base;
+   - A1: filtro de tema;
+   - A2: agentes por intención;
+   - A3: barrido de modelos.
+4. **Acordar con el equipo la regla de decisión antes de correr**: precisión que no baje, ninguna categoría que pierda más de 5 puntos, rechazos falsos de máximo 2 % y un juez calibrado al 85 %.
+5. **Correr y escribir el informe** con la gráfica de precisión frente a costo. Esto queda para cuando haya entorno, banco y llaves.
+
+## Entregable
+
+**[[Documentos#Comparación de arquitecturas|Comparación de arquitecturas]]**: el HTML está en `Equipo IA/Documentos/`. La versión 0.1 tiene el diseño de la comparación; cuando haya corridas, se le suman los resultados. Impreso a PDF puede ir como anexo del informe.
+
+## Fuentes
+
+- Código de `ia-functions` en `main` (commit `633e716`): `agent_orchestrator.py`, `tool_router.py`, `bienvenida.py` y `routes.py`, y la spec `capacidad-y-precision.md`.
+- [[Motor de IA (ia-functions)#Propuesta de orquestador (2 de diciembre de 2026)]] y [[Motor de IA (ia-functions)#Costo por llamada (tokens)]].
+- [[2026-12-07 Dudas COLFLUX]] (sección 8).
+
+## Hallazgos
+
+- El prompt del sistema pasó de unos 538 tokens a unos 1.100, una estimación por los 4.314 caracteres que tiene hoy. La cifra de 941 tokens fijos por llamada ya no vale, así que hay que medir con el conteo real.
+- Desde la segunda vuelta, el orquestador actual declara las 12 herramientas. Ahí es donde la propuesta debería ahorrar más.
+- Con los planes gratuitos, las corridas completas (unas 4.500 llamadas más el juez) tardarían unas 15 horas. Hace falta más cupo.
+
+## Avance
+
+- [x] Revisar el código y escribir la comparación y el diseño de la evaluación (v0.1) ✅ 2026-12-07
+- [ ] Presentarlo en la reunión de todo el equipo y acordar la regla de decisión 📅 2026-12-09
+- [ ] Resolver con el equipo: copia de los datos, dónde vive el banco (el repo es público), plan con más cupo y quién califica la muestra del juez
+- [ ] Correr A0 a A3 cuando haya entorno, banco y llaves (depende de la actividad 03)
+- [ ] Sumar los resultados al documento (v0.2)
+
+## Lo que aporta al informe
+
+- **Obligación 4 (tool calling):** análisis del enrutador y de los subconjuntos de herramientas por agente.
+- **Obligación 5 (contexto e historial):** prompts por agente, historial y confirmaciones en el orquestador.
+- **Obligación 6 (desempeño):** diseño de la medición de precisión, costo y latencia.
+- **Obligación 7 (documentación):** el documento de comparación.

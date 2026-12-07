@@ -15,6 +15,7 @@ Todo lo que hay que tener listo para cobrar diciembre. El detalle de cada paso e
 - [ ] Recibir la **explicación administrativa** de [[Daniel Ubaque]], después de la reunión de todo el equipo ([[2026-12-07 Dudas COLFLUX]]) 📅 2026-12-09
 - [ ] Ir documentando el paso a paso de cada trabajo y **en qué actividad del contrato entra**, como pidió Dani el 7 de diciembre. Lo de esa semana:
   - flujo de evaluación de modelos (precisión frente a costo) y medición de tokens → actividades 1, 6 y 7 ([[Evaluación y medición de consumo|ficha 03]]);
+  - comparación de la arquitectura actual con el orquestador propuesto → actividades 4, 5, 6 y 7 ([[Comparación de arquitecturas|ficha 04]]);
   - recomendaciones de la DTI: tableros de consumo de IA (6), llaves restringidas y términos de los proveedores (1 y 7);
   - retención de conversaciones y consentimientos con jurídica, el 14 de diciembre (7);
   - roles e inicio de sesión desde WhatsApp o Telegram (4 y 5);

@@ -1,17 +1,17 @@
 # Graph Report - colflux  (2026-12-07)
 
 ## Corpus Check
-- 14 files · ~7,351 words
+- 15 files · ~7,972 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 3 file(s) not represented in the graph (top: (none) 3)
 
 ## Summary
-- 75 nodes · 155 edges · 10 communities
-- Extraction: 81% EXTRACTED · 19% INFERRED · 0% AMBIGUOUS · INFERRED: 29 edges (avg confidence: 0.9)
+- 84 nodes · 164 edges · 8 communities
+- Extraction: 82% EXTRACTED · 18% INFERRED · 0% AMBIGUOUS · INFERRED: 29 edges (avg confidence: 0.9)
 - Token cost: 97,642 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `a4dba086`
+- Built from commit: `eedd8f9f`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -21,19 +21,17 @@
 - Informe mensual
 - Contrato, pago y seguridad social
 - Anexos y listas de asistencia
-- Formatos y biblioteca
-- Contrato PUJ-08677-26
-- Pendientes y cierre
+- 04 · Comparación de la arquitectura actual con el orquestador propuesto
+- Formatos e informes
 - 03 · Evaluación de modelos y medición de consumo
-- Proceso mensual de pago
 
 ## God Nodes (most connected - your core abstractions)
 1. `Actividades y entregables (perfil TH082)` - 16 edges
-2. `COLFLUX — Base de conocimiento` - 14 edges
-3. `Formatos e informes` - 14 edges
+2. `Formatos e informes` - 14 edges
+3. `COLFLUX — Base de conocimiento` - 14 edges
 4. `Contrato PUJ-08677-26` - 13 edges
-5. `Proceso mensual de pago` - 13 edges
-6. `Cierre de diciembre de 2026` - 13 edges
+5. `Cierre de diciembre de 2026` - 13 edges
+6. `Proceso mensual de pago` - 13 edges
 7. `Informe de actividades — Diciembre de 2026` - 12 edges
 8. `01 · Exploración del motor de IA` - 11 edges
 9. `Informes mensuales` - 11 edges
@@ -56,7 +54,7 @@
 - **Las 8 obligaciones contractuales del perfil TH082** — contrato_actividades_y_entregables_integracion_apis_ia, contrato_actividades_y_entregables_flujo_rag, contrato_actividades_y_entregables_embeddings_busqueda_hibrida, contrato_actividades_y_entregables_tool_calling, contrato_actividades_y_entregables_contexto_historial, contrato_actividades_y_entregables_latencia_desempeno, contrato_actividades_y_entregables_documentacion_lineamientos, contrato_actividades_y_entregables_reuniones [EXTRACTED 1.00]
 - **Paquete mensual de cobro (informe, anexos, planilla y DSA)** — contrato_proceso_mensual_de_pago_paquete_4_piezas, contrato_formatos_e_informes_informe_para_equipo_tecnico, contrato_formatos_e_informes_anexo_del_informe, contrato_proceso_mensual_de_pago_planilla_seguridad_social, contrato_proceso_mensual_de_pago_dsa [EXTRACTED 1.00]
 
-## Communities (10 total, 0 thin omitted)
+## Communities (8 total, 0 thin omitted)
 
 ### Community 0 - "Reglas del vault"
 Cohesion: 0.29
@@ -78,36 +76,32 @@ Nodes (7): Requisitos para cada pago, Seguridad social (IBC 40 %, ARL riesgo 3),
 Cohesion: 0.29
 Nodes (8): Obligación 8: Reuniones, Listas de asistencia en cada reunión, Acta de reunión y lista de asistencia, Anexo del informe (Anexo Técnico), Exploración y diagnóstico del motor de IA (Anexo 1), Exploración del proyecto COLFLUX (Anexo 2), Anexo 3: listas de asistencia firmadas, Anexos del informe de diciembre
 
-### Community 5 - "Formatos y biblioteca"
-Cohesion: 0.40
-Nodes (5): Biblioteca para contratistas, Formatos de consentimiento, Formatos e informes, Modelo plan de trabajo, Armar mi plan de trabajo
+### Community 5 - "04 · Comparación de la arquitectura actual con el orquestador propuesto"
+Cohesion: 0.20
+Nodes (8): 04 · Comparación de la arquitectura actual con el orquestador propuesto, Avance, Entregable, Fuentes, Hallazgos, Lo que aporta al informe, Objetivo, Planteamiento
 
-### Community 6 - "Contrato PUJ-08677-26"
-Cohesion: 0.33
-Nodes (7): Duración de 4 meses, no 6, Contrato PUJ-08677-26, Cláusula de propiedad intelectual, Choque entre el roadmap (WhatsApp en 2027) y el contrato, Alcance de 2.4.3 y 2.4.4 (LICOR 7810 y hardware), Preguntas del contrato, Contradicciones que hay que aclarar
-
-### Community 7 - "Pendientes y cierre"
-Cohesion: 0.60
-Nodes (5): Pendientes personales, Cierre de diciembre de 2026, COLFLUX — Base de conocimiento, Pendientes (consulta Tasks), Últimas reuniones (consulta Dataview)
+### Community 6 - "Formatos e informes"
+Cohesion: 0.20
+Nodes (21): Duración de 4 meses, no 6, Contrato PUJ-08677-26, Cláusula de propiedad intelectual, Biblioteca para contratistas, Formatos de consentimiento, Formatos e informes, Modelo plan de trabajo, Armar mi plan de trabajo (+13 more)
 
 ### Community 8 - "03 · Evaluación de modelos y medición de consumo"
-Cohesion: 0.18
+Cohesion: 0.20
 Nodes (10): 03 · Evaluación de modelos y medición de consumo, 1. Evaluación con banco de preguntas y modelo juez, 2. Medición propia de tokens y costo, 3. Prometheus y Grafana livianos, Avance, Entregable, Fuentes, Lo que aporta al informe (+2 more)
 
-### Community 9 - "Proceso mensual de pago"
-Cohesion: 0.50
-Nodes (4): Las dos fechas de cada mes (día 25 y día 30), Proceso mensual de pago, Reglas para no tener devoluciones, Fechas de diciembre (24 y 30)
-
 ## Knowledge Gaps
-- **5 isolated node(s):** `Últimas reuniones (consulta Dataview)`, `Balance financiero (08. Talento Humano)`, `Cómo está organizada la carpeta de informes`, `Cláusula de propiedad intelectual`, `Reglas para no tener devoluciones`
-  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 15 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
+- **5 isolated node(s):** `Balance financiero (08. Talento Humano)`, `Cómo está organizada la carpeta de informes`, `Cláusula de propiedad intelectual`, `Últimas reuniones (consulta Dataview)`, `Reglas para no tener devoluciones`
+  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 22 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
 
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
-- **Why does `Actividades y entregables (perfil TH082)` connect `Obligaciones y actividades` to `Informe mensual`, `Anexos y listas de asistencia`, `Formatos y biblioteca`, `Contrato PUJ-08677-26`, `Pendientes y cierre`, `03 · Evaluación de modelos y medición de consumo`?**
-  _High betweenness centrality (0.259) - this node is a cross-community bridge._
-- **What connects `Últimas reuniones (consulta Dataview)`, `Balance financiero (08. Talento Humano)`, `Cómo está organizada la carpeta de informes` to the rest of the system?**
+- **Why does `Actividades y entregables (perfil TH082)` connect `Obligaciones y actividades` to `Informe mensual`, `Anexos y listas de asistencia`, `04 · Comparación de la arquitectura actual con el orquestador propuesto`, `Formatos e informes`?**
+  _High betweenness centrality (0.292) - this node is a cross-community bridge._
+- **Are the 2 inferred relationships involving `Cierre de diciembre de 2026` (e.g. with `¿Qué actividad MGA va en el informe (2.2, 2.3)?` and `Pendientes (consulta Tasks)`) actually correct?**
+  _`Cierre de diciembre de 2026` has 2 INFERRED edges - model-reasoned connections that need verification._
+- **What connects `Balance financiero (08. Talento Humano)`, `Cómo está organizada la carpeta de informes`, `Cláusula de propiedad intelectual` to the rest of the system?**
   _5 weakly-connected nodes found - possible documentation gaps or missing edges._
-- **Why does `Informe de actividades — Diciembre de 2026` connect `Informe mensual` to `Obligaciones y actividades`, `Anexos y listas de asistencia`, `Contrato PUJ-08677-26`, `Pendientes y cierre`, `03 · Evaluación de modelos y medición de consumo`?**
-  _High betweenness centrality (0.189) - this node is a cross-community bridge._
+- **Why does `Informe de actividades — Diciembre de 2026` connect `Informe mensual` to `Obligaciones y actividades`, `Anexos y listas de asistencia`, `04 · Comparación de la arquitectura actual con el orquestador propuesto`, `Formatos e informes`?**
+  _High betweenness centrality (0.228) - this node is a cross-community bridge._
+- **Why does `03 · Evaluación de modelos y medición de consumo` connect `03 · Evaluación de modelos y medición de consumo` to `04 · Comparación de la arquitectura actual con el orquestador propuesto`?**
+  _High betweenness centrality (0.205) - this node is a cross-community bridge._
