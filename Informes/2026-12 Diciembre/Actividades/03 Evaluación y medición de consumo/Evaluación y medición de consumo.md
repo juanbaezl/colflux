@@ -1,0 +1,81 @@
+---
+tipo: actividad
+mes: 2026-12
+estado: en curso
+inicio: 2026-12-07
+obligaciones: [1, 6, 7]
+---
+# 03 · Evaluación de modelos y medición de consumo
+
+## Objetivo
+
+Poder **justificar con datos** cada cambio que haga en el motor de IA y cada modelo que se elija frente a otro: cuánto acierta, cuánto cuesta y cuánto se demora. Es mi primera tarea de la semana, según la [[2026-12-07 Dudas COLFLUX]]: graficar **precisión frente a costo** de todos los modelos de los que se consigan llaves, para sustentar ante la universidad qué modelo comprar y cuántos tokens.
+
+Además cubre dos recomendaciones de la DTI (monitorear el consumo de tokens y tener tableros de uso de IA) y el riesgo de desempeño de la IA del documento técnico ([[Infraestructura y proveedores de IA#Recomendaciones de la DTI]]).
+
+## Planteamiento
+
+Son tres piezas que se alimentan entre sí. La decisión técnica completa está en las notas del frente; aquí va cómo la voy a ejecutar.
+
+### 1. Evaluación con banco de preguntas y modelo juez
+
+Detalle en [[Motor de IA (ia-functions)#Evaluación con banco de preguntas y modelo juez]].
+
+1. **Banco de preguntas versionado.** Parto de las preguntas y pruebas que va a compartir [[Daniel Ubaque]]. Cada pregunta lleva la respuesta esperada (o los puntos que debe tener), su tipo (proyecto, datos, herramienta, fuera de alcance) y la fuente. Lo que se cambie del banco queda versionado, para que dos corridas sean comparables.
+2. **Corridas por configuración.** Una configuración es modelo + prompt + parámetros de recuperación. Cada corrida guarda, por pregunta: la respuesta, los tokens reales, el costo y la latencia.
+3. **Modelo juez.** Califica cada respuesta con una rúbrica fija (correcta, fiel a las fuentes, completa, sin inventar). Para confiar en el juez, primero lo **calibro contra una muestra calificada a mano**; si no coincide lo suficiente, ajusto la rúbrica antes de usarlo.
+4. **Línea base.** La primera corrida es el **bot actual**. Contra ella se mide todo lo demás, incluido el flujo del orquestador con auditor fuera de línea que preparé con [[William Herrera]].
+5. **Resultado.** Una gráfica de precisión frente a costo (y latencia) por configuración, y una tabla con el veredicto: el más preciso al menor costo, sin perder calidad.
+
+Queda fuera, por ahora, la evaluación de imagen y video, que usan los modelos más pesados: primero hay que definir bien esos flujos.
+
+### 2. Medición propia de tokens y costo
+
+Detalle en [[Motor de IA (ia-functions)#Medición propia de tokens y costo]].
+
+- Tomar los tokens **reales** que devuelve cada proveedor (`usage`), en lugar de la estimación por caracteres que hace hoy el código.
+- Guardar cada llamada en una tabla: conversación, componente que llamó al modelo, modelo, tokens de entrada y salida, costo y latencia.
+- Los **precios** van en configuración, no en el código, para cambiarlos sin desplegar.
+- Al cerrar cada chat, sumar el consumo y el costo de la conversación y dejarlo visible para el equipo (no para el usuario final).
+- Una alerta cuando el gasto del día pase un umbral configurable.
+- Es la misma medición que usan las corridas de evaluación, así los números del laboratorio y los de producción salen de la misma fuente.
+
+### 3. Prometheus y Grafana livianos
+
+Detalle en [[Infraestructura y proveedores de IA#Monitoreo: Prometheus y Grafana frente a Langfuse]].
+
+- Prometheus para la infraestructura (servicios arriba, latencia, errores) y Grafana para los tableros.
+- Grafana lee también la tabla de tokens, así el consumo de IA queda en el mismo tablero sin sumar Langfuse.
+- Se prueba primero en el servidor de pruebas de William, sin tocar producción.
+
+## Entregable
+
+- **Informe de línea base**: el bot actual medido en precisión, costo y latencia, con la gráfica y la recomendación de modelo. Se escribe en HTML en `Equipo IA/Documentos/` y, impreso a PDF, puede ir como anexo del informe.
+- **La medición de tokens funcionando** en el código, con su tablero.
+- Aporta al entregable del contrato "Informes de desempeño, consumo de tokens y optimizaciones" ([[Actividades y entregables]]).
+
+## Fuentes
+
+- [[2026-12-07 Dudas COLFLUX]] (sección 8, flujo de evaluación) y [[2026-12-04 Integración con William]] (diagrama del orquestador).
+- [[Motor de IA (ia-functions)#Costo por llamada (tokens)]]: lo que hace hoy el código.
+- [[Infraestructura y proveedores de IA#Recomendaciones de la DTI]].
+
+## Avance
+
+- [x] Definir el planteamiento: medición propia, evaluación con banco y juez, Prometheus y Grafana sin Langfuse ✅ 2026-12-07
+- [ ] Presentar el flujo de evaluación y el diagrama en la reunión de todo el equipo 📅 2026-12-09
+- [ ] Recibir de Dani el banco de preguntas, las pruebas y el acceso a Cerebras
+- [ ] Armar la primera versión del banco y la rúbrica del juez
+- [ ] Calibrar el juez contra una muestra calificada a mano
+- [ ] Primera corrida: línea base con el bot actual 📅 2026-12-11
+- [ ] Correr los demás modelos con llave y armar la gráfica de precisión frente a costo
+- [ ] Implementar la medición real de tokens y costo por conversación (rama aparte, sin tocar `main` sin revisión)
+- [ ] Montar Prometheus y Grafana en el servidor de pruebas, con el tablero de consumo
+- [ ] Escribir el informe de línea base (HTML) 📅 2026-12-22
+
+## Lo que aporta al informe
+
+En [[2026-12 Diciembre/Informe|el informe de diciembre]]:
+- **Obligación 1 (APIs de IA):** comparación de proveedores y modelos con datos de precisión y costo.
+- **Obligación 6 (latencia y desempeño):** medición real de tokens, tiempos y costo; tableros de monitoreo.
+- **Obligación 7 (documentación):** el informe de línea base y la metodología de evaluación.

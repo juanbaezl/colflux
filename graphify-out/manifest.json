@@ -54,9 +54,9 @@
     "semantic_hash": "3b8b4bd3a3367c78bebc60ab3f9260e7"
   },
   "Informes/2026-12 Diciembre/Cierre del mes.md": {
-    "mtime": 1796677652.8081234,
-    "seen": 1796677710.839589,
-    "ast_hash": "e4ac60d27f3db269b2994336bcc8ca0a",
+    "mtime": 1796681149.5925248,
+    "seen": 1796681157.544709,
+    "ast_hash": "d374528b68bb465dcad6f2c9dee5ca32",
     "semantic_hash": ""
   },
   "Informes/2026-12 Diciembre/Informe.md": {
@@ -76,5 +76,11 @@
     "seen": 1796396318.6129646,
     "ast_hash": "146a8970dca2b45f4cb8edceabd38653",
     "semantic_hash": "146a8970dca2b45f4cb8edceabd38653"
+  },
+  "Informes/2026-12 Diciembre/Actividades/03 Evaluaci\u00f3n y medici\u00f3n de consumo/Evaluaci\u00f3n y medici\u00f3n de consumo.md": {
+    "mtime": 1796681143.67993,
+    "seen": 1796681157.544709,
+    "ast_hash": "d761c456aa50bcae8d7a001d7da0a7d8",
+    "semantic_hash": ""
   }
 }
