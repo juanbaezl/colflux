@@ -12,6 +12,15 @@ Todo lo que hay que tener listo para cobrar diciembre. El detalle de cada paso e
 
 ## Antes del 24 de diciembre: el informe
 
+- [ ] Recibir la **explicación administrativa** de [[Daniel Ubaque]], después de la reunión de todo el equipo ([[2026-12-07 Dudas COLFLUX]]) 📅 2026-12-09
+- [ ] Ir documentando el paso a paso de cada trabajo y **en qué actividad del contrato entra**, como pidió Dani el 7 de diciembre. Lo de esa semana:
+  - flujo de evaluación de modelos (precisión frente a costo) → actividades 1 y 6;
+  - recomendaciones de la DTI: tableros de consumo de IA (6), llaves restringidas y términos de los proveedores (1 y 7);
+  - retención de conversaciones y consentimientos con jurídica, el 14 de diciembre (7);
+  - roles e inicio de sesión desde WhatsApp o Telegram (4 y 5);
+  - diagrama del orquestador con auditor fuera de línea (5 y 7);
+  - reuniones del 4, el 7 y el 9 de diciembre (8).
+
 - [ ] Completar [[2026-12 Diciembre/Informe|Informe]]: una fila por obligación, con lo hecho, el medio de verificación y los anexos 📅 2026-12-23
 - [ ] Confirmar con [[Milena González]] la **actividad MGA** que va en el encabezado (¿2.2, 2.3 o las dos?) 📅 2026-12-18
 - [ ] Copiar el **objeto del contrato** textual en el informe (está en el contrato firmado)
