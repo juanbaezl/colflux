@@ -39,8 +39,8 @@ Es la primera aplicación del flujo de la actividad 03 ([[Evaluación y medició
 
 - El prompt del sistema pasó de unos 538 tokens a unos 1.100, una estimación por los 4.314 caracteres que tiene hoy. La cifra de 941 tokens fijos por llamada ya no vale, así que hay que medir con el conteo real.
 - Desde la segunda vuelta, el orquestador actual declara las 11 herramientas (5 del servidor MCP y 6 locales). Ahí es donde la propuesta debería ahorrar más.
-- Con los planes gratuitos, las corridas completas (unas 3.000 llamadas más el revisor, con un banco de unas 100 preguntas) tardarían unas 10 horas. Hace falta el acceso con crédito.
-- La batería que compartió Dani ([[Batería de pruebas del asistente]]) tiene una sola pregunta mixta y ninguna válida que parezca fuera de tema: justo lo que más importa para comparar las dos arquitecturas. Hay que completarla.
+- Con los planes gratuitos, las corridas completas (unas 3.500 llamadas más el revisor, con el banco de 118 preguntas) tardarían unas 12 horas. Hace falta el acceso con crédito.
+- La batería que compartió Dani ([[Batería de pruebas del asistente]]) tiene una sola pregunta mixta y ninguna válida que parezca fuera de tema: justo lo que más importa para comparar las dos arquitecturas. Ya quedó completada en [[Banco de evaluación]]: 8 mixtas, 10 en el límite y 8 más fuera de tema, entre 63 nuevas.
 
 ## Avance
 

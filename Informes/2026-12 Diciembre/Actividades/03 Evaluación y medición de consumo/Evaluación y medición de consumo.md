@@ -66,7 +66,7 @@ Detalle en [[Infraestructura y proveedores de IA#Monitoreo: Prometheus y Grafana
 - [ ] Presentar el flujo de evaluación y el diagrama en la reunión de todo el equipo 📅 2026-12-09
 - [x] Recibir de Dani el banco de preguntas y las pruebas: batería de 55 preguntas en 15 categorías ([[Batería de pruebas del asistente]]) ✅ 2026-12-09
 - [ ] Recibir de Dani el acceso a Cerebras
-- [ ] Armar la primera versión del banco a partir de la batería, completando lo que le falta, y la rúbrica del revisor con sus criterios
+- [x] Armar la primera versión del banco a partir de la batería, completando lo que le falta, y la rúbrica del revisor: 118 preguntas ([[Banco de evaluación]]) ✅ 2026-12-09
 - [ ] Calibrar el juez contra una muestra calificada a mano
 - [ ] Primera corrida: línea base con el bot actual 📅 2026-12-11
 - [ ] Correr los demás modelos con llave y armar la gráfica de precisión frente a costo
