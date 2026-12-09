@@ -25,7 +25,7 @@ fuente: "Grabación de Teams (D:\\Documents\\Colflux\\Revisión documentos admin
 - **Datos del contrato:** nombre, objeto (el rol), valor total, fechas de inicio y fin, y la dependencia, "Facultad de Estudios Ambientales", tal cual.
 - **Balance financiero** (mes vencido):
   - **valor inicial:** el valor total del contrato;
-  - **valor acumulado pagado:** en el primer informe va **el primer pago mensual**. De ahí en adelante se suma mes a mes. Dani no estaba seguro de esta parte. En el ejemplo de otro contratista, el acumulado ya incluye el pago del periodo, porque el saldo es igual al valor inicial menos el acumulado;
+  - **valor acumulado pagado:** Dani dijo que en el primer informe iba el primer pago mensual, pero no estaba seguro. **En el informe 1 de otra contratista que mostró en pantalla, el acumulado es $0** y el saldo ya descuenta el pago del periodo. Eso es lo que se sigue (aclarado por Juan el 9 de diciembre). De ahí en adelante se suma mes a mes;
   - **valor de este periodo:** siempre el valor mensual;
   - **saldo por ejecutar:** lo que falta.
 - **Tabla de obligaciones**, con cuatro columnas:

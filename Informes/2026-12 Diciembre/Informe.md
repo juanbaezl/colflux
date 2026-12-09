@@ -8,7 +8,6 @@ avance_hasta: 2026-12-09
 formato_destino: "Formato Informe Actividades TECNICOS.docx (carpeta FORMATOS; lo que está en rojo es lo que se cambia)"
 fuente_del_formato: "Reunión con Dani del 9 de diciembre de 2026 (Contrato/2026-12-09 Revisión de documentos administrativos)"
 pendientes_del_formato:
-  - "Confirmar con Marian el valor acumulado pagado del primer informe (aquí va el primer pago mensual, como dijo Dani)"
   - "Completar las filas con lo que se haga hasta el 21 de diciembre"
   - "Anexo 4 (plan de trabajo) y Anexo 5 (listas de asistencia) por armar"
 ---
@@ -46,7 +45,7 @@ Rubro presupuestal: 08. Talento Humano
 | Concepto | Valor |
 | --- | --- |
 | Valor inicial del contrato | $20.036.960 |
-| Valor acumulado pagado al contratista | $5.009.240 |
+| Valor acumulado pagado al contratista | $0 |
 | Valor a pagar en el presente periodo del informe | $5.009.240 |
 | Saldo por ejecutar | $15.027.720 |
 

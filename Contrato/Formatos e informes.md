@@ -18,7 +18,7 @@ El modelo tiene cuatro secciones:
 
 1. **Datos del proyecto:** BPIN `2024000100129` y nombre del proyecto, tal cual. En **actividad MGA asociada** va el texto de la actividad MGA del contrato. Según Dani, al frente de IA le tocan la **2.2** (creación del prototipo de la plataforma COLFLUX) y la **2.3** (desarrollo de la plataforma interactiva).
 2. **Datos del contrato:** contratista, objeto, valor y fechas. Dependencia: Facultad de Estudios Ambientales.
-3. **Balance financiero:** rubro "08. Talento Humano", valor inicial, lo pagado acumulado, el valor de este periodo y el saldo. Es mes vencido: **el acumulado ya incluye el pago del periodo**, así que en el primer informe es igual al valor mensual, y el saldo es el valor inicial menos el acumulado. Así está en el ejemplo de otro contratista; Dani no estaba seguro, así que conviene confirmarlo con Marian.
+3. **Balance financiero:** rubro "08. Talento Humano", valor inicial, lo pagado acumulado, el valor de este periodo y el saldo. En el **primer informe el acumulado es $0** (no se ha pagado nada), el valor del periodo es el pago mensual y **el saldo ya lo descuenta**: valor inicial menos el periodo. Así está en el informe 1 de otra contratista que mostró Dani. En los siguientes, el acumulado suma lo ya pagado.
 4. **Ejecución frente a las obligaciones:** cuatro columnas: **obligación contractual** (copiada tal cual del contrato, todas y en orden), **descripción** de lo realizado (resumida), **medio de verificación** (listas de asistencia, documento, diagrama, tabla) y **anexos entrega** (número y nombre del anexo). Si una obligación no tuvo avance, se escribe "No aplica para este periodo".
 
 Lo firman el contratista y el investigador principal, [[Juan Carlos Benavides]].

@@ -25,7 +25,7 @@ Todo lo que hay que tener listo para cobrar diciembre. El detalle de cada paso e
 - [ ] Completar [[2026-12 Diciembre/Informe|Informe]]: una fila por obligación, con lo hecho, el medio de verificación y los anexos. Ya tiene la estructura del formato oficial y el avance hasta el 9 de diciembre 📅 2026-12-18
 - [x] Confirmar la **actividad MGA** del encabezado: la 2.2 y la 2.3, según Dani ✅ 2026-12-09
 - [x] Copiar el **objeto del contrato** y las obligaciones textuales en el informe ✅ 2026-12-09
-- [ ] Confirmar con [[Marian Cabrera]] el **valor acumulado pagado** del primer informe: el borrador pone el primer pago mensual, como dijo Dani y como está en el ejemplo de otro contratista
+- [x] Definir el **valor acumulado pagado** del primer informe: $0, como en el informe 1 de otra contratista; el saldo sí descuenta el pago del periodo ✅ 2026-12-09
 - [ ] Armar el **plan de trabajo** (2.2 y 2.3, al menos tres meses), que va con el primer informe ([[Pendientes personales]]) 📅 2026-12-18
 - [ ] Firmar en el drive las **listas de asistencia** de las reuniones que haya subido Dani (quedó en subirlas el 10 de diciembre) y hacer la de la [[2026-12-04 Integración con William|reunión con William del 4 de diciembre]], que no la tiene 📅 2026-12-11
 - [ ] Pasar los entregables HTML al **modelo de anexo** (o agregarles su encabezado): actividad 2.2 o 2.3 en negrita, fecha y título
