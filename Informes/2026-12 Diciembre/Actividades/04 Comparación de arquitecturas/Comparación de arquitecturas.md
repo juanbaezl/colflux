@@ -45,9 +45,10 @@ Es la primera aplicación del flujo de la actividad 03 ([[Evaluación y medició
 ## Avance
 
 - [x] Revisar el código y escribir la comparación y el diseño de la evaluación (v0.1) ✅ 2026-12-07
-- [ ] Presentarlo en la reunión de todo el equipo y acordar la regla de decisión 📅 2026-12-09
+- [x] Presentarlo en la reunión de todo el equipo y acordar la regla de decisión: todos aprobaron, sin cambios ([[2026-12-09 Reunión semanal del equipo]]) 📅 2026-12-09 ✅ 2026-12-09
 - [x] Decidir dónde vive el banco (en `ia-functions`: los datos son públicos) y quién calibra el revisor (William y yo, con Opus por API) ✅ 2026-12-09
-- [ ] Resolver con el equipo la copia de los datos del backend y el acceso a Cerebras
+- [x] Resolver con el equipo la copia de los datos del backend y el acceso a Cerebras: primero datos de demostración, luego la copia real; Cerebras entre el 9 y el 10; el código en una rama nueva de `ia-functions` ✅ 2026-12-09
+- [ ] Integrar el orquestador propuesto en la rama nueva: el filtro de tema y los agentes por intención, que se miden en A1 y A2
 - [ ] Correr A0 a A3 cuando haya entorno, banco y llaves (depende de la actividad 03)
 - [ ] Sumar los resultados al documento (v0.2)
 

@@ -63,14 +63,14 @@ Detalle en [[Infraestructura y proveedores de IA#Monitoreo: Prometheus y Grafana
 ## Avance
 
 - [x] Definir el planteamiento: medición propia, evaluación con banco y juez, Prometheus y Grafana sin Langfuse ✅ 2026-12-07
-- [ ] Presentar el flujo de evaluación y el diagrama en la reunión de todo el equipo 📅 2026-12-09
+- [x] Presentar el flujo de evaluación y el diagrama en la reunión de todo el equipo: todos lo aprobaron ([[2026-12-09 Reunión semanal del equipo]]) 📅 2026-12-09 ✅ 2026-12-09
 - [x] Recibir de Dani el banco de preguntas y las pruebas: batería de 55 preguntas en 15 categorías ([[Batería de pruebas del asistente]]) ✅ 2026-12-09
-- [ ] Recibir de Dani el acceso a Cerebras
+- [ ] Recibir de Dani el acceso a Cerebras (quedó para el 9 o el 10 de diciembre) 📅 2026-12-10
 - [x] Armar la primera versión del banco a partir de la batería, completando lo que le falta, y la rúbrica del revisor: 118 preguntas ([[Banco de evaluación]]) ✅ 2026-12-09
 - [ ] Calibrar el juez contra una muestra calificada a mano
 - [ ] Primera corrida: línea base con el bot actual 📅 2026-12-11
 - [ ] Correr los demás modelos con llave y armar la gráfica de precisión frente a costo
-- [ ] Implementar la medición real de tokens y costo por conversación (rama aparte, sin tocar `main` sin revisión)
+- [ ] Implementar la medición real de tokens y costo por conversación (en la rama nueva de `ia-functions`, sin tocar `main` sin revisión)
 - [ ] Montar Prometheus y Grafana en el servidor de pruebas, con el tablero de consumo
 - [ ] Escribir el informe de línea base (HTML) 📅 2026-12-22
 
