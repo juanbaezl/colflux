@@ -72,21 +72,27 @@
     "semantic_hash": "183c8f3c297387fcdfa6b87a0df7c850"
   },
   "Inicio.md": {
-    "mtime": 1796394501.7851846,
-    "seen": 1796396318.6129646,
-    "ast_hash": "146a8970dca2b45f4cb8edceabd38653",
-    "semantic_hash": "146a8970dca2b45f4cb8edceabd38653"
+    "mtime": 1796850253.4821112,
+    "seen": 1796850261.4255059,
+    "ast_hash": "a3d9c073063d508b40441698a8a43c6d",
+    "semantic_hash": ""
   },
   "Informes/2026-12 Diciembre/Actividades/03 Evaluaci\u00f3n y medici\u00f3n de consumo/Evaluaci\u00f3n y medici\u00f3n de consumo.md": {
-    "mtime": 1796850226.880888,
-    "seen": 1796850242.384371,
+    "mtime": 1796850253.557092,
+    "seen": 1796850261.4255059,
     "ast_hash": "cd7de87e7412f781dd1e22a44d8a9a26",
     "semantic_hash": ""
   },
   "Informes/2026-12 Diciembre/Actividades/04 Comparaci\u00f3n de arquitecturas/Comparaci\u00f3n de arquitecturas.md": {
-    "mtime": 1796850232.850948,
-    "seen": 1796850242.384371,
+    "mtime": 1796850253.5578,
+    "seen": 1796850261.4255059,
     "ast_hash": "12aede139e1b95dddf8966012bda80c4",
+    "semantic_hash": ""
+  },
+  "Flujo de trabajo con Persephone.md": {
+    "mtime": 1796850253.4806008,
+    "seen": 1796850261.4255059,
+    "ast_hash": "106594f635fa1df39d8482d9c2f09131",
     "semantic_hash": ""
   }
 }
