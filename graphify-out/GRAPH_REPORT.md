@@ -1,7 +1,7 @@
-# Graph Report - colflux  (2026-12-07)
+# Graph Report - colflux  (2026-12-09)
 
 ## Corpus Check
-- 15 files · ~7,972 words
+- 15 files · ~8,077 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 3 file(s) not represented in the graph (top: (none) 3)
 
@@ -11,7 +11,7 @@
 - Token cost: 97,642 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `eedd8f9f`
+- Built from commit: `aa9a8575`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -30,12 +30,12 @@
 2. `Formatos e informes` - 14 edges
 3. `COLFLUX — Base de conocimiento` - 14 edges
 4. `Contrato PUJ-08677-26` - 13 edges
-5. `Cierre de diciembre de 2026` - 13 edges
-6. `Proceso mensual de pago` - 13 edges
+5. `Proceso mensual de pago` - 13 edges
+6. `Cierre de diciembre de 2026` - 13 edges
 7. `Informe de actividades — Diciembre de 2026` - 12 edges
 8. `01 · Exploración del motor de IA` - 11 edges
 9. `Informes mensuales` - 11 edges
-10. `Preguntas del contrato` - 11 edges
+10. `Pendientes personales` - 11 edges
 
 ## Surprising Connections (you probably didn't know these)
 - `Ejecución frente a las obligaciones contractuales` --shares_data_with--> `Actividades y entregables (perfil TH082)`  [INFERRED]
@@ -89,7 +89,7 @@ Cohesion: 0.20
 Nodes (10): 03 · Evaluación de modelos y medición de consumo, 1. Evaluación con banco de preguntas y modelo juez, 2. Medición propia de tokens y costo, 3. Prometheus y Grafana livianos, Avance, Entregable, Fuentes, Lo que aporta al informe (+2 more)
 
 ## Knowledge Gaps
-- **5 isolated node(s):** `Balance financiero (08. Talento Humano)`, `Cómo está organizada la carpeta de informes`, `Cláusula de propiedad intelectual`, `Últimas reuniones (consulta Dataview)`, `Reglas para no tener devoluciones`
+- **5 isolated node(s):** `Balance financiero (08. Talento Humano)`, `Cómo está organizada la carpeta de informes`, `Cláusula de propiedad intelectual`, `Reglas para no tener devoluciones`, `Últimas reuniones (consulta Dataview)`
   These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 22 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
 
 ## Suggested Questions
@@ -97,8 +97,6 @@ _Questions this graph is uniquely positioned to answer:_
 
 - **Why does `Actividades y entregables (perfil TH082)` connect `Obligaciones y actividades` to `Informe mensual`, `Anexos y listas de asistencia`, `04 · Comparación de la arquitectura actual con el orquestador propuesto`, `Formatos e informes`?**
   _High betweenness centrality (0.292) - this node is a cross-community bridge._
-- **Are the 2 inferred relationships involving `Cierre de diciembre de 2026` (e.g. with `¿Qué actividad MGA va en el informe (2.2, 2.3)?` and `Pendientes (consulta Tasks)`) actually correct?**
-  _`Cierre de diciembre de 2026` has 2 INFERRED edges - model-reasoned connections that need verification._
 - **What connects `Balance financiero (08. Talento Humano)`, `Cómo está organizada la carpeta de informes`, `Cláusula de propiedad intelectual` to the rest of the system?**
   _5 weakly-connected nodes found - possible documentation gaps or missing edges._
 - **Why does `Informe de actividades — Diciembre de 2026` connect `Informe mensual` to `Obligaciones y actividades`, `Anexos y listas de asistencia`, `04 · Comparación de la arquitectura actual con el orquestador propuesto`, `Formatos e informes`?**

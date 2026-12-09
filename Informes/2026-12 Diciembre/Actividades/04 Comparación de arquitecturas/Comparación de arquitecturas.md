@@ -38,14 +38,16 @@ Es la primera aplicación del flujo de la actividad 03 ([[Evaluación y medició
 ## Hallazgos
 
 - El prompt del sistema pasó de unos 538 tokens a unos 1.100, una estimación por los 4.314 caracteres que tiene hoy. La cifra de 941 tokens fijos por llamada ya no vale, así que hay que medir con el conteo real.
-- Desde la segunda vuelta, el orquestador actual declara las 12 herramientas. Ahí es donde la propuesta debería ahorrar más.
-- Con los planes gratuitos, las corridas completas (unas 4.500 llamadas más el juez) tardarían unas 15 horas. Hace falta más cupo.
+- Desde la segunda vuelta, el orquestador actual declara las 11 herramientas (5 del servidor MCP y 6 locales). Ahí es donde la propuesta debería ahorrar más.
+- Con los planes gratuitos, las corridas completas (unas 3.000 llamadas más el revisor, con un banco de unas 100 preguntas) tardarían unas 10 horas. Hace falta el acceso con crédito.
+- La batería que compartió Dani ([[Batería de pruebas del asistente]]) tiene una sola pregunta mixta y ninguna válida que parezca fuera de tema: justo lo que más importa para comparar las dos arquitecturas. Hay que completarla.
 
 ## Avance
 
 - [x] Revisar el código y escribir la comparación y el diseño de la evaluación (v0.1) ✅ 2026-12-07
 - [ ] Presentarlo en la reunión de todo el equipo y acordar la regla de decisión 📅 2026-12-09
-- [ ] Resolver con el equipo: copia de los datos, dónde vive el banco (el repo es público), plan con más cupo y quién califica la muestra del juez
+- [x] Decidir dónde vive el banco (en `ia-functions`: los datos son públicos) y quién calibra el revisor (William y yo, con Opus por API) ✅ 2026-12-09
+- [ ] Resolver con el equipo la copia de los datos del backend y el acceso a Cerebras
 - [ ] Correr A0 a A3 cuando haya entorno, banco y llaves (depende de la actividad 03)
 - [ ] Sumar los resultados al documento (v0.2)
 

@@ -21,7 +21,7 @@ Son tres piezas que se alimentan entre sí. La decisión técnica completa está
 
 Detalle en [[Motor de IA (ia-functions)#Evaluación con banco de preguntas y modelo juez]].
 
-1. **Banco de preguntas versionado.** Parto de las preguntas y pruebas que va a compartir [[Daniel Ubaque]]. Cada pregunta lleva la respuesta esperada (o los puntos que debe tener), su tipo (proyecto, datos, herramienta, fuera de alcance) y la fuente. Lo que se cambie del banco queda versionado, para que dos corridas sean comparables.
+1. **Banco de preguntas versionado.** Parto de la batería de 55 preguntas que compartió [[Daniel Ubaque]] ([[Batería de pruebas del asistente]]). Cada pregunta lleva la respuesta esperada (o los puntos que debe tener), su tipo (proyecto, datos, herramienta, fuera de alcance) y la fuente. Lo que se cambie del banco queda versionado, para que dos corridas sean comparables.
 2. **Corridas por configuración.** Una configuración es modelo + prompt + parámetros de recuperación. Cada corrida guarda, por pregunta: la respuesta, los tokens reales, el costo y la latencia.
 3. **Modelo juez.** Califica cada respuesta con una rúbrica fija (correcta, fiel a las fuentes, completa, sin inventar). Para confiar en el juez, primero lo **calibro contra una muestra calificada a mano**; si no coincide lo suficiente, ajusto la rúbrica antes de usarlo.
 4. **Línea base.** La primera corrida es el **bot actual**. Contra ella se mide todo lo demás, incluido el flujo del orquestador con auditor fuera de línea que preparé con [[William Herrera]].
@@ -64,8 +64,9 @@ Detalle en [[Infraestructura y proveedores de IA#Monitoreo: Prometheus y Grafana
 
 - [x] Definir el planteamiento: medición propia, evaluación con banco y juez, Prometheus y Grafana sin Langfuse ✅ 2026-12-07
 - [ ] Presentar el flujo de evaluación y el diagrama en la reunión de todo el equipo 📅 2026-12-09
-- [ ] Recibir de Dani el banco de preguntas, las pruebas y el acceso a Cerebras
-- [ ] Armar la primera versión del banco y la rúbrica del juez
+- [x] Recibir de Dani el banco de preguntas y las pruebas: batería de 55 preguntas en 15 categorías ([[Batería de pruebas del asistente]]) ✅ 2026-12-09
+- [ ] Recibir de Dani el acceso a Cerebras
+- [ ] Armar la primera versión del banco a partir de la batería, completando lo que le falta, y la rúbrica del revisor con sus criterios
 - [ ] Calibrar el juez contra una muestra calificada a mano
 - [ ] Primera corrida: línea base con el bot actual 📅 2026-12-11
 - [ ] Correr los demás modelos con llave y armar la gráfica de precisión frente a costo
