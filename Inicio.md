@@ -17,7 +17,7 @@ Lo que está dentro de `Equipo IA/` es un repositorio aparte, compartido con [[W
 | **Técnico** | [[Motor de IA (ia-functions)]] · [[Plan de trabajo OE2]] · [[Infraestructura y proveedores de IA]] · [[Hallazgos de seguridad y calidad]] · [[Backend y frontend (código)]] · [[Arquitectura y repositorios]] · [[Catálogo de funcionalidades y roadmap]] · [[Stack técnico]] · [[Carga de datos y plantillas]] · [[Diseño y accesibilidad]] · [[Retos técnicos]] |
 | **Informes** | [[Informes]] · [[2026-12 Diciembre/Informe\|Informe de diciembre]] · [[Exploración del motor de IA]] · [[Exploración del proyecto]] |
 | **Documentos (HTML)** | [[Documentos]] |
-| **Mi rol** | [[Contrato PUJ-08677-26]] · [[Actividades y entregables]] · [[Proceso mensual de pago]] · [[Formatos e informes]] · [[Insumos para lineamientos éticos]] · [[Pendientes personales]] · [[Preguntas del contrato]] |
+| **Mi rol** | [[Contrato PUJ-08677-26]] · [[Actividades y entregables]] · [[Proceso mensual de pago]] · [[Formatos e informes]] · [[Insumos para lineamientos éticos]] · [[Pendientes personales]] · [[Preguntas del contrato]] · [[Flujo de trabajo con Persephone]] |
 | **Personas** | [[Directorio]] |
 | **Recursos** | [[Recursos y accesos]] |
 | **Seguimiento** | [[Pendientes]] (equipo) · [[Pendientes personales]] · [[Preguntas abiertas]] (equipo) · [[Preguntas del contrato]] |
