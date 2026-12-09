@@ -1,27 +1,29 @@
 ---
 tipo: contrato
 fuente: "Biblioteca para contratistas (correo del 19 de noviembre de 2026), copia local en D:\\Documents\\Colflux\\biblioteca-contratistas"
-revisado: 2026-12-02
+revisado: 2026-12-09
 ---
 # Proceso mensual de pago
 
 Así se cobra cada mes del [[Contrato PUJ-08677-26]]. Sale de la **biblioteca para contratistas** que envió [[Liana Padilla]] (ver [[Formatos e informes#Biblioteca para contratistas]]).
 
 > [!important] Las dos fechas de cada mes
-> 1. **Día 25:** el informe de actividades y sus anexos, **en Word**, al equipo técnico para que lo revise y lo firme.
-> 2. **Día 30, antes de las 11:30 a. m.:** el **paquete completo en PDF** al equipo administrativo.
+> 1. **El informe de actividades y sus anexos** al equipo técnico, para que lo revise y lo firme.
+> 2. **El paquete completo en PDF** al equipo administrativo.
 >
-> Si ese día no es hábil, la entrega se adelanta al día hábil anterior. Las fechas valen igual todos los meses.
+> La biblioteca decía días 25 y 30 (11:30 a. m.), pero **las fechas cambian cada mes** y llegan en una infografía por correo. **En diciembre de 2026:** el informe del **21 al 25 de diciembre** (Dani recomendó enviarlo el **lunes 21**) y el paquete el **lunes 28 de diciembre, hasta el mediodía** ([[2026-12-09 Revisión de documentos administrativos]]).
 
 ## Paso a paso
 
 | Paso | Qué se hace | A quién | Fecha límite |
 | --- | --- | --- | --- |
-| 1 | Llenar el **informe de actividades con el modelo de "equipo técnico"**, que es el único permitido para mi perfil, y sus anexos | — | Día 25 |
-| 2 | Enviar el informe y los anexos **en Word** para revisión, aprobación y firma | **Equipo técnico:** [[Marian Cabrera]] (marian.cabrerap@javeriana.edu.co) y [[Yeraldin Roa]] (yeraldinroa@javeriana.edu.co) | Día 25 |
-| 3 | Recibir el informe aprobado y firmado. **Verificar que el número consecutivo sea el correcto** | — | — |
-| 4 | Armar el **paquete en PDF**: informe y anexos firmados, planilla de seguridad social y DSA firmado | **Equipo administrativo:** [[Liana Padilla]] (ex-lmpadilla@javeriana.edu.co), con copia a [[César Melo]] (ex-camelo@javeriana.edu.co) | **Día 30, 11:30 a. m.** |
+| 1 | Llenar el **informe de actividades con el modelo de "equipo técnico"**, que es el único permitido para mi perfil, y sus anexos | — | Según la infografía del mes |
+| 2 | Enviar el informe y los anexos **en Word** para revisión, aprobación y firma | **Equipo técnico:** [[Marian Cabrera]] (marian.cabrerap@javeriana.edu.co), **con copia a [[Milena González]]**, como indicó Dani ([[2026-12-09 Revisión de documentos administrativos]]). La infografía también lista a [[Yeraldin Roa]] (yeraldinroa@javeriana.edu.co) | Según la infografía del mes |
+| 3 | Recibir el informe aprobado y firmado. **Verificar que el número consecutivo sea el correcto**. Marian suele devolverlo al día siguiente | — | — |
+| 4 | Armar el **paquete en PDF**: informe y anexos firmados, planilla de seguridad social y DSA firmado | **Equipo administrativo:** [[Liana Padilla]] (ex-lmpadilla@javeriana.edu.co), con copia a [[César Melo]] (ex-camelo@javeriana.edu.co) | Según la infografía del mes |
 | 5 | El área administrativa revisa y tramita el pago ante el SGR | — | — |
+
+**Cuándo llega el pago:** es mes vencido. Lo de diciembre se paga en enero, unos 30 días después, por los trámites de regalías. El último pago llega un mes después de terminado el contrato ([[2026-12-09 Revisión de documentos administrativos]]).
 
 ## El paquete: 4 piezas
 
@@ -55,6 +57,7 @@ Así se cobra cada mes del [[Contrato PUJ-08677-26]]. Sale de la **biblioteca pa
 
 El operador de la PILA puede redondear las cifras.
 
+- **Se paga el mes completo.** Como el contrato empezó el 1 de diciembre, no hay días sueltos que den problemas ([[2026-12-09 Revisión de documentos administrativos]]).
 - **El IBC no se divide por días:** se mantiene completo y lo que cambia es el número de días cotizados. El último mes cobrado tiene que quedar cubierto.
 - **Retención en la fuente:** 10 % u 11 % sobre los honorarios. Hay que declarar renta como persona natural.
 
@@ -77,9 +80,9 @@ Las dejé en [[Preguntas abiertas]]:
 
 | Tema | Una fuente dice | Otra fuente dice |
 | --- | --- | --- |
-| Entrega del informe | Día 25 del mes (infografía del proceso) | Primeros 5 días calendario del mes siguiente ([[Anexo 2 - Documento técnico]]) |
-| Hora del paquete | 11:30 a. m. (infografía del proceso) | 12:00 m. (guía visual y DSA) |
+| Entrega del informe | Día 25 del mes (infografía del proceso). En diciembre de 2026, del 21 al 25 | Primeros 5 días calendario del mes siguiente ([[Anexo 2 - Documento técnico]]) |
+| Hora del paquete | 11:30 a. m. (infografía del proceso) | 12:00 m. (guía visual y DSA). La infografía de diciembre de 2026 también dice "hasta el mediodía" |
 | Factura electrónica | 5.º día hábil (infografía de facturación y guía de noviembre) | 10.º día hábil (infografía del proceso) |
-| Planilla | "Del mes en curso" (infografía del DSA) | "Planilla de octubre" en el paquete de noviembre (guía de noviembre), o sea, del mes anterior |
+| Planilla | "Del mes en curso" (infografía del DSA) | "Planilla de octubre" en el paquete de noviembre (guía de noviembre), o sea, del mes anterior. **Para diciembre, Dani dijo que se paga el mes completo de diciembre** ([[2026-12-09 Revisión de documentos administrativos]]) |
 
 Relacionado: [[Formatos e informes]] · [[Pendientes]]

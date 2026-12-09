@@ -1,58 +1,67 @@
 ---
 tipo: informe
 mes: 2026-12
-periodo: "1 al 31 de diciembre de 2026"
+periodo: "1 al 21 de diciembre de 2026"
 consecutivo: 1
 estado: borrador
-formato_destino: "Informe Actividades TECNICOS.docx (modelo para equipo técnico)"
+avance_hasta: 2026-12-09
+formato_destino: "Formato Informe Actividades TECNICOS.docx (carpeta FORMATOS; lo que está en rojo es lo que se cambia)"
+fuente_del_formato: "Reunión con Dani del 9 de diciembre de 2026 (Contrato/2026-12-09 Revisión de documentos administrativos)"
 pendientes_del_formato:
-  - "Actividad MGA asociada: confirmar con Milena (2.2, 2.3 o las dos)"
-  - "Objeto del contrato: copiarlo textual del contrato firmado"
-  - "Consecutivo: verificar que sea el 1"
+  - "Confirmar con Marian el valor acumulado pagado del primer informe (aquí va el primer pago mensual, como dijo Dani)"
+  - "Completar las filas con lo que se haga hasta el 21 de diciembre"
+  - "Anexo 4 (plan de trabajo) y Anexo 5 (listas de asistencia) por armar"
 ---
 
-# Informe de actividades — Diciembre de 2026
+# Informe de actividades No. 1
+
+| Campo | Valor |
+| --- | --- |
+| Periodo de presentación del informe | Desde 01/12/2026 hasta 21/12/2026 |
+| Contrato de prestación de servicios | PUJ-08677-26 |
 
 ## 1. Datos del proyecto
 
 | Campo | Valor |
 | --- | --- |
-| Código BPIN | 2024000100129 |
-| Nombre del proyecto | COLFLUX |
-| Actividad MGA asociada | [por confirmar: 2.2 / 2.3] |
+| BPIN | 2024000100129 |
+| Nombre del proyecto | Desarrollo de un Sistema Integrado de Observación y Cuantificación de Carbono en páramos y humedales en los municipios de La Chorrera, Leticia, Santiago, Calamar, San José Del Guaviare, Inírida, El Cocuy, Güicán De La Sierra, Choachí, Fómeque, La Calera, Villavicencio, Puerto Lleras, San Luis De Palenque |
+| Actividad MGA asociada a sus funciones | Actividad 2.2: Creación de prototipo de plataforma Colflux (gestión de la información). Actividad 2.3: Desarrollar plataforma interactiva (uso de la información) |
 
 ## 2. Datos del contrato
 
 | Campo | Valor |
 | --- | --- |
-| Contratista | Juan Baez |
-| Número de contrato | PUJ-08677-26 |
-| Cargo | Especialista Desarrollo AI – Ingeniero de Integración IA/API (perfil TH082) |
-| Objeto | [copiar textual del contrato] |
-| Valor total | $20.036.960 |
-| Fecha de inicio | 1 de diciembre de 2026 |
-| Fecha de terminación | 30 de marzo de 2027 |
-| Periodo del informe | 1 al 31 de diciembre de 2026 |
+| Contratista | Juan Carlos Baez Lizarazo |
+| Objeto | Prestar servicios como Especialista Desarrollo AI - Ingeniero de Integración IA/API (TH082) |
+| Valor total del contrato | $20.036.960 |
+| Fecha de inicio | 01/12/2026 |
+| Fecha de terminación | 30/03/2027 |
 | Dependencia | Facultad de Estudios Ambientales |
 
-## 3. Balance financiero
+## 3. Balance financiero del contrato
 
-| Rubro | Valor inicial | Pagado acumulado | Valor de este periodo | Saldo |
-| --- | --- | --- | --- | --- |
-| 08. Talento Humano | $20.036.960 | $0 | $5.009.240 | $15.027.720 |
+Rubro presupuestal: 08. Talento Humano
 
-## 4. Ejecución frente a las obligaciones contractuales
+| Concepto | Valor |
+| --- | --- |
+| Valor inicial del contrato | $20.036.960 |
+| Valor acumulado pagado al contratista | $5.009.240 |
+| Valor a pagar en el presente periodo del informe | $5.009.240 |
+| Saldo por ejecutar | $15.027.720 |
 
-| # | Obligación | Actividades realizadas en el periodo | Medio de verificación |
+## 4. Ejecución de actividades frente a las obligaciones durante el periodo reportado
+
+| Obligación contractual | Descripción de actividades realizadas | Medio de verificación | Anexos entrega |
 | --- | --- | --- | --- |
-| 1 | Configurar y mantener la integración con servicios de IA generativa, comerciales y de código abierto | Revisión de la integración actual del motor de IA con los proveedores de modelos de lenguaje (Cerebras como principal y Groq de respaldo, con conmutación automática) y con Gemini para el análisis de imágenes. Identificación de los límites de capacidad de las capas gratuitas. | Anexo 1, secciones 4 y 6 |
-| 2 | Desarrollar el flujo de generación aumentada por recuperación (RAG) | Análisis del flujo RAG actual: fuentes (wiki del proyecto, diccionario de campo y archivos subidos), fragmentación, sincronización diaria de la wiki y recuperación. | Anexo 1, sección 5 |
-| 3 | Implementar embeddings multilingües y búsqueda híbrida | Confirmación del modelo de embeddings en producción (multilingual-e5). Identificación de la ausencia de búsqueda híbrida y de índice vectorial, y propuesta de implementación. | Anexo 1, secciones 7 y 9 |
-| 4 | Desarrollar y mantener herramientas de consulta (tool calling) | Inventario de las herramientas del agente y de su selección por similitud. Identificación de las herramientas de mapeo de columnas con IA que están pendientes de integrar. | Anexo 1, secciones 5 y 7 |
-| 5 | Implementar el manejo de contexto, historial y selección de herramientas | Análisis del manejo del historial (ventana de 6 turnos, 30 minutos y 6.000 caracteres) y de la selección de herramientas. Identificación de mejoras en la identidad del historial. | Anexo 1, secciones 5 y 7 |
-| 6 | Monitorear el consumo de tokens, los tiempos de respuesta y las trazas | Revisión de las trazas existentes y del costo por llamada. Propuesta de métricas agregadas. | Anexo 1, sección 9 |
-| 7 | Documentar la arquitectura y redactar lineamientos éticos y técnicos | Elaboración del documento de exploración y diagnóstico del componente de IA, con diagramas de la arquitectura y de los flujos actuales, dudas abiertas y propuestas de cambio. Identificación de insumos para los lineamientos éticos. Elaboración del documento de exploración del proyecto: contexto científico, objetivos, fuentes de datos y su recorrido hasta la plataforma, y condiciones de uso de los datos (Parques Nacionales, comunidades, datos personales). | Anexos 1 y 2 |
-| 8 | Participar en las reuniones del Objetivo 2, mesas de trabajo y comités | Reunión de bienvenida (1 de diciembre), reunión semanal del Objetivo 2 (1 de diciembre) y reunión técnica de revisión de la plataforma (2 de diciembre). | Listas de asistencia |
+| 1. Configurar y mantener la integración con las interfaces de programación de servicios de inteligencia artificial generativa, comerciales y de código abierto. | Revisión de la integración actual del motor de IA con los proveedores de modelos de lenguaje: Cerebras como principal, Groq de respaldo con conmutación automática, y Gemini para el análisis de imágenes. Identificación de los límites de capacidad de las capas gratuitas. Definición, con el equipo, de los proveedores para las pruebas: Cerebras, con el crédito del proyecto, para el modelo evaluado, y un modelo de mayor capacidad como revisor automático de las respuestas. | Documentos de diagnóstico y de comparación de arquitecturas | Anexo 1. Diagnóstico del motor de IA. Anexo 3. Comparación de arquitecturas |
+| 2. Desarrollar el flujo de generación aumentada por recuperación que conecta el asistente con las bases de datos del proyecto. | Análisis del flujo RAG actual: fuentes (wiki del proyecto, diccionario de campo y archivos subidos), fragmentación, sincronización diaria de la wiki, recuperación y parámetros de producción. Propuesta de indexar solo las secciones públicas de la wiki. | Documento de diagnóstico | Anexo 1. Diagnóstico del motor de IA |
+| 3. Implementar la generación de representaciones vectoriales (embeddings) y la búsqueda híbrida sobre la información del proyecto, con modelos multilingües adecuados a los diversos términos usados en las comunidades. | Confirmación del modelo de embeddings en producción (multilingual-e5). Identificación de la ausencia de búsqueda híbrida y de índice vectorial, y propuesta de implementación. Inclusión en el banco de evaluación de preguntas con el lenguaje de las comunidades (sin tildes, abreviaturas, términos locales). | Documento de diagnóstico | Anexo 1. Diagnóstico del motor de IA |
+| 4. Desarrollar y mantener las herramientas que permiten al asistente consultar en tiempo real los datos de mediciones, sitios y variables ambientales a través de los servicios del backend. | Inventario de las 11 herramientas del asistente (5 que consultan el backend y 6 locales) y de su selección por similitud. Anotación de la herramienta esperada para cada pregunta del banco de evaluación. Identificación de las herramientas de mapeo de columnas con IA que están pendientes de integrar. | Documentos de diagnóstico y de comparación de arquitecturas | Anexo 1. Diagnóstico del motor de IA. Anexo 3. Comparación de arquitecturas |
+| 5. Implementar mecanismos de manejo de contexto, historial de conversación y selección de herramientas, controlando el tamaño de las solicitudes enviadas a los modelos. | Análisis del manejo del historial (ventana de 6 turnos, 30 minutos y 6.000 caracteres) y de la selección de herramientas. Medición del tamaño de las solicitudes: el mensaje de sistema creció a unos 1.100 tokens y desde el segundo turno se declaran todas las herramientas. Propuesta de un orquestador con filtro de tema y agentes especializados por intención para reducir el tamaño de cada solicitud. | Documento de comparación de arquitecturas | Anexo 3. Comparación de arquitecturas |
+| 6. Optimizar latencia y desempeño de las llamadas a servicios de inteligencia artificial, mediante el monitoreo del consumo de tokens, los tiempos de respuesta y las trazas de ejecución. | Revisión de las trazas existentes y del costo por llamada. Diseño de la medición propia de tokens y costo por conversación, con tablero de monitoreo. Diseño del flujo de evaluación de modelos y configuraciones: banco de 118 preguntas con criterios de calificación, revisor automático calibrado con una muestra calificada a mano, corridas comparativas y regla de decisión. El equipo lo aprobó el 9 de diciembre. | Documento de comparación de arquitecturas y presentación al equipo | Anexo 3. Comparación de arquitecturas |
+| 7. Documentar la arquitectura de integración de inteligencia artificial e interfaces de programación, incluyendo ejemplos de uso, configuración y lineamientos éticos y técnicos para el uso de inteligencia artificial en el proyecto, incluyendo la protección de datos personales y la validación previa con comunidades. | Elaboración del documento de exploración y diagnóstico del componente de IA, con diagramas de la arquitectura y de los flujos actuales, dudas abiertas y propuestas de cambio. Elaboración del documento de exploración del proyecto: contexto científico, objetivos, fuentes de datos y su recorrido hasta la plataforma, y condiciones de uso de los datos (Parques Nacionales, comunidades, datos personales). Elaboración del documento de comparación entre la arquitectura actual y la propuesta, con el diseño de su evaluación. Identificación de insumos para los lineamientos éticos, como mostrar la zona del reporte y no la ubicación exacta de quien registra. | Documentos de diagnóstico, de exploración del proyecto y de comparación de arquitecturas | Anexo 1. Diagnóstico del motor de IA. Anexo 2. Exploración del proyecto. Anexo 3. Comparación de arquitecturas |
+| 8. Asistir a reuniones de equipo, mesas de trabajo, comités y otros espacios de encuentro con integrantes del objetivo 2 y las diferentes instituciones y organizaciones que hacen parte del proyecto cuando sea requerido. | Asistencia a las reuniones de introducción del proyecto, donde se explicaron sus componentes: bienvenida y reunión semanal del Objetivo 2 (1 de diciembre), revisión técnica de la plataforma (2 de diciembre), reunión de trabajo del frente de IA (4 de diciembre), reunión de dudas técnicas (7 de diciembre), reunión semanal de todo el equipo, con la presentación de la comparación de arquitecturas y del flujo de evaluación, y revisión de los documentos administrativos (9 de diciembre). | Listas de asistencia | Anexo 5. Listas de asistencia |
 
 ## 5. Anexos
 
@@ -60,10 +69,12 @@ pendientes_del_formato:
 | --- | --- | --- |
 | 1 | Anexo1_Diagnostico.pdf | Exploración y diagnóstico del componente de inteligencia artificial |
 | 2 | Anexo2_Proyecto.pdf | Exploración del proyecto: contexto, datos y papel del frente de IA |
-| 3 | Anexo3_Asistencia.pdf | Listas de asistencia de las reuniones del periodo |
+| 3 | Anexo3_Arquitectura.pdf | Comparación de la arquitectura actual del asistente con la propuesta, y diseño de su evaluación |
+| 4 | Anexo4_PlanTrabajo.pdf | Plan de trabajo de las actividades 2.2 y 2.3 |
+| 5 | Anexo5_Asistencia.pdf | Listas de asistencia de las reuniones del periodo, ordenadas por fecha |
 
 ## 6. Firmas
 
 | Contratista | Investigador principal |
 | --- | --- |
-| Juan Baez | Juan Carlos Benavides |
+| Juan Carlos Baez Lizarazo | Juan Carlos Benavides |

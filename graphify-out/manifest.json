@@ -18,28 +18,28 @@
     "semantic_hash": "d9dfd1a9a29dd6334730d51bc6c59a93"
   },
   "Contrato/Formatos e informes.md": {
-    "mtime": 1796394453.2006247,
-    "seen": 1796396318.6129646,
-    "ast_hash": "3473178fbb4504b18b980c1ed37c0a76",
-    "semantic_hash": "3473178fbb4504b18b980c1ed37c0a76"
+    "mtime": 1796851506.9490926,
+    "seen": 1796851619.2584422,
+    "ast_hash": "673c1768c4a0b2555eb6f0f70ce404c4",
+    "semantic_hash": ""
   },
   "Contrato/Pendientes personales.md": {
-    "mtime": 1796396429.2415907,
-    "seen": 1796677710.839589,
-    "ast_hash": "3ec5d25d6d8b6e8ca060045180d15991",
+    "mtime": 1796851519.720293,
+    "seen": 1796851619.2584422,
+    "ast_hash": "6b0a6ec0e2dacc9aa804902147f22445",
     "semantic_hash": ""
   },
   "Contrato/Preguntas del contrato.md": {
-    "mtime": 1796394440.1591752,
-    "seen": 1796396318.6129646,
-    "ast_hash": "0f58aa6f42e90470d55affb28873285a",
-    "semantic_hash": "0f58aa6f42e90470d55affb28873285a"
+    "mtime": 1796851519.7197852,
+    "seen": 1796851619.2584422,
+    "ast_hash": "6ed6db66fec61adfc195b056264709f7",
+    "semantic_hash": ""
   },
   "Contrato/Proceso mensual de pago.md": {
-    "mtime": 1796394506.7105691,
-    "seen": 1796396318.6129646,
-    "ast_hash": "78d22d0395d37584be5f3d7deab97b40",
-    "semantic_hash": "78d22d0395d37584be5f3d7deab97b40"
+    "mtime": 1796851486.0524583,
+    "seen": 1796851619.2584422,
+    "ast_hash": "da7dc905d2d0c38dd863e6b7a326cf67",
+    "semantic_hash": ""
   },
   "Informes/2026-12 Diciembre/Actividades/01 Exploraci\u00f3n del motor de IA/Exploraci\u00f3n del motor de IA.md": {
     "mtime": 1796394491.9540944,
@@ -54,16 +54,16 @@
     "semantic_hash": "3b8b4bd3a3367c78bebc60ab3f9260e7"
   },
   "Informes/2026-12 Diciembre/Cierre del mes.md": {
-    "mtime": 1796681871.8526466,
-    "seen": 1796681880.6185908,
-    "ast_hash": "3d2ec79205b5e2320ec1c228cb3e75b3",
+    "mtime": 1796851542.9540343,
+    "seen": 1796851619.2584422,
+    "ast_hash": "3655357439ff1c42a072a742f53f5606",
     "semantic_hash": ""
   },
   "Informes/2026-12 Diciembre/Informe.md": {
-    "mtime": 1796328116.1765916,
-    "seen": 1796396318.6129646,
-    "ast_hash": "390d6c7f68c7798e79171dad9a50c825",
-    "semantic_hash": "390d6c7f68c7798e79171dad9a50c825"
+    "mtime": 1796851583.3935814,
+    "seen": 1796851619.2584422,
+    "ast_hash": "4070ef6d3f4cf0caeb3b0050f08f970b",
+    "semantic_hash": ""
   },
   "Informes/Informes.md": {
     "mtime": 1796394491.9551096,
@@ -93,6 +93,12 @@
     "mtime": 1796850253.4806008,
     "seen": 1796850261.4255059,
     "ast_hash": "106594f635fa1df39d8482d9c2f09131",
+    "semantic_hash": ""
+  },
+  "Contrato/2026-12-09 Revisi\u00f3n de documentos administrativos.md": {
+    "mtime": 1796851467.2621908,
+    "seen": 1796851619.2584422,
+    "ast_hash": "909ae21b3dbc148e04f63f48dfe57388",
     "semantic_hash": ""
   }
 }

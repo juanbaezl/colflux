@@ -1,7 +1,7 @@
 ---
 tipo: contrato
 fuente: "FORMATOS (carpeta compartida)"
-revisado: 2026-12-02
+revisado: 2026-12-09
 ---
 # Formatos e informes
 
@@ -11,14 +11,15 @@ Son las plantillas oficiales del proyecto. Están en `FORMATOS` de la carpeta co
 
 > [!important] Qué versión usar y cuándo entregarlo
 > - **Formato:** el modelo **"Informe para equipo técnico"** de la biblioteca para contratistas (`Informe Actividades TECNICOS.docx` y su `Anexo Tecnico - Modelo Informe Colflux.docx`). **Es el único permitido para el equipo técnico.** La copia que hay en `FORMATOS` trae texto de ejemplo y la actividad MGA "1.1.1" de otro perfil: no hay que usarla tal cual.
-> - **Entrega:** en Word el **día 25** para revisión y firma; el paquete en PDF el **día 30**. Detalle en [[Proceso mensual de pago]].
+> - **Entrega:** en Word al equipo técnico para revisión y firma, y después el paquete en PDF. Las fechas llegan cada mes en una infografía; las de diciembre están en [[Proceso mensual de pago]].
+> - **Cómo llenarlo** lo explicó Dani el 9 de diciembre de 2026 ([[2026-12-09 Revisión de documentos administrativos]]). Lo que está en rojo en el formato es lo que hay que cambiar.
 
 El modelo tiene cuatro secciones:
 
-1. **Datos del proyecto:** BPIN `2024000100129`, nombre y **actividad MGA asociada**. En mi caso es probablemente la 2.2 o la 2.3; hay que confirmarlo.
+1. **Datos del proyecto:** BPIN `2024000100129` y nombre del proyecto, tal cual. En **actividad MGA asociada** va el texto de la actividad MGA del contrato. Según Dani, al frente de IA le tocan la **2.2** (creación del prototipo de la plataforma COLFLUX) y la **2.3** (desarrollo de la plataforma interactiva).
 2. **Datos del contrato:** contratista, objeto, valor y fechas. Dependencia: Facultad de Estudios Ambientales.
-3. **Balance financiero:** rubro "08. Talento Humano", valor inicial, lo pagado acumulado, el valor de este periodo y el saldo.
-4. **Ejecución frente a las obligaciones:** una fila por cada **obligación contractual**, con la descripción de lo realizado, el medio de verificación (listas de asistencia, fotos, documentos) y los anexos.
+3. **Balance financiero:** rubro "08. Talento Humano", valor inicial, lo pagado acumulado, el valor de este periodo y el saldo. Es mes vencido: **el acumulado ya incluye el pago del periodo**, así que en el primer informe es igual al valor mensual, y el saldo es el valor inicial menos el acumulado. Así está en el ejemplo de otro contratista; Dani no estaba seguro, así que conviene confirmarlo con Marian.
+4. **Ejecución frente a las obligaciones:** cuatro columnas: **obligación contractual** (copiada tal cual del contrato, todas y en orden), **descripción** de lo realizado (resumida), **medio de verificación** (listas de asistencia, documento, diagrama, tabla) y **anexos entrega** (número y nombre del anexo). Si una obligación no tuvo avance, se escribe "No aplica para este periodo".
 
 Lo firman el contratista y el investigador principal, [[Juan Carlos Benavides]].
 
@@ -26,14 +27,14 @@ Mis 8 obligaciones están en [[Actividades y entregables]]: cada una va como una
 
 ## Anexo del informe
 
-Es el formato `Anexo Tecnico - Modelo Informe Colflux.docx` de la biblioteca. Se usa uno por evidencia (por ejemplo, "Anexo 1. Avance revisión de literatura"), con esta estructura:
+Es el formato `Anexo Tecnico - Modelo Informe Colflux.docx` de la biblioteca (en `FORMATOS` está como `Modelo Anexo Informe Colflux`). La parte en negrita queda igual; se cambian la fecha, la actividad (2.2 o 2.3) y el título. **Lo que más revisan son los anexos.** No todo necesita uno: un Excel o un diagrama sencillo se explica en la descripción, y el anexo se reserva para trabajos como el análisis de tokens ([[2026-12-09 Revisión de documentos administrativos]]). Se usa uno por evidencia (por ejemplo, "Anexo 1. Avance revisión de literatura"), con esta estructura:
 - actividad del proyecto a la que se relaciona;
 - elaborado por y fecha;
 - introducción;
 - metodología o cómo se hizo;
 - resultados o descripción del avance;
 - conclusiones;
-- registro fotográfico, si aplica;
+- registro fotográfico y salidas de campo: no aplican por ahora;
 - listas de asistencia, si aplica;
 - bibliografía.
 
@@ -41,12 +42,16 @@ Es el formato `Anexo Tecnico - Modelo Informe Colflux.docx` de la biblioteca. Se
 
 ## Plan de trabajo
 
+**Se entrega con el primer informe.** Para el frente de IA solo aplican las actividades **2.2 y 2.3**, divididas en tareas que cubran **al menos los próximos tres meses**, y se va actualizando ([[2026-12-09 Revisión de documentos administrativos]]).
+
 Es el formato `Modelo plan de trabajo.xlsx`. Tiene las columnas actividad del proyecto, actividad específica, equipos, materiales, y un **cronograma semanal de diciembre a noviembre**. El ejemplo que trae ya lista entregables de la actividad 2.2: documento de arquitectura, casos de uso, diagramas de arquitectura, de integración, de secuencia y de clases. Para la 2.3 lista microservicios con su documentación, sus pruebas y su despliegue.
 
 ## Reuniones
 
 - **Acta:** `Formato_Acta de reunión_Colflux_V2_27.2.26.docx`. Tiene asistentes, desarrollo (tema, discusión, dificultades), conclusiones, acuerdos (responsable, fecha, estado) y la próxima reunión.
-- **Lista de asistencia:** pide nombre, cédula, entidad, correo, teléfono y firma. **Hay que firmarla en cada reunión** ([[Contrato PUJ-08677-26#Cláusulas críticas]]).
+- **Lista de asistencia:** pide nombre, cédula, entidad, correo, teléfono y firma. **Hay que firmarla en cada reunión** ([[Contrato PUJ-08677-26#Cláusulas críticas]]), también en las de Juan con William o con Viviana.
+  - Se guardan en el drive compartido, en `Proyecto Colflux > OBJETIVO 2 > Listas de asistencia > 2026 > <mes>`. Cada quien entra y firma la suya.
+  - En el informe van **todas en un solo anexo, ordenadas por fecha** ([[2026-12-09 Revisión de documentos administrativos]]).
 
 ## Consentimientos
 
