@@ -65,14 +65,17 @@ Detalle en [[Infraestructura y proveedores de IA#Monitoreo: Prometheus y Grafana
 - [x] Definir el planteamiento: medición propia, evaluación con banco y juez, Prometheus y Grafana sin Langfuse ✅ 2026-12-07
 - [x] Presentar el flujo de evaluación y el diagrama en la reunión de todo el equipo: todos lo aprobaron ([[2026-12-09 Reunión semanal del equipo]]) 📅 2026-12-09 ✅ 2026-12-09
 - [x] Recibir de Dani el banco de preguntas y las pruebas: batería de 55 preguntas en 15 categorías ([[Batería de pruebas del asistente]]) ✅ 2026-12-09
-- [ ] Recibir de Dani el acceso a Cerebras (quedó para el 9 o el 10 de diciembre) 📅 2026-12-10
+- [x] Recibir de Dani el acceso a Cerebras (quedó para el 9 o el 10 de diciembre) 📅 2026-12-10 ✅ 2026-12-15
 - [x] Armar la primera versión del banco a partir de la batería, completando lo que le falta, y la rúbrica del revisor: 118 preguntas ([[Banco de evaluación]]) ✅ 2026-12-09
-- [ ] Calibrar el juez contra una muestra calificada a mano
-- [ ] Primera corrida: línea base con el bot actual 📅 2026-12-11
+- [x] Calibrar el juez: coincide en el 91,2 % con una segunda opinión de Claude (meta 85 %), revisando a mano los desacuerdos ✅ 2026-12-15
+- [ ] Comprobar el juez con respuestas nuevas, porque se ajustó con las mismas con que se midió
+- [x] Primera corrida: línea base con el bot actual 📅 2026-12-11 ✅ 2026-12-15 → 63,1 % ([[Motor de IA (ia-functions)#Línea base A0 (diciembre de 2026)]])
+- [x] Presentar los resultados al equipo ([[2026-12-15 Reunión semanal del equipo]]) ✅ 2026-12-15
+- [ ] Auditar con William las 118 preguntas y las causas de las fallas 📅 2026-12-18
 - [ ] Correr los demás modelos con llave y armar la gráfica de precisión frente a costo
 - [ ] Implementar la medición real de tokens y costo por conversación (en la rama nueva de `ia-functions`, sin tocar `main` sin revisión)
 - [ ] Montar Prometheus y Grafana en el servidor de pruebas, con el tablero de consumo
-- [ ] Escribir el informe de línea base (HTML) 📅 2026-12-22
+- [ ] Escribir el informe de línea base (HTML) 📅 2026-12-22. Hay una versión como artefacto de Claude, con las respuestas completas; falta la que va como anexo
 
 ## Lo que aporta al informe
 

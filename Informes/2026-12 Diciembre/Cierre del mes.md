@@ -17,17 +17,19 @@ Todo lo que hay que tener listo para cobrar diciembre. El detalle de cada paso e
   - flujo de evaluación de modelos (precisión frente a costo) y medición de tokens → actividades 1, 6 y 7 ([[Evaluación y medición de consumo|ficha 03]]);
   - comparación de la arquitectura actual con el orquestador propuesto → actividades 4, 5, 6 y 7 ([[Comparación de arquitecturas|ficha 04]]);
   - recomendaciones de la DTI: tableros de consumo de IA (6), llaves restringidas y términos de los proveedores (1 y 7);
-  - retención de conversaciones y consentimientos con jurídica, el 14 de diciembre (7);
+  - consentimientos: lo que salió de jurídica el 14 de diciembre y lo que cambia para el asistente (7);
+  - línea base del bot: corrida, resultados y presentación al equipo el 15 de diciembre → 1, 4, 5 y 6;
   - roles e inicio de sesión desde WhatsApp o Telegram (4 y 5);
   - diagrama del orquestador con auditor fuera de línea (5 y 7);
-  - reuniones del 4, el 7 y el 9 de diciembre, incluida la administrativa (8).
+  - reuniones del 4, el 7, el 9 (incluida la administrativa), el 14 y el 15 de diciembre, y la presencial del 18 (8).
 
-- [ ] Completar [[2026-12 Diciembre/Informe|Informe]]: una fila por obligación, con lo hecho, el medio de verificación y los anexos. Ya tiene la estructura del formato oficial y el avance hasta el 9 de diciembre 📅 2026-12-18
+- [ ] Completar [[2026-12 Diciembre/Informe|Informe]]: una fila por obligación, con lo hecho, el medio de verificación y los anexos. Ya tiene la estructura del formato oficial y el avance hasta el 15 de diciembre 📅 2026-12-18
 - [x] Confirmar la **actividad MGA** del encabezado: la 2.2 y la 2.3, según Dani ✅ 2026-12-09
 - [x] Copiar el **objeto del contrato** y las obligaciones textuales en el informe ✅ 2026-12-09
 - [x] Definir el **valor acumulado pagado** del primer informe: $0, como en el informe 1 de otra contratista; el saldo sí descuenta el pago del periodo ✅ 2026-12-09
 - [ ] Armar el **plan de trabajo** (2.2 y 2.3, al menos tres meses), que va con el primer informe ([[Pendientes personales]]) 📅 2026-12-18
 - [ ] Firmar en el drive las **listas de asistencia** de las reuniones que haya subido Dani (quedó en subirlas el 10 de diciembre) y hacer la de la [[2026-12-04 Integración con William|reunión con William del 4 de diciembre]], que no la tiene 📅 2026-12-11
+- [ ] Firmar o hacer las listas de asistencia de la reunión con William del 14 de diciembre, de la [[2026-12-15 Reunión semanal del equipo|semanal del 15]] y de la presencial del 18 📅 2026-12-18
 - [ ] Pasar los entregables HTML al **modelo de anexo** (o agregarles su encabezado): actividad 2.2 o 2.3 en negrita, fecha y título
 - [ ] Exportar los anexos a PDF, con un nombre de **máximo 20 caracteres** y **sin enlaces externos**:
   - Anexo 1: [[Exploración del motor de IA|exploración y diagnóstico del motor de IA]] → `Anexo1_Diagnostico.pdf`

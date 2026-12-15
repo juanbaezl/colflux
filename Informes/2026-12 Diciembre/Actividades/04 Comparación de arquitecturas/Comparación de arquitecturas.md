@@ -40,6 +40,7 @@ Es la primera aplicación del flujo de la actividad 03 ([[Evaluación y medició
 - El prompt del sistema pasó de unos 538 tokens a unos 1.100, una estimación por los 4.314 caracteres que tiene hoy. La cifra de 941 tokens fijos por llamada ya no vale, así que hay que medir con el conteo real.
 - Desde la segunda vuelta, el orquestador actual declara las 11 herramientas (5 del servidor MCP y 6 locales). Ahí es donde la propuesta debería ahorrar más.
 - Con los planes gratuitos, las corridas completas (unas 3.500 llamadas más el revisor, con el banco de 118 preguntas) tardarían unas 12 horas. Hace falta el acceso con crédito.
+- **Línea base (15 de diciembre):** las preguntas mixtas son lo que peor responde el bot actual (12,5 %), y la entrada es el 93 % del costo. Son justo los dos puntos que ataca la propuesta.
 - La batería que compartió Dani ([[Batería de pruebas del asistente]]) tiene una sola pregunta mixta y ninguna válida que parezca fuera de tema: justo lo que más importa para comparar las dos arquitecturas. Ya quedó completada en [[Banco de evaluación]]: 8 mixtas, 10 en el límite y 8 más fuera de tema, entre 63 nuevas.
 
 ## Avance
@@ -49,7 +50,8 @@ Es la primera aplicación del flujo de la actividad 03 ([[Evaluación y medició
 - [x] Decidir dónde vive el banco (en `ia-functions`: los datos son públicos) y quién calibra el revisor (William y yo, con Opus por API) ✅ 2026-12-09
 - [x] Resolver con el equipo la copia de los datos del backend y el acceso a Cerebras: primero datos de demostración, luego la copia real; Cerebras entre el 9 y el 10; el código en una rama nueva de `ia-functions` ✅ 2026-12-09
 - [ ] Integrar el orquestador propuesto en la rama nueva: el filtro de tema y los agentes por intención, que se miden en A1 y A2
-- [ ] Correr A0 a A3 cuando haya entorno, banco y llaves (depende de la actividad 03)
+- [x] Correr A0, la línea base ([[Motor de IA (ia-functions)#Línea base A0 (diciembre de 2026)]]) ✅ 2026-12-15
+- [ ] Correr A1 a A3 contra la línea base
 - [ ] Sumar los resultados al documento (v0.2)
 
 ## Lo que aporta al informe
