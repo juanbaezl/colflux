@@ -27,7 +27,7 @@ Es la primera aplicación del flujo de la actividad 03 ([[Evaluación y medició
 
 ## Entregable
 
-**[[Documentos#Comparación de arquitecturas|Comparación de arquitecturas]]**: el HTML está en `Equipo IA/Documentos/`. La versión 0.1 tiene el diseño de la comparación; cuando haya corridas, se le suman los resultados. Impreso a PDF puede ir como anexo del informe.
+**[[Documentos#Comparación de arquitecturas|Comparación de arquitecturas]]**: el HTML está en `Equipo IA/Documentos/`. La versión 0.1 tiene el diseño de la comparación; cuando haya corridas, se le suman los resultados. El **Anexo 3** del informe de diciembre sale de ahí: [[Anexo3_Arquitectura.docx]].
 
 ## Fuentes
 

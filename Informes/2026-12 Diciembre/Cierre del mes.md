@@ -28,17 +28,17 @@ Todo lo que hay que tener listo para cobrar diciembre. El detalle de cada paso e
 - [x] Copiar el **objeto del contrato** y las obligaciones textuales en el informe ✅ 2026-12-09
 - [x] Definir el **valor acumulado pagado** del primer informe: $0, como en el informe 1 de otra contratista; el saldo sí descuenta el pago del periodo ✅ 2026-12-09
 - [ ] Armar el **plan de trabajo** (2.2 y 2.3, al menos tres meses), que va con el primer informe ([[Pendientes personales]]). Borrador del 17 de diciembre, con 10 tareas: [[Anexo4_PlanTrabajo.xlsx]]. Falta revisar las fechas de enero a marzo y sacar el PDF 📅 2026-12-18
-- [ ] Firmar en el drive las **listas de asistencia** de las reuniones que haya subido Dani (quedó en subirlas el 10 de diciembre) y hacer la de la [[2026-12-04 Integración con William|reunión con William del 4 de diciembre]], que no la tiene 📅 2026-12-11
-- [ ] Firmar o hacer las listas de asistencia de la reunión con William del 14 de diciembre, de la [[2026-12-15 Reunión semanal del equipo|semanal del 15]] y de la presencial del 18 📅 2026-12-18
-- [ ] Pasar los entregables HTML al **modelo de anexo** (o agregarles su encabezado): actividad 2.2 o 2.3 en negrita, fecha y título
+- [x] Firmar en el drive las **listas de asistencia** que ya están: 1, 2, 4, 7, 9 (revisión documental), 14 y 17 de diciembre. Tienen la fila y la firma de Juan (revisado en OneDrive el 17 de diciembre) ✅ 2026-12-17
+- [ ] Conseguir las listas que faltan: [[2026-12-09 Reunión semanal del equipo|semanal de todo el equipo del 9]], [[2026-12-15 Reunión semanal del equipo|semanal del 15]] y la presencial del 18. Además, confirmar con Dani si la del 1 de diciembre («Introducción de nuevos integrantes del equipo») cubre las dos reuniones de ese día 📅 2026-12-18
+- [x] Pasar los entregables HTML al **modelo de anexo**: anexos 1, 2 y 3 en Word, actividad 2.2, con fecha y título ✅ 2026-12-17
 - [ ] Exportar los anexos a PDF, con un nombre de **máximo 20 caracteres** y **sin enlaces externos**:
-  - Anexo 1: [[Exploración del motor de IA|exploración y diagnóstico del motor de IA]] → `Anexo1_Diagnostico.pdf`
-  - Anexo 2: [[Exploración del proyecto|exploración del proyecto]] → `Anexo2_Proyecto.pdf`
-  - Anexo 3: [[Documentos#Comparación de arquitecturas|comparación de arquitecturas y diseño de la evaluación]] → `Anexo3_Arquitectura.pdf`
+  - Anexo 1: [[Exploración del motor de IA|exploración y diagnóstico del motor de IA]] → `Anexo1_Diagnostico.pdf`. Borrador en Word del 17 de diciembre, en el modelo oficial: [[Anexo1_Diagnostico.docx]], revisado
+  - Anexo 2: [[Evaluación y medición de consumo|evaluación del asistente y consumo de tokens]] → `Anexo2_Evaluacion.pdf`. Reemplaza a la exploración del proyecto, que queda solo mencionada en la obligación 7: Dani dijo que el análisis de tokens sí vale un anexo. Borrador en Word del 17 de diciembre: [[Anexo2_Evaluacion.docx]], revisado
+  - Anexo 3: [[Documentos#Comparación de arquitecturas|comparación de arquitecturas y diseño de la evaluación]] → `Anexo3_Arquitectura.pdf`. Borrador en Word del 17 de diciembre: [[Anexo3_Arquitectura.docx]], revisado
   - Anexo 4: **plan de trabajo** → `Anexo4_PlanTrabajo.pdf`
   - Anexo 5: **listas de asistencia firmadas**, todas en un PDF y ordenadas por fecha → `Anexo5_Asistencia.pdf`
-  - Si alcanza antes del 21: el informe de la línea base de la evaluación y del consumo de tokens. Dani dijo que eso sí vale un anexo propio
-- [ ] Pasar el texto al modelo oficial **"Informe para equipo técnico"** (`Informe Actividades TECNICOS.docx`) ([[Formatos e informes]])
+- [x] Pasar el texto al modelo oficial **"Informe para equipo técnico"** ([[Formatos e informes]]): [[Informe1_Actividades.docx]], con avance hasta el 17 de diciembre ✅ 2026-12-17
+- [ ] Completar el Word del informe: cédula, firma, lo que se haga hasta el 21 y dónde se cita el Anexo 4 (el formato no tiene lista de anexos) 📅 2026-12-21
 - [ ] Enviar el informe y los anexos **en Word** a [[Marian Cabrera]], con copia a [[Milena González]] 📅 2026-12-21 ⏫
 
 ## Entre el 21 y el 28: el paquete

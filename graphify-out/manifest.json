@@ -48,21 +48,21 @@
     "semantic_hash": "f4358a69df0845cefa061419f2d21454"
   },
   "Informes/2026-12 Diciembre/Actividades/02 Exploraci\u00f3n del proyecto/Exploraci\u00f3n del proyecto.md": {
-    "mtime": 1796394491.9540944,
-    "seen": 1796396318.6129646,
-    "ast_hash": "3b8b4bd3a3367c78bebc60ab3f9260e7",
-    "semantic_hash": "3b8b4bd3a3367c78bebc60ab3f9260e7"
+    "mtime": 1797520734.7754304,
+    "seen": 1797520749.5705678,
+    "ast_hash": "0472d573dde5cc5bf690217ad036d1e6",
+    "semantic_hash": ""
   },
   "Informes/2026-12 Diciembre/Cierre del mes.md": {
-    "mtime": 1797518853.2335343,
-    "seen": 1797518866.3081055,
-    "ast_hash": "8900bc6deb34e3ad76017d1eff781a2b",
+    "mtime": 1797525520.2491958,
+    "seen": 1797525546.5255194,
+    "ast_hash": "ff5ba63aa051642bb547d79e0f79f3b9",
     "semantic_hash": ""
   },
   "Informes/2026-12 Diciembre/Informe.md": {
-    "mtime": 1797518853.2335343,
-    "seen": 1797518866.3081055,
-    "ast_hash": "67e2d427927df45e0cdc5f452924c734",
+    "mtime": 1797525540.439326,
+    "seen": 1797525546.5255194,
+    "ast_hash": "d95924aa26de2b7bffdfa477fdf8e503",
     "semantic_hash": ""
   },
   "Informes/Informes.md": {
@@ -78,15 +78,15 @@
     "semantic_hash": ""
   },
   "Informes/2026-12 Diciembre/Actividades/03 Evaluaci\u00f3n y medici\u00f3n de consumo/Evaluaci\u00f3n y medici\u00f3n de consumo.md": {
-    "mtime": 1797356794.597226,
-    "seen": 1797356816.1821015,
-    "ast_hash": "f5b2ef992dd98567510a01f97a0f6c6b",
+    "mtime": 1797520734.7754304,
+    "seen": 1797520749.5705678,
+    "ast_hash": "6f35995374865bfad0402cba5849f28a",
     "semantic_hash": ""
   },
   "Informes/2026-12 Diciembre/Actividades/04 Comparaci\u00f3n de arquitecturas/Comparaci\u00f3n de arquitecturas.md": {
-    "mtime": 1797356794.597226,
-    "seen": 1797356816.1821015,
-    "ast_hash": "c7d014b13a563d5c834b2a3e92b04fa7",
+    "mtime": 1797520734.776601,
+    "seen": 1797520749.5705678,
+    "ast_hash": "12bc848c86cf79cc86bb5b1c6ca4b269",
     "semantic_hash": ""
   },
   "Flujo de trabajo con Persephone.md": {

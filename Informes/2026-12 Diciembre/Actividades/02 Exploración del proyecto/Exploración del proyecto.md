@@ -4,7 +4,7 @@ mes: 2026-12
 estado: en curso
 inicio: 2026-12-03
 obligaciones: [2, 3, 7, 8]
-anexo: "Anexo2_Proyecto.pdf"
+anexo: "No va como anexo"
 ---
 # 02 · Exploración del proyecto
 
@@ -14,7 +14,7 @@ Entender COLFLUX como proyecto antes de proponer cambios: qué problema resuelve
 
 ## Entregable
 
-**[[Documentos#Exploración del proyecto|Exploración del proyecto COLFLUX]]** (el HTML está en `Equipo IA/Documentos/`), un HTML que se abre en el navegador; impreso a PDF queda como el **Anexo 2** del informe de diciembre. Versión en línea (artefacto privado de Claude, v0.1 del 3 de diciembre de 2026): <https://claude.ai/artifact/A3zgHqLrwW3EByfMbuvokE>. Si el HTML cambia, hay que volver a publicarlo.
+**[[Documentos#Exploración del proyecto|Exploración del proyecto COLFLUX]]** (el HTML está en `Equipo IA/Documentos/`), un HTML que se abre en el navegador. No va como anexo del informe de diciembre: se menciona en la obligación 7 (decidido el 17 de diciembre). Versión en línea (artefacto privado de Claude, v0.1 del 3 de diciembre de 2026): <https://claude.ai/artifact/A3zgHqLrwW3EByfMbuvokE>. Si el HTML cambia, hay que volver a publicarlo.
 
 Contiene:
 1. El problema explicado desde cero (stocks, flujos, factores de emisión, inventario nacional y NDC).
@@ -37,7 +37,7 @@ Contiene:
 - [x] Primera versión del documento (v0.1) ✅ 2026-12-03
 - [ ] Leerlo y elegir qué preguntas candidatas (sección 14) se llevan y a quién
 - [ ] Revisarlo con [[William Herrera]], junto con el reparto de frentes
-- [ ] Exportarlo a PDF como Anexo 2 para el informe 📅 2026-12-23
+- ~~Exportarlo a PDF como Anexo 2 para el informe~~: ya no va como anexo
 
 ## Lo que aporta al informe
 

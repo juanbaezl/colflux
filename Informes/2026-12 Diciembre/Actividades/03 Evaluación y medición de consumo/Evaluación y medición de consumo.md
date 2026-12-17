@@ -50,7 +50,7 @@ Detalle en [[Infraestructura y proveedores de IA#Monitoreo: Prometheus y Grafana
 
 ## Entregable
 
-- **Informe de línea base**: el bot actual medido en precisión, costo y latencia, con la gráfica y la recomendación de modelo. Se escribe en HTML en `Equipo IA/Documentos/` y, impreso a PDF, puede ir como anexo del informe.
+- **Informe de línea base**: el bot actual medido en precisión, costo y latencia, con la gráfica y la recomendación de modelo. Va como **Anexo 2** del informe de diciembre: [[Anexo2_Evaluacion.docx]]. No incluye la gráfica ni la recomendación de modelo, que salen de la corrida A3.
 - **La medición de tokens funcionando** en el código, con su tablero.
 - Aporta al entregable del contrato "Informes de desempeño, consumo de tokens y optimizaciones" ([[Actividades y entregables]]).
 
@@ -75,7 +75,7 @@ Detalle en [[Infraestructura y proveedores de IA#Monitoreo: Prometheus y Grafana
 - [ ] Correr los demás modelos con llave y armar la gráfica de precisión frente a costo
 - [ ] Implementar la medición real de tokens y costo por conversación (en la rama nueva de `ia-functions`, sin tocar `main` sin revisión)
 - [ ] Montar Prometheus y Grafana en el servidor de pruebas, con el tablero de consumo
-- [ ] Escribir el informe de línea base (HTML) 📅 2026-12-22. Hay una versión como artefacto de Claude, con las respuestas completas; falta la que va como anexo
+- [x] Escribir el informe de línea base: hay una versión como artefacto de Claude, con las respuestas completas, y el borrador del Anexo 2 en Word ✅ 2026-12-17
 
 ## Lo que aporta al informe
 
