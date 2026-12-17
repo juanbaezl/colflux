@@ -54,6 +54,8 @@ fuente: "Grabación de Teams (D:\\Documents\\Colflux\\Revisión documentos admin
 
 - **Con el primer informe se entrega el plan de trabajo**, con el `Modelo plan de trabajo` de `FORMATOS`.
 - Para el frente de IA **solo aplican las actividades 2.2 y 2.3**. Se dividen en tareas que cubran **al menos los próximos tres meses**, y se va actualizando.
+- **Qué va en cada una, según Dani:** en la **2.2**, todo lo que se haga de prototipado; en la **2.3**, lo que se ponga en desarrollo o en producción (min. 9:30, revisado en la grabación el 17 de diciembre).
+- **Las tareas las propone cada quien:** son "las actividades que ustedes crean que van a ser necesarias" (min. 14). No dijo si alguien las aprueba antes ni si Juan y William entregan un plan cada uno.
 - Las actividades MGA del Objetivo 2, según la presentación que mostró:
   - **2.1:** estructuración de la base de datos (recopilación y organización de la información). No le toca al frente de IA.
   - **2.2:** creación del prototipo de la plataforma COLFLUX (gestión de la información).

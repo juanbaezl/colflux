@@ -9,7 +9,7 @@ formato_destino: "Formato Informe Actividades TECNICOS.docx (carpeta FORMATOS; l
 fuente_del_formato: "Reunión con Dani del 9 de diciembre de 2026 (Contrato/2026-12-09 Revisión de documentos administrativos)"
 pendientes_del_formato:
   - "Completar las filas con lo que se haga hasta el 21 de diciembre"
-  - "Anexo 4 (plan de trabajo) y Anexo 5 (listas de asistencia) por armar"
+  - "Anexo 4 (plan de trabajo) en borrador y Anexo 5 (listas de asistencia) por armar"
 ---
 
 # Informe de actividades No. 1
