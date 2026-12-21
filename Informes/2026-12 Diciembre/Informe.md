@@ -3,13 +3,11 @@ tipo: informe
 mes: 2026-12
 periodo: "1 al 21 de diciembre de 2026"
 consecutivo: 1
-estado: borrador
+estado: enviado
+enviado: 2026-12-21
 avance_hasta: 2026-12-18
 formato_destino: "Formato Informe Actividades TECNICOS.docx (carpeta FORMATOS; lo que está en rojo es lo que se cambia)"
 fuente_del_formato: "Reunión con Dani del 9 de diciembre de 2026 (Contrato/2026-12-09 Revisión de documentos administrativos)"
-pendientes_del_formato:
-  - "Completar las filas con lo que se haga hasta el 21 de diciembre"
-  - "Anexo 5 (listas de asistencia) por armar"
 ---
 
 # Informe de actividades No. 1
