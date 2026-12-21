@@ -10,6 +10,9 @@ Todo lo que hay que tener listo para cobrar diciembre. El detalle de cada paso e
 > - **Lunes 21 de diciembre:** informe en Word y anexos al equipo técnico. La infografía da del 21 al 25, pero Dani recomendó el 21. El informe reporta lo hecho **del 1 al 21 de diciembre**.
 > - **Lunes 28 de diciembre, hasta el mediodía:** paquete en PDF al equipo administrativo.
 
+> [!note] Fuera del informe enviado
+> La [[Arquitectura modular del asistente|arquitectura modular del asistente (ficha 05)]] quedó por fuera del informe que envié el 21 de diciembre y va al de enero.
+
 ## Antes del 21 de diciembre: el informe
 
 - [x] Recibir la **explicación administrativa** de [[Daniel Ubaque]] ([[2026-12-07 Dudas COLFLUX]]) 📅 2026-12-09 ✅ 2026-12-09 → [[2026-12-09 Revisión de documentos administrativos]]
@@ -59,3 +62,4 @@ Todo lo que hay que tener listo para cobrar diciembre. El detalle de cada paso e
 - ~~¿Qué planilla va en el primer cobro?~~ La de diciembre, el mes completo, según Dani ([[2026-12-09 Revisión de documentos administrativos]]).
 - ¿Recibo DSA o tengo que emitir factura electrónica? Dani explicó el proceso con DSA, que llega por correo: falta ver que llegue.
 - ¿El RUT y la certificación bancaria están vigentes?
+- Preguntarle a Dani: ¿el informe de enero puede incluir trabajo hecho el 21 de diciembre?
