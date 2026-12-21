@@ -34,7 +34,7 @@ valor_total: 20036960
 ## Seguridad social
 
 - Cotiza como contratista independiente sobre un IBC del 40 %.
-- **ARL: riesgo 3 (2,436 %)**, porque el contrato incluye trabajo de campo.
+- **ARL: riesgo 3 (2,436 %)**, porque el contrato incluye trabajo de campo. La ARL es **Colmena Seguros Riesgos Laborales**: de ella es el formato de autorización de datos para afiliados (GRC-F-027), que Juan devolvió firmado el 1 de diciembre de 2026. La copia está en `D:\Documents\Colflux`, fuera del vault. En el RUAF (corte del 18 de diciembre de 2026), Colmena aparece activa desde el 1 de octubre de 2024; el RUAF muestra la primera afiliación a cada ARL, no una por contrato. **Confirmado con el certificado de Colmena del 21 de diciembre de 2026** (`D:\Documents\Colflux\certificado_arl.pdf`, fuera del vault): independiente, clase 3, tasa 2,436 %, contratante la Pontificia Universidad Javeriana, contrato del 1 de diciembre de 2026 al 30 de marzo de 2027, vigente. La cobertura empieza el 2 de diciembre, el día siguiente a la afiliación.
 
 ## Cláusulas críticas
 

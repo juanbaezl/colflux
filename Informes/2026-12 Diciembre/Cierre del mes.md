@@ -45,8 +45,8 @@ Todo lo que hay que tener listo para cobrar diciembre. El detalle de cada paso e
 ## Entre el 21 y el 28: el paquete
 
 - [ ] Recibir el informe firmado por [[Juan Carlos Benavides]] y **revisar que el consecutivo y el periodo estén bien**
-- [ ] Pagar la planilla de seguridad social del **mes completo de diciembre**: IBC $2.003.696, total ≈ $619.863, ARL riesgo III ([[Proceso mensual de pago#Seguridad social]]) 📅 2026-12-23 ⏫
-- [ ] Descargar la planilla **con la marca "PAGADO" y el IBC visible**
+- [x] Pagar la planilla de seguridad social del **mes completo de diciembre**: IBC $2.003.696, total ≈ $619.863, ARL riesgo III ([[Proceso mensual de pago#Seguridad social]]). Pagada el 21 de diciembre: planilla 97950886, en miplanilla (Compensar), periodo 2026-12, IBC $2.003.696, 30 días, total $620.000 ✅ 2026-12-21
+- [x] Descargar la planilla **con la marca "PAGADO" y el IBC visible**: `D:\Documents\Colflux\entrega\2026-12 Diciembre\planilla.pdf`, con la marca «PAGADA» ✅ 2026-12-21
 - [ ] Recibir el **DSA** por correo, revisar el valor ($5.009.240) y el periodo, y firmarlo
 - [ ] Enviar el **paquete en PDF** a [[Liana Padilla]] con copia a [[César Melo]], antes del mediodía 📅 2026-12-28 ⏫
   1. informe firmado;
