@@ -39,8 +39,8 @@ Todo lo que hay que tener listo para cobrar diciembre. El detalle de cada paso e
   - Anexo 4: **plan de trabajo** → `Anexo4_PlanTrabajo.pdf`
   - Anexo 5: **listas de asistencia firmadas**, todas en un PDF y ordenadas por fecha → `Anexo5_Asistencia.pdf`
 - [x] Pasar el texto al modelo oficial **"Informe para equipo técnico"** ([[Formatos e informes]]): [[Informe1_Actividades.docx]], con avance hasta el 17 de diciembre ✅ 2026-12-17
-- [ ] Completar el Word del informe: cédula y firma. El Anexo 4 quedó citado en la obligación 7 (Dani no dijo dónde va; decidido el 21 de diciembre) 📅 2026-12-21
-- [ ] Enviar el informe y los anexos **en Word** a [[Marian Cabrera]], con copia a [[Milena González]] 📅 2026-12-21 ⏫
+- [x] Completar el Word del informe: cédula y firma, en la copia de entrega ✅ 2026-12-21. El Anexo 4 quedó citado en la obligación 7 (Dani no dijo dónde va; decidido el 21 de diciembre) 📅 2026-12-21
+- [ ] Enviar a [[Marian Cabrera]], con copia a [[Milena González]], el informe firmado por Juan en Word y los anexos en PDF en `Anexos_Informe1.zip`, como dijo Dani por chat el 21 de diciembre. Todo está en `D:\Documents\Colflux\entrega\2026-12 Diciembre` 📅 2026-12-21 ⏫
 
 ## Entre el 21 y el 28: el paquete
 

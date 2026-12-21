@@ -18,7 +18,7 @@ Así se cobra cada mes del [[Contrato PUJ-08677-26]]. Sale de la **biblioteca pa
 | Paso | Qué se hace | A quién | Fecha límite |
 | --- | --- | --- | --- |
 | 1 | Llenar el **informe de actividades con el modelo de "equipo técnico"**, que es el único permitido para mi perfil, y sus anexos | — | Según la infografía del mes |
-| 2 | Enviar el informe y los anexos **en Word** para revisión, aprobación y firma | **Equipo técnico:** [[Marian Cabrera]] (marian.cabrerap@javeriana.edu.co), **con copia a [[Milena González]]**, como indicó Dani ([[2026-12-09 Revisión de documentos administrativos]]). La infografía también lista a [[Yeraldin Roa]] (yeraldinroa@javeriana.edu.co) | Según la infografía del mes |
+| 2 | Enviar el **informe en Word, como adjunto aparte**, y **los anexos en PDF, en una carpeta comprimida** (instrucción de Dani por chat, 21 de diciembre de 2026; la infografía decía todo en Word), para revisión, aprobación y firma | **Equipo técnico:** [[Marian Cabrera]] (marian.cabrerap@javeriana.edu.co), **con copia a [[Milena González]]**, como indicó Dani ([[2026-12-09 Revisión de documentos administrativos]]). La infografía también lista a [[Yeraldin Roa]] (yeraldinroa@javeriana.edu.co) | Según la infografía del mes |
 | 3 | Recibir el informe aprobado y firmado. **Verificar que el número consecutivo sea el correcto**. Marian suele devolverlo al día siguiente | — | — |
 | 4 | Armar el **paquete en PDF**: informe y anexos firmados, planilla de seguridad social y DSA firmado | **Equipo administrativo:** [[Liana Padilla]] (ex-lmpadilla@javeriana.edu.co), con copia a [[César Melo]] (ex-camelo@javeriana.edu.co) | Según la infografía del mes |
 | 5 | El área administrativa revisa y tramita el pago ante el SGR | — | — |
