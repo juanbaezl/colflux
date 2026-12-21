@@ -29,7 +29,8 @@ Todo lo que hay que tener listo para cobrar diciembre. El detalle de cada paso e
 - [x] Definir el **valor acumulado pagado** del primer informe: $0, como en el informe 1 de otra contratista; el saldo sí descuenta el pago del periodo ✅ 2026-12-09
 - [ ] Armar el **plan de trabajo** (2.2 y 2.3, al menos tres meses), que va con el primer informe ([[Pendientes personales]]). Borrador del 17 de diciembre, con 10 tareas: [[Anexo4_PlanTrabajo.xlsx]]. Falta revisar las fechas de enero a marzo y sacar el PDF 📅 2026-12-18
 - [x] Firmar en el drive las **listas de asistencia** que ya están: 1, 2, 4, 7, 9 (revisión documental), 14 y 17 de diciembre. Tienen la fila y la firma de Juan (revisado en OneDrive el 17 de diciembre) ✅ 2026-12-17
-- [ ] Conseguir las listas que faltan: [[2026-12-09 Reunión semanal del equipo|semanal de todo el equipo del 9]], [[2026-12-15 Reunión semanal del equipo|semanal del 15]] y la presencial del 18. Además, confirmar con Dani si la del 1 de diciembre («Introducción de nuevos integrantes del equipo») cubre las dos reuniones de ese día 📅 2026-12-18
+- [x] Listas de asistencia del 9 y el 15 de diciembre: firmadas (confirmado por Juan el 21 de diciembre) ✅ 2026-12-21
+- [x] Lista de la reunión presencial del 18 de diciembre («Reunión presencial: balance 2026 y planeación 2027»), hecha por Juan y agregada al Anexo 5 (`D:\Documents\Colflux\entrega\2026-12 Diciembre\Anexo5_Asistencia.pdf`, fuera de los repos) ✅ 2026-12-21
 - [x] Pasar los entregables HTML al **modelo de anexo**: anexos 1, 2 y 3 en Word, actividad 2.2, con fecha y título ✅ 2026-12-17
 - [ ] Exportar los anexos a PDF, con un nombre de **máximo 20 caracteres** y **sin enlaces externos**:
   - Anexo 1: [[Exploración del motor de IA|exploración y diagnóstico del motor de IA]] → `Anexo1_Diagnostico.pdf`. Borrador en Word del 17 de diciembre, en el modelo oficial: [[Anexo1_Diagnostico.docx]], revisado
@@ -38,7 +39,7 @@ Todo lo que hay que tener listo para cobrar diciembre. El detalle de cada paso e
   - Anexo 4: **plan de trabajo** → `Anexo4_PlanTrabajo.pdf`
   - Anexo 5: **listas de asistencia firmadas**, todas en un PDF y ordenadas por fecha → `Anexo5_Asistencia.pdf`
 - [x] Pasar el texto al modelo oficial **"Informe para equipo técnico"** ([[Formatos e informes]]): [[Informe1_Actividades.docx]], con avance hasta el 17 de diciembre ✅ 2026-12-17
-- [ ] Completar el Word del informe: cédula, firma, lo que se haga hasta el 21 y dónde se cita el Anexo 4 (el formato no tiene lista de anexos) 📅 2026-12-21
+- [ ] Completar el Word del informe: cédula y firma. El Anexo 4 quedó citado en la obligación 7 (Dani no dijo dónde va; decidido el 21 de diciembre) 📅 2026-12-21
 - [ ] Enviar el informe y los anexos **en Word** a [[Marian Cabrera]], con copia a [[Milena González]] 📅 2026-12-21 ⏫
 
 ## Entre el 21 y el 28: el paquete
