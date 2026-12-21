@@ -12,21 +12,21 @@
     "semantic_hash": ""
   },
   "Contrato/Contrato PUJ-08677-26.md": {
-    "mtime": 1796236017.5891776,
-    "seen": 1796396318.6129646,
-    "ast_hash": "d9dfd1a9a29dd6334730d51bc6c59a93",
-    "semantic_hash": "d9dfd1a9a29dd6334730d51bc6c59a93"
+    "mtime": 1797873914.173819,
+    "seen": 1797873915.6615205,
+    "ast_hash": "dbf6041785da8bc59b8624e04ab928f3",
+    "semantic_hash": ""
   },
   "Contrato/Formatos e informes.md": {
-    "mtime": 1796853884.2815652,
-    "seen": 1796853886.3752205,
-    "ast_hash": "f590e662b6f1b42403d2bb5c1e39d176",
+    "mtime": 1797525825.711112,
+    "seen": 1797525827.3897686,
+    "ast_hash": "3103949cc136d002ca41d20987a97320",
     "semantic_hash": ""
   },
   "Contrato/Pendientes personales.md": {
-    "mtime": 1796851519.720293,
-    "seen": 1796851619.2584422,
-    "ast_hash": "6b0a6ec0e2dacc9aa804902147f22445",
+    "mtime": 1797356794.5982304,
+    "seen": 1797356816.1821015,
+    "ast_hash": "825a50f8b0dc5e27940ad2c3528633d2",
     "semantic_hash": ""
   },
   "Contrato/Preguntas del contrato.md": {
@@ -36,9 +36,9 @@
     "semantic_hash": ""
   },
   "Contrato/Proceso mensual de pago.md": {
-    "mtime": 1796851486.0524583,
-    "seen": 1796851619.2584422,
-    "ast_hash": "da7dc905d2d0c38dd863e6b7a326cf67",
+    "mtime": 1797871739.88165,
+    "seen": 1797871741.2765548,
+    "ast_hash": "cbe3e29850f8d5a8cb77dbcf14fc100c",
     "semantic_hash": ""
   },
   "Informes/2026-12 Diciembre/Actividades/01 Exploraci\u00f3n del motor de IA/Exploraci\u00f3n del motor de IA.md": {
@@ -48,21 +48,21 @@
     "semantic_hash": "f4358a69df0845cefa061419f2d21454"
   },
   "Informes/2026-12 Diciembre/Actividades/02 Exploraci\u00f3n del proyecto/Exploraci\u00f3n del proyecto.md": {
-    "mtime": 1796394491.9540944,
-    "seen": 1796396318.6129646,
-    "ast_hash": "3b8b4bd3a3367c78bebc60ab3f9260e7",
-    "semantic_hash": "3b8b4bd3a3367c78bebc60ab3f9260e7"
+    "mtime": 1797520734.7754304,
+    "seen": 1797520749.5705678,
+    "ast_hash": "0472d573dde5cc5bf690217ad036d1e6",
+    "semantic_hash": ""
   },
   "Informes/2026-12 Diciembre/Cierre del mes.md": {
-    "mtime": 1796853884.2809014,
-    "seen": 1796853886.3752205,
-    "ast_hash": "de5b226015130d29f62ccff57eb6c52a",
+    "mtime": 1797877860.6949584,
+    "seen": 1797877862.228006,
+    "ast_hash": "3a729f9cf2f70917550f98032fd6a3a2",
     "semantic_hash": ""
   },
   "Informes/2026-12 Diciembre/Informe.md": {
-    "mtime": 1796853884.2803977,
-    "seen": 1796853886.3752205,
-    "ast_hash": "50a31ed41c89dd64714acb1f28b84134",
+    "mtime": 1797872741.163403,
+    "seen": 1797873527.6773398,
+    "ast_hash": "27735d50edfa11377f9856f540367c72",
     "semantic_hash": ""
   },
   "Informes/Informes.md": {
@@ -78,15 +78,15 @@
     "semantic_hash": ""
   },
   "Informes/2026-12 Diciembre/Actividades/03 Evaluaci\u00f3n y medici\u00f3n de consumo/Evaluaci\u00f3n y medici\u00f3n de consumo.md": {
-    "mtime": 1796850253.557092,
-    "seen": 1796850261.4255059,
-    "ast_hash": "cd7de87e7412f781dd1e22a44d8a9a26",
+    "mtime": 1797520734.7754304,
+    "seen": 1797520749.5705678,
+    "ast_hash": "6f35995374865bfad0402cba5849f28a",
     "semantic_hash": ""
   },
   "Informes/2026-12 Diciembre/Actividades/04 Comparaci\u00f3n de arquitecturas/Comparaci\u00f3n de arquitecturas.md": {
-    "mtime": 1796850253.5578,
-    "seen": 1796850261.4255059,
-    "ast_hash": "12aede139e1b95dddf8966012bda80c4",
+    "mtime": 1797520734.776601,
+    "seen": 1797520749.5705678,
+    "ast_hash": "12bc848c86cf79cc86bb5b1c6ca4b269",
     "semantic_hash": ""
   },
   "Flujo de trabajo con Persephone.md": {
@@ -96,9 +96,9 @@
     "semantic_hash": ""
   },
   "Contrato/2026-12-09 Revisi\u00f3n de documentos administrativos.md": {
-    "mtime": 1796853884.2815652,
-    "seen": 1796853886.3752205,
-    "ast_hash": "c136c6f9a849a32fc57e4cc50d150e54",
+    "mtime": 1797518853.2335343,
+    "seen": 1797518866.3081055,
+    "ast_hash": "c8531f5cead43f2f86fc8591ac7f0228",
     "semantic_hash": ""
   }
 }

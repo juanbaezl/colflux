@@ -51,6 +51,7 @@ Es el formato `Modelo plan de trabajo.xlsx`. Tiene las columnas actividad del pr
 - **Acta:** `Formato_Acta de reunión_Colflux_V2_27.2.26.docx`. Tiene asistentes, desarrollo (tema, discusión, dificultades), conclusiones, acuerdos (responsable, fecha, estado) y la próxima reunión.
 - **Lista de asistencia:** pide nombre, cédula, entidad, correo, teléfono y firma. **Hay que firmarla en cada reunión** ([[Contrato PUJ-08677-26#Cláusulas críticas]]), también en las de Juan con William o con Viviana.
   - Se guardan en el drive compartido, en `Proyecto Colflux > OBJETIVO 2 > Listas de asistencia > 2026 > <mes>`. Cada quien entra y firma la suya.
+  - Desde el 17 de diciembre de 2026 tengo cuenta de la Javeriana y sincronizo `OBJETIVO 2` y `FORMATOS` con OneDrive, en `C:\Users\juanb\OneDrive - Pontificia Universidad Javeriana`. Se lee desde ahí, sin modificar nada: los cambios le llegan a todo el equipo.
   - En el informe van **todas en un solo anexo, ordenadas por fecha** ([[2026-12-09 Revisión de documentos administrativos]]).
 
 ## Consentimientos
