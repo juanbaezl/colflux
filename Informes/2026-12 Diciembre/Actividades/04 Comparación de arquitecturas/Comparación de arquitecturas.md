@@ -11,7 +11,7 @@ obligaciones: [4, 5, 6, 7]
 
 Decidir con datos si el orquestador que propusimos con [[William Herrera]] (filtro de tema, intención y agentes especializados) es mejor que la arquitectura actual de [[Daniel Ubaque]]. Hay que medir si acierta más, cuesta menos o responde más rápido, y cuánto aporta cada pieza por separado.
 
-Es la primera aplicación del flujo de la actividad 03 ([[Evaluación y medición de consumo]]). Por ahora es **solo el planteamiento escrito**. El desarrollo empieza después de la reunión del 9 de diciembre, y desde un entorno aparte.
+Es la primera aplicación del flujo de la actividad 03 ([[Evaluación y medición de consumo]]). Al 21 de diciembre ya tengo medida la línea base A0 y la base modular lista para medir A1 y A2. El filtro de tema (A1) y los agentes por intención (A2) todavía los tengo que construir; la arquitectura de hoy reproduce el bot actual.
 
 ## Planteamiento
 
@@ -49,9 +49,10 @@ Es la primera aplicación del flujo de la actividad 03 ([[Evaluación y medició
 - [x] Presentarlo en la reunión de todo el equipo y acordar la regla de decisión: todos aprobaron, sin cambios ([[2026-12-09 Reunión semanal del equipo]]) 📅 2026-12-09 ✅ 2026-12-09
 - [x] Decidir dónde vive el banco (en `ia-functions`: los datos son públicos) y quién calibra el revisor (William y yo, con Opus por API) ✅ 2026-12-09
 - [x] Resolver con el equipo la copia de los datos del backend y el acceso a Cerebras: primero datos de demostración, luego la copia real; Cerebras entre el 9 y el 10; el código en una rama nueva de `ia-functions` ✅ 2026-12-09
-- [ ] Integrar el orquestador propuesto en la rama nueva: el filtro de tema y los agentes por intención, que se miden en A1 y A2
+- [x] Dejar lista la base para medir A1 y A2: la arquitectura se describe en un archivo YAML y la evaluación mide cada arquitectura y deja registrada la que usó. Está en la rama local `feat/arquitectura-modular` de `ia-functions`, sin publicar. Detalle en [[Arquitectura modular del asistente]] ✅ 2026-12-21
+- [ ] Integrar el orquestador propuesto en la rama nueva: faltan el filtro de tema (A1) y los agentes por intención (A2), que todavía no están hechos
 - [x] Correr A0, la línea base ([[Motor de IA (ia-functions)#Línea base A0 (diciembre de 2026)]]) ✅ 2026-12-15
-- [ ] Correr A1 a A3 contra la línea base
+- [ ] Correr A1 a A3 contra la línea base (A1 y A2 dependen de las dos piezas de arriba)
 - [ ] Sumar los resultados al documento (v0.2)
 
 ## Lo que aporta al informe

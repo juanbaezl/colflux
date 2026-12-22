@@ -23,7 +23,7 @@ Detalle en [[Motor de IA (ia-functions)#Evaluación con banco de preguntas y mod
 
 1. **Banco de preguntas versionado.** Parto de la batería de 55 preguntas que compartió [[Daniel Ubaque]] ([[Batería de pruebas del asistente]]). Cada pregunta lleva la respuesta esperada (o los puntos que debe tener), su tipo (proyecto, datos, herramienta, fuera de alcance) y la fuente. Lo que se cambie del banco queda versionado, para que dos corridas sean comparables.
 2. **Corridas por configuración.** Una configuración es modelo + prompt + parámetros de recuperación. Cada corrida guarda, por pregunta: la respuesta, los tokens reales, el costo y la latencia.
-3. **Modelo juez.** Califica cada respuesta con una rúbrica fija (correcta, fiel a las fuentes, completa, sin inventar). Para confiar en el juez, primero lo **calibro contra una muestra calificada a mano**; si no coincide lo suficiente, ajusto la rúbrica antes de usarlo.
+3. **Modelo juez.** Califica cada respuesta con una rúbrica fija (correcta, fiel a las fuentes, completa, sin inventar). Para confiar en el juez, primero lo **calibro contra una muestra calificada a mano**; si no coincide lo suficiente, ajusto la rúbrica antes de usarlo. Al final la muestra no la calificó una persona: la calificó Claude como segunda opinión.
 4. **Línea base.** La primera corrida es el **bot actual**. Contra ella se mide todo lo demás, incluido el flujo del orquestador con auditor fuera de línea que preparé con [[William Herrera]].
 5. **Resultado.** Una gráfica de precisión frente a costo (y latencia) por configuración, y una tabla con el veredicto: el más preciso al menor costo, sin perder calidad.
 
@@ -51,7 +51,7 @@ Detalle en [[Infraestructura y proveedores de IA#Monitoreo: Prometheus y Grafana
 ## Entregable
 
 - **Informe de línea base**: el bot actual medido en precisión, costo y latencia, con la gráfica y la recomendación de modelo. Va como **Anexo 2** del informe de diciembre: [[Anexo2_Evaluacion.docx]]. No incluye la gráfica ni la recomendación de modelo, que salen de la corrida A3.
-- **La medición de tokens funcionando** en el código, con su tablero.
+- **La medición de tokens funcionando**: está en la rama `feat/linea-base-bot` de `ia-functions`, sin fusionar a `main`. El tablero (Grafana) sigue pendiente.
 - Aporta al entregable del contrato "Informes de desempeño, consumo de tokens y optimizaciones" ([[Actividades y entregables]]).
 
 ## Fuentes
@@ -60,6 +60,25 @@ Detalle en [[Infraestructura y proveedores de IA#Monitoreo: Prometheus y Grafana
 - [[Motor de IA (ia-functions)#Costo por llamada (tokens)]]: lo que hace hoy el código.
 - [[Infraestructura y proveedores de IA#Recomendaciones de la DTI]].
 
+## Resultados de la línea base
+
+Corridas del 11 de diciembre y calificación final del 14. La presentación al equipo fue el 15. Fuente de las fechas: mi mensaje del 21 de diciembre y los resultados guardados de las corridas.
+
+Banco de 118 preguntas (102 calificadas), 3 repeticiones, `gpt-oss-120b` en Cerebras y juez JEV.
+
+| Medida | Resultado |
+|---|---|
+| Correctas | 63,1 % (entre 62,7 % y 63,7 % en las tres repeticiones) |
+| Correctas y parciales | 78,8 % |
+| Tiempo de respuesta, mediana | 1,3 s |
+| Tiempo de respuesta, 95 % de los casos | menos de 8,8 s |
+| Costo de las tres repeticiones, con el juez | 1,41 USD |
+| Concordancia del juez con la segunda opinión | 91,2 % (93 de 102); meta 85 %, cumplida |
+
+El informe de diciembre y el Anexo 2 dicen 1,23 USD porque cuentan solo el asistente, sin el juez.
+
+Detalle en [[Motor de IA (ia-functions)#Línea base A0 (diciembre de 2026)]] y en el Anexo 2 ([[Anexo2_Evaluacion.docx]]). Lo que sigue: [[Arquitectura modular del asistente]].
+
 ## Avance
 
 - [x] Definir el planteamiento: medición propia, evaluación con banco y juez, Prometheus y Grafana sin Langfuse ✅ 2026-12-07
@@ -67,13 +86,14 @@ Detalle en [[Infraestructura y proveedores de IA#Monitoreo: Prometheus y Grafana
 - [x] Recibir de Dani el banco de preguntas y las pruebas: batería de 55 preguntas en 15 categorías ([[Batería de pruebas del asistente]]) ✅ 2026-12-09
 - [x] Recibir de Dani el acceso a Cerebras (quedó para el 9 o el 10 de diciembre) 📅 2026-12-10 ✅ 2026-12-15
 - [x] Armar la primera versión del banco a partir de la batería, completando lo que le falta, y la rúbrica del revisor: 118 preguntas ([[Banco de evaluación]]) ✅ 2026-12-09
-- [x] Calibrar el juez: coincide en el 91,2 % con una segunda opinión de Claude (meta 85 %), revisando a mano los desacuerdos ✅ 2026-12-15
+- [x] Calibrar el juez: coincide en el 91,2 % con la segunda opinión de Claude, que calificó la muestra (no fue una persona). Los desacuerdos entre el juez y Claude en las corridas del 11 al 14 los revisé yo a mano ✅ 2026-12-15
 - [ ] Comprobar el juez con respuestas nuevas, porque se ajustó con las mismas con que se midió
-- [x] Primera corrida: línea base con el bot actual 📅 2026-12-11 ✅ 2026-12-15 → 63,1 % ([[Motor de IA (ia-functions)#Línea base A0 (diciembre de 2026)]])
+- [x] Primera corrida: línea base con el bot actual, corridas del 11 y calificación final del 14 📅 2026-12-11 ✅ 2026-12-15 → 63,1 % ([[#Resultados de la línea base]])
 - [x] Presentar los resultados al equipo ([[2026-12-15 Reunión semanal del equipo]]) ✅ 2026-12-15
 - [ ] Auditar con William las 118 preguntas y las causas de las fallas 📅 2026-12-18
 - [ ] Correr los demás modelos con llave y armar la gráfica de precisión frente a costo
-- [ ] Implementar la medición real de tokens y costo por conversación (en la rama nueva de `ia-functions`, sin tocar `main` sin revisión)
+- [x] Implementar la medición real de tokens y costo por conversación: registro de tokens reales por llamada y por conversación, con alerta cuando el gasto del día pasa un umbral configurable (commit `a5aa89c`). Está en la rama `feat/linea-base-bot` de `ia-functions`, publicada en GitHub, sin fusionar a `main`: no está en producción ✅ 2026-12-21
+- [ ] Fusionar `feat/linea-base-bot` a `main`
 - [ ] Montar Prometheus y Grafana en el servidor de pruebas, con el tablero de consumo
 - [x] Escribir el informe de línea base: hay una versión como artefacto de Claude, con las respuestas completas, y el borrador del Anexo 2 en Word ✅ 2026-12-17
 
