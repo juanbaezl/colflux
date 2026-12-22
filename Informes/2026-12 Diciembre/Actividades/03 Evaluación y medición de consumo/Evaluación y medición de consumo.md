@@ -86,9 +86,9 @@ Detalle en [[Motor de IA (ia-functions)#Línea base A0 (diciembre de 2026)]] y e
 - [x] Recibir de Dani el banco de preguntas y las pruebas: batería de 55 preguntas en 15 categorías ([[Batería de pruebas del asistente]]) ✅ 2026-12-09
 - [x] Recibir de Dani el acceso a Cerebras (quedó para el 9 o el 10 de diciembre) 📅 2026-12-10 ✅ 2026-12-15
 - [x] Armar la primera versión del banco a partir de la batería, completando lo que le falta, y la rúbrica del revisor: 118 preguntas ([[Banco de evaluación]]) ✅ 2026-12-09
-- [x] Calibrar el juez: coincide en el 91,2 % con la segunda opinión de Claude, que calificó la muestra (no fue una persona). Los desacuerdos entre el juez y Claude en las corridas del 11 al 14 los revisé yo a mano ✅ 2026-12-14
+- [x] Calibrar el juez: coincide en el 91,2 % con la segunda opinión de Claude, que calificó la muestra (no fue una persona). Los desacuerdos entre el juez y Claude en las corridas del 11 al 14 los revisé yo a mano ✅ 2026-12-15
 - [ ] Comprobar el juez con respuestas nuevas, porque se ajustó con las mismas con que se midió
-- [x] Primera corrida: línea base con el bot actual, corridas del 11 y calificación final del 14 📅 2026-12-11 ✅ 2026-12-14 → 63,1 % ([[#Resultados de la línea base]])
+- [x] Primera corrida: línea base con el bot actual, corridas del 11 y calificación final del 14 📅 2026-12-11 ✅ 2026-12-15 → 63,1 % ([[#Resultados de la línea base]])
 - [x] Presentar los resultados al equipo ([[2026-12-15 Reunión semanal del equipo]]) ✅ 2026-12-15
 - [ ] Auditar con William las 118 preguntas y las causas de las fallas 📅 2026-12-18
 - [ ] Correr los demás modelos con llave y armar la gráfica de precisión frente a costo

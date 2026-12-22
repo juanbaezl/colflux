@@ -28,7 +28,7 @@ Poder cambiar la arquitectura del asistente, o el modelo de cada agente, en un a
 
 ## Resultados
 
-- Pruebas automáticas: 1.715 pasan, 18 se omiten y ninguna falla. Las revisiones de CI y de seguridad quedaron aprobadas.
+- Pruebas automáticas: 1.715 pasan, 18 se omiten y ninguna falla. Además, pasó por chequeos automáticos y de seguridad.
 - Una corrida del banco (21 de diciembre): **60,8 % de correctas**, 0,33 USD con el juez. La línea base dio 63,1 % ([[Evaluación y medición de consumo|ficha 03]]).
 - El 60,8 % es una cifra **provisional**: una sola repetición, sin segunda opinión y sin revisión mía a mano, porque todavía no he terminado lo que quiero desarrollar.
 - Di por buena la corrida porque, en una comparación con un modelo simulado, el código nuevo envió los mismos mensajes que el anterior. Lo más probable es que la diferencia venga de que el modelo responde distinto en Cerebras, pero no está demostrado del todo.

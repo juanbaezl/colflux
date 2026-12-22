@@ -1,110 +1,110 @@
 {
   "CLAUDE.md": {
-    "mtime": 1797894853.342049,
-    "seen": 1797894918.4634,
-    "ast_hash": "f75e0940829720f0984fa9585b06b8b8",
+    "mtime": 1796395220.8086903,
+    "seen": 1797954438.749061,
+    "ast_hash": "3018496194e609a1ee54a8bb3c98c185",
     "semantic_hash": ""
   },
   "Contrato/Actividades y entregables.md": {
-    "mtime": 1797894853.342049,
-    "seen": 1797894918.463409,
+    "mtime": 1796396429.241062,
+    "seen": 1797954438.749061,
     "ast_hash": "cff7cd2ac2b2ef0971f06b5618ee672d",
     "semantic_hash": ""
   },
   "Contrato/Contrato PUJ-08677-26.md": {
-    "mtime": 1797894853.342049,
-    "seen": 1797894918.4634104,
+    "mtime": 1797887396.9702525,
+    "seen": 1797954438.749061,
     "ast_hash": "dbf6041785da8bc59b8624e04ab928f3",
     "semantic_hash": ""
   },
   "Contrato/Formatos e informes.md": {
-    "mtime": 1797894853.342049,
-    "seen": 1797894918.4634116,
+    "mtime": 1797887396.970757,
+    "seen": 1797954438.749061,
     "ast_hash": "3103949cc136d002ca41d20987a97320",
     "semantic_hash": ""
   },
   "Contrato/Pendientes personales.md": {
-    "mtime": 1797894853.342049,
-    "seen": 1797894918.4634123,
+    "mtime": 1797887396.9712596,
+    "seen": 1797954438.749061,
     "ast_hash": "825a50f8b0dc5e27940ad2c3528633d2",
     "semantic_hash": ""
   },
   "Contrato/Preguntas del contrato.md": {
-    "mtime": 1797894853.342049,
-    "seen": 1797894918.4634132,
+    "mtime": 1796851519.7197852,
+    "seen": 1797954438.749061,
     "ast_hash": "6ed6db66fec61adfc195b056264709f7",
     "semantic_hash": ""
   },
   "Contrato/Proceso mensual de pago.md": {
-    "mtime": 1797894853.342049,
-    "seen": 1797894918.4634142,
+    "mtime": 1797887396.971776,
+    "seen": 1797954438.749061,
     "ast_hash": "cbe3e29850f8d5a8cb77dbcf14fc100c",
     "semantic_hash": ""
   },
   "Informes/2026-12 Diciembre/Actividades/01 Exploraci\u00f3n del motor de IA/Exploraci\u00f3n del motor de IA.md": {
-    "mtime": 1797894853.342049,
-    "seen": 1797894918.4634166,
-    "ast_hash": "df99f3c9624e61702f2438b16ac58698",
+    "mtime": 1796394491.9540944,
+    "seen": 1797954438.749061,
+    "ast_hash": "f4358a69df0845cefa061419f2d21454",
     "semantic_hash": ""
   },
   "Informes/2026-12 Diciembre/Actividades/02 Exploraci\u00f3n del proyecto/Exploraci\u00f3n del proyecto.md": {
-    "mtime": 1797894853.342049,
-    "seen": 1797894918.4634178,
+    "mtime": 1797887396.971776,
+    "seen": 1797954438.749061,
     "ast_hash": "657a191bcfee7f74f21f5dcfc56d6537",
     "semantic_hash": ""
   },
   "Informes/2026-12 Diciembre/Cierre del mes.md": {
-    "mtime": 1797894895.2183814,
-    "seen": 1797894918.463423,
-    "ast_hash": "14751484b5ff8f244051c1f13a6cc567",
+    "mtime": 1797954410.5252926,
+    "seen": 1797954438.749061,
+    "ast_hash": "1fd0e81a46abaea40e85a10d791b6f36",
     "semantic_hash": ""
   },
   "Informes/2026-12 Diciembre/Informe.md": {
-    "mtime": 1797894853.342049,
-    "seen": 1797894918.463424,
+    "mtime": 1797887396.977825,
+    "seen": 1797954438.749061,
     "ast_hash": "27735d50edfa11377f9856f540367c72",
     "semantic_hash": ""
   },
   "Informes/Informes.md": {
-    "mtime": 1797894853.342049,
-    "seen": 1797894918.463425,
-    "ast_hash": "1ab010451ddb889b78d52b97f3f5b564",
+    "mtime": 1796394491.9551096,
+    "seen": 1797954438.749061,
+    "ast_hash": "183c8f3c297387fcdfa6b87a0df7c850",
     "semantic_hash": ""
   },
   "Inicio.md": {
-    "mtime": 1797894853.342049,
-    "seen": 1797894918.4634259,
+    "mtime": 1796850253.4821112,
+    "seen": 1797954438.749061,
     "ast_hash": "a3d9c073063d508b40441698a8a43c6d",
     "semantic_hash": ""
   },
   "Informes/2026-12 Diciembre/Actividades/03 Evaluaci\u00f3n y medici\u00f3n de consumo/Evaluaci\u00f3n y medici\u00f3n de consumo.md": {
-    "mtime": 1797894890.4263442,
-    "seen": 1797894918.4634192,
-    "ast_hash": "25770554a3e9a6adec1b16cba0897a3e",
+    "mtime": 1797954410.516265,
+    "seen": 1797954438.749061,
+    "ast_hash": "1fe7f147494a624d4522cee89827f5be",
     "semantic_hash": ""
   },
   "Informes/2026-12 Diciembre/Actividades/04 Comparaci\u00f3n de arquitecturas/Comparaci\u00f3n de arquitecturas.md": {
-    "mtime": 1797894864.5261393,
-    "seen": 1797894918.4634204,
+    "mtime": 1797954381.8738668,
+    "seen": 1797954438.749061,
     "ast_hash": "370b5c6e068362ba684d8fb15f891d71",
     "semantic_hash": ""
   },
   "Flujo de trabajo con Persephone.md": {
-    "mtime": 1797894853.342049,
-    "seen": 1797894918.4634154,
+    "mtime": 1796850253.4806008,
+    "seen": 1797954438.749061,
     "ast_hash": "106594f635fa1df39d8482d9c2f09131",
     "semantic_hash": ""
   },
   "Contrato/2026-12-09 Revisi\u00f3n de documentos administrativos.md": {
-    "mtime": 1797894853.342049,
-    "seen": 1797894918.463406,
+    "mtime": 1797887396.9697485,
+    "seen": 1797954438.749061,
     "ast_hash": "c8531f5cead43f2f86fc8591ac7f0228",
     "semantic_hash": ""
   },
   "Informes/2026-12 Diciembre/Actividades/05 Arquitectura modular del asistente/Arquitectura modular del asistente.md": {
-    "mtime": 1797894891.5903533,
-    "seen": 1797894918.463422,
-    "ast_hash": "716d7fdce07fcf43b8e62a41f6f9c64c",
+    "mtime": 1797954410.5232844,
+    "seen": 1797954438.749061,
+    "ast_hash": "5b3a19875c0d749bfca5d8e83f77ae21",
     "semantic_hash": ""
   }
 }

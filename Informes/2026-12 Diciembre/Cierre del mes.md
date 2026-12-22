@@ -62,4 +62,4 @@ Todo lo que hay que tener listo para cobrar diciembre. El detalle de cada paso e
 - ~~¿Qué planilla va en el primer cobro?~~ La de diciembre, el mes completo, según Dani ([[2026-12-09 Revisión de documentos administrativos]]).
 - ¿Recibo DSA o tengo que emitir factura electrónica? Dani explicó el proceso con DSA, que llega por correo: falta ver que llegue.
 - ¿El RUT y la certificación bancaria están vigentes?
-- Preguntarle a Dani: ¿el informe de enero puede incluir trabajo hecho el 21 de diciembre?
+- ~~¿El informe de enero puede incluir trabajo hecho el 21 de diciembre?~~ No se le pregunta a Dani: la arquitectura modular va al informe de enero (decisión de Juan, 22 de diciembre de 2026).
